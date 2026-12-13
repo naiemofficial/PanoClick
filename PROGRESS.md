@@ -15,7 +15,7 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 - Copy ideas from panorastudio.com (do not copy text); UI reference istiakahmedsourav.com; no "Athlete" mode
 
 ## Needed from owner
-- Reference design screenshots or saved page files
+- (done) Reference design received as screenshots and recording; applied
 - Phone / WhatsApp number
 - GitHub repository (owner/name)
 - Client logo files, if they are real clients
