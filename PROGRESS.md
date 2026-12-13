@@ -17,5 +17,5 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 ## Needed from owner
 - (done) Reference design received as screenshots and recording; applied
 - Phone / WhatsApp number
-- GitHub repository (owner/name)
+- (done) GitHub repository: naiemofficial/PanoClick, preview on GitHub Pages
 - Client logo files, if they are real clients
