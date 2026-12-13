@@ -73,7 +73,6 @@ footer .grid{grid-template-columns:1.3fr 1fr 1fr;gap:40px}footer .grid a{display
 footer h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
 .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.75rem}
 
-.reveal{opacity:0;translate:0 24px;transition:opacity .6s,translate .6s,transform .25s}.reveal.in{opacity:1;translate:0 0}
 @media(max-width:940px){
 nav{display:none;position:absolute;top:58px;inset-inline:16px;flex-direction:column;border-radius:20px;padding:10px;border:1px solid var(--line)}
 nav.open{display:flex}.menu{display:block}}
@@ -83,3 +82,47 @@ nav.open{display:flex}.menu{display:block}}
 .mark{width:110px;margin:0 auto 14px}
 footer .grid a.card{padding:14px 16px}footer .grid a.card h3{font-size:.85rem;text-transform:none;letter-spacing:0;margin-bottom:2px;color:var(--text)}footer .card p{font-size:.78rem}footer .card .tag{margin-bottom:6px}
 .mark:not([src]),img.mark{min-height:0}
+
+/* no width jumps between pages */
+html{overflow-y:scroll;scrollbar-gutter:stable}
+.brand img{width:32px;height:32px;object-fit:contain;flex:none}
+nav a{white-space:nowrap}
+.bar>.brand{min-width:128px}.tools{justify-content:flex-end;align-items:center}
+/* smooth page change: header stays, blue pill slides to the new item */
+@view-transition{navigation:auto}
+header{view-transition-name:site-header}
+nav a[aria-current]{view-transition-name:nav-pill}
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+/* entrance */
+@keyframes up{from{opacity:0;translate:0 26px}}
+@keyframes pop{from{opacity:0;scale:.93}}
+.stagger>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.stagger>:nth-child(2){animation-delay:.08s}.stagger>:nth-child(3){animation-delay:.16s}.stagger>:nth-child(4){animation-delay:.24s}
+.visual>.shot{animation:pop .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.chip{animation:pop .5s both,float 5s 1s ease-in-out infinite}
+.c1{animation-delay:.5s,1s}.c2{animation-delay:.7s,1.6s}.c3{animation-delay:.9s,2.2s}
+.reveal{opacity:0;translate:0 30px}
+.reveal.in{opacity:1;translate:0 0;transition:opacity .7s var(--d,0ms),translate .7s var(--d,0ms) cubic-bezier(.2,.7,.2,1)}
+/* language switcher and toast */
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:600 .72rem 'Exo 2',system-ui,sans-serif;padding:4px 9px;border-radius:999px;cursor:pointer}
+.lang [aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;z-index:40;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.85rem;animation:up .3s}
+/* new sections */
+.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.top{margin-top:20px}.gap{margin-top:12px}.center{justify-content:center}.center-img .shot{max-width:620px;margin:auto}
+.split.flip .media{order:2}.contain{object-fit:contain;background:#fff}
+.num{display:block;color:var(--accent);font-weight:800;font-size:.8rem;margin-bottom:8px}
+.steps{list-style:none;padding:0;display:grid;gap:12px;max-width:760px;margin:auto}
+.steps li{display:flex;gap:18px;align-items:flex-start}
+.steps b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.faq details{padding:16px 20px}.faq summary{cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--accent)}.faq [open] summary::after{content:"−"}.faq p{margin-top:10px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer .grid .brand{display:flex;color:var(--text);margin-bottom:10px}
+.soon{min-height:70vh}
+@media(max-width:940px){.g4{grid-template-columns:1fr 1fr}.bar>.brand{min-width:0}}
+@media(max-width:760px){.g2,.g4,.faq{grid-template-columns:1fr}.split.flip .media{order:0}}
+@media(max-width:420px){.bar{padding-inline:4px}.tools{gap:6px}.brand{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.reveal{opacity:1;translate:none}}

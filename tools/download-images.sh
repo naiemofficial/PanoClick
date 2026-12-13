@@ -1,0 +1,21 @@
+#!/bin/sh
+# Copies the site images into assets/img. Afterwards run: python3 tools/build.py
+cd "$(dirname "$0")/../assets/img" || exit 1
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Buisness-on-Google-Maps.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Buyer-Exploring-Property-on-Mobile-Device.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Drone-Capturing-360-Aerial-View-of-Large-Property-1024x595.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/GBP-Header-Graphic-979x1024.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/GSVP-Square-min.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-desktop-1024x576.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-tablet-and-phone.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/screen_3D_models-1200x594-1-1024x507.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/word-image-1.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/Slide2.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/Slide3-scaled.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/Slide4-scaled.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/camera-setup-inside-studio.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/handshake-deal.svg"
