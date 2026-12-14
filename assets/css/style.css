@@ -192,3 +192,8 @@ nav{max-height:calc(100vh - 90px);overflow-y:auto}.has{display:block}
 .card .tag+.link{float:right;font-size:.82rem}.card>.tag{margin:14px 0 0}
 .list{display:grid;gap:12px}.row{display:flex;gap:28px;align-items:center}.row time{color:var(--muted);font-size:.8rem;min-width:90px}.row .tag,.feature .tag{margin:0 0 6px}
 .logobox{text-align:center}.logobox .mark{width:90px;height:90px;object-fit:contain}
+
+/* social cards */
+.social{display:flex;gap:14px;align-items:center;min-width:0}.social>div{min-width:0}.social h3{margin:0;font-size:.95rem}.social small{color:var(--muted);overflow-wrap:anywhere}.social .keep{margin-left:auto}
+.social .keep::after{left:auto;right:0;translate:none}
+.sico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);flex:none}.sico svg{width:20px;height:20px}

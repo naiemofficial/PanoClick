@@ -229,8 +229,27 @@ body=('<section class="hero cta"><div class="wrap stagger"><span class="pill">Co
  '<div class="seg" role="tablist"><button role="tab" data-mode="contact" aria-selected="true">Contact</button><button role="tab" data-mode="quote" aria-selected="false">Quotation</button></div></div></section>')
 body+=sec('<div class="contact"><div class="card band" id="quote"><div id="forms"><noscript>Please call or email us.</noscript></div></div><aside class="card band sidebar">'
  +img('03/questions-illustration.svg','','illus')+f'<h3>Reach us directly</h3><p><a href="tel:+8801836969709">{TEL}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p>{ADDR}</p><p><a class="link" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a></p></aside></div>')
+def ico(color,d): return f'<span class="sico" style="color:{color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg></span>'
+def social(color,d,name,handle,url=''):
+    inner=f'{ico(color,d)}<div><h3>{name}</h3><small>{handle}</small></div>'
+    if url: return f'<a class="card social" href="{url}"{"" if url.startswith("mailto") else " target=_blank rel=noopener"}>{inner}</a>'
+    return f'<div class="card social">{inner}{keep("Add the real profile link, or remove this card")}</div>'
+body+=sec(head('Follow and message','Find us <span>online</span>')+'<div class="grid">'
+ +social('#e5484d','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>','Email',MAIL,'mailto:'+MAIL)
+ +social('#16a34a','<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/>','WhatsApp','+880 1700-000000',WA)
+ +social('#1877f2','<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>','Facebook','LgBangla','https://facebook.com/LgBangla')
+ +social('#ff0033','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>','YouTube','Handle to be added')
+ +social('#64748b','<path d="M4 4l16 16M20 4 4 20"/>','X / Twitter','Handle to be added')
+ +social('#d6336c','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>','Instagram','Handle to be added')+'</div>','social')
+body+=faq([('What is the fastest way to reach you?','Call us on '+TEL+', or email '+MAIL+'.'),
+('How do I get a quotation?','Choose Quotation above, pick your services and answer the questions. It takes a few steps.'),
+('Is the quotation free?','Yes. Asking for a price has no cost and no obligation.'),
+('Which areas do you serve?','We currently serve Bangladesh only.'),
+('Where is your office?',ADDR+'.'),
+('Do you also build websites?','For a dedicated website, visit our parent company at infinitech.com.bd.')])
 body+=sec('<div class="demo" data-embed="https://maps.google.com/maps?q=BTI+Premier+Plaza,+Cha-90/A,+Dhaka+1212&amp;output=embed" data-title="Office location"><button class="btn">Show our office on the map</button></div>')
 body+=f'<script src="{ver("assets/js/forms.js")}" defer></script>'
+body+='<section class="cta"><div class="wrap"><p class="eyebrow">Based in</p><h2>Dhaka, Bangladesh</h2><p>Serving clients across Bangladesh</p></div></section>'
 page('contact.html','Contact &amp; Quotation | PanoClick','Contact PanoClick or request a quotation for virtual tours and visual services in Bangladesh.',body)
 
 # ---------- Virtual tour sector pages ----------
