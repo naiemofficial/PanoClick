@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the HTML pages. Edit content here, then run: python3 tools/build.py"""
-import os
+import os,hashlib
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 U='https://panoclick.com/wp-content/uploads/2026/'
 MAIL='contact@panoclick.com'; TEL='+880 1836-969709'; WA='https://wa.me/8801700000000'  # TODO placeholder number
@@ -18,6 +18,7 @@ def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" title="{p.
 
 def keep(why):
     return f'<span class="keep" tabindex="0" data-tip="{why}">Keep Y/N!</span>' if REVIEW else ''
+def ver(f): return f+'?v='+hashlib.md5(open(os.path.join(ROOT,f),'rb').read()).hexdigest()[:8]  # beats browser cache
 def head(eyebrow,h2,sub=''):
     return f'<div class="head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div>'
 def sec(inner,id=''): return f'<section{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="wrap">{inner}</div></section>'
@@ -63,7 +64,9 @@ FOOTER=f'''<footer><div class="wrap"><div class="grid">
 <div><h3>Contact</h3><a href="tel:+8801836969709">{TEL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{MAP}" target="_blank" rel="noopener">{ADDR}</a><a href="https://facebook.com/LgBangla" target="_blank" rel="noopener">Facebook</a></div>
 </div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="https://panoclick.com/privacy-policy/">Privacy</a> · <a href="https://panoclick.com/payment-policy/">Payment</a> · <a href="https://panoclick.com/terms/">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
 
+PRESELECT={'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
 def page(name,title,desc,body):
+    if name in PRESELECT: body=body.replace('contact.html#quote',f'contact.html?service={PRESELECT[name]}#quote')
     nav=''.join(f'<a href="{u}"{" aria-current=page" if u==name else ""}>{n}</a>' for u,n in NAV)
     open(os.path.join(ROOT,name),'w').write(f'''<!doctype html>
 <html lang="en">
@@ -76,7 +79,7 @@ def page(name,title,desc,body):
 <link rel="icon" href="{U}03/PanoClick-Favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{ver("assets/css/style.css")}">
 <script>var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
@@ -91,7 +94,7 @@ def page(name,title,desc,body):
 {body}
 </main>
 {FOOTER}
-<script src="assets/js/main.js"></script>
+<script src="{ver("assets/js/main.js")}"></script>
 </body>
 </html>
 ''')
@@ -210,8 +213,14 @@ body+=sec('<div class="card band wide"><p class="eyebrow">Parent company</p><h2>
 body+=behind()+process()+cta('Work with <span>PanoClick</span>','Tell us what you would like people to see.')
 page('about.html','About PanoClick | A company of Infinitech Bangladesh','PanoClick is a virtual tour company in Bangladesh, part of Infinitech Bangladesh.',body)
 
-for n,t in [('contact.html','Contact')]:
-    page(n,f'{t} | PanoClick',t,f'<section class="hero cta soon"><div class="wrap stagger"><span class="pill">{t}</span><h1>Coming <span>next</span></h1><p>Call {TEL} or email {MAIL}.</p><div class="actions"><a class="btn" href="index.html">Back to Home</a></div></div></section>')
+# ---------- Contact ----------
+body=('<section class="hero cta"><div class="wrap stagger"><span class="pill">Contact</span><h1>Let\u2019s talk about <span>your space</span></h1><p>Send a quick message, or answer a few questions to get a quotation.</p>'
+ '<div class="seg" role="tablist"><button role="tab" data-mode="contact" aria-selected="true">Contact</button><button role="tab" data-mode="quote" aria-selected="false">Quotation</button></div></div></section>')
+body+=sec('<div class="contact"><div class="card band" id="quote"><div id="forms"><noscript>Please call or email us.</noscript></div></div><aside class="card band">'
+ +img('03/questions-illustration.svg','','illus')+f'<h3>Reach us directly</h3><p><a href="tel:+8801836969709">{TEL}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p>{ADDR}</p><p><a class="link" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a></p></aside></div>')
+body+=sec('<div class="demo" data-embed="https://maps.google.com/maps?q=BTI+Premier+Plaza,+Cha-90/A,+Dhaka+1212&amp;output=embed" data-title="Office location"><button class="btn">Show our office on the map</button></div>')
+body+=f'<script src="{ver("assets/js/forms.js")}" defer></script>'
+page('contact.html','Contact &amp; Quotation | PanoClick','Contact PanoClick or request a quotation for virtual tours and visual services in Bangladesh.',body)
 
 # Script the owner runs on their own computer to copy images into the repo
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))

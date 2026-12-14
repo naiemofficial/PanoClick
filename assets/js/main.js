@@ -10,11 +10,37 @@ const menu = document.getElementById('menu');
 menu.onclick = () => menu.setAttribute('aria-expanded', document.getElementById('nav').classList.toggle('open'));
 
 // Language switcher: Bangla text comes after the English draft is final
+let toastTimer;
 document.querySelector('[data-lang=bn]').onclick = () => {
-  document.querySelector('.toast')?.remove();
-  const t = Object.assign(document.createElement('div'), {className:'toast', textContent:'Bangla version is coming soon'});
-  t.setAttribute('role','status'); document.body.append(t); setTimeout(() => t.remove(), 2600);
+  let t = document.querySelector('.toast');
+  if (!t) { t = Object.assign(document.createElement('div'), {className:'toast', textContent:'Bangla version is coming soon'}); t.setAttribute('role','status'); document.body.append(t); t.offsetWidth; }
+  t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 };
+
+// Menu highlight that slides under the pointer and between pages
+const nav = document.getElementById('nav'), items = [...nav.querySelectorAll('a')];
+const active = nav.querySelector('[aria-current]') || items[0];
+const ink = Object.assign(document.createElement('span'), {className:'ink'});
+nav.prepend(ink);
+let at = active;
+const move = a => {
+  if (!a.offsetWidth) return;
+  at = a; items.forEach(x => x.classList.toggle('on', x === a));
+  Object.assign(ink.style, {width:a.offsetWidth+'px', height:a.offsetHeight+'px', transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`});
+};
+let from = null; try { from = sessionStorage.getItem('ink'); } catch {}
+move(items[from] || active);
+ink.offsetWidth; // apply the starting spot before animating
+nav.classList.add('ready');
+move(active);
+items.forEach(a => { a.addEventListener('pointerenter', () => move(a)); a.addEventListener('focus', () => move(a)); a.addEventListener('click', () => move(a)); });
+nav.addEventListener('pointerleave', () => move(active));
+nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) move(active); });
+addEventListener('pagehide', () => { try { sessionStorage.setItem('ink', items.indexOf(at)); } catch {} });
+addEventListener('pageshow', e => { if (e.persisted) move(active); });
+addEventListener('resize', () => move(at));
+document.fonts?.ready.then(() => move(at));
+menu.addEventListener('click', () => move(active));
 
 // Heavy embeds load only on click
 document.querySelectorAll('[data-embed]').forEach(box => box.querySelector('button').onclick = () => {

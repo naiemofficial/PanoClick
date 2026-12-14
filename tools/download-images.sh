@@ -13,6 +13,7 @@ curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Real-Estate-360-Virt
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/ecommerce-360-product-view-1024x576.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-desktop-1024x576.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-tablet-and-phone.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/questions-illustration.svg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/screen_3D_models-1200x594-1-1024x507.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/word-image-1.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/3d-flipbook-min-1024x835.png"
