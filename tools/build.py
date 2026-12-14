@@ -9,6 +9,7 @@ MAP='https://maps.google.com/maps?cid=9837885015730556441'
 ADDR='BTI Premier Plaza, Suite 11/A, Level 02, Cha-90/A, Dhaka 1212, Bangladesh'
 NAV=[('index.html','Home'),('virtual-tours.html','Virtual Tours'),('google-maps.html','Google &amp; Maps'),('studio.html','Studio'),('pricing.html','Pricing'),('about.html','About'),('contact.html','Contact')]
 IMAGES=set()
+LEGAL=[('privacy.html','Privacy policy'),('payment.html','Payment policy'),('terms.html','Terms of service')]
 SUBS={'virtual-tours.html':[('tour-hotels.html','Hotels &amp; resorts'),('tour-venues.html','Venues &amp; conference centres'),('tour-showrooms.html','Showrooms &amp; retail'),('tour-real-estate.html','Real estate'),('tour-river-cruises.html','River cruises &amp; launches'),('tour-businesses.html','Businesses &amp; offices'),('tour-cost.html','What does a virtual tour cost?')],
       'about.html':[('about.html','About PanoClick'),('organizations.html','Organizations'),('press.html','Press')]}
 def menu(name):
@@ -73,7 +74,7 @@ FOOTER=f'''<footer><div class="wrap"><div class="grid">
 <div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p><div class="follow"><a class="fico i-facebook" href="https://facebook.com/LgBangla" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="fico i-whatsapp" href="https://wa.me/8801700000000" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="fico i-mail" href="mailto:contact@panoclick.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a></div></div>
 <div><h3>Navigation</h3>{''.join(f'<a href="{u}">{n}</a>' for u,n in NAV)}<a href="organizations.html">Organizations</a><a href="press.html">Press</a></div>
 <div><h3>Contact</h3><a href="tel:+8801836969709">{TEL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{MAP}" target="_blank" rel="noopener">{ADDR}</a><a href="https://facebook.com/LgBangla" target="_blank" rel="noopener">Facebook</a></div>
-</div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="https://panoclick.com/privacy-policy/">Privacy</a> · <a href="https://panoclick.com/payment-policy/">Payment</a> · <a href="https://panoclick.com/terms/">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
+</div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="payment.html">Payment</a> · <a href="terms.html">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
 
 PRESELECT={**{u:'re360' for u,_ in SUBS['virtual-tours.html']},'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
 def page(name,title,desc,body):
@@ -203,7 +204,7 @@ page('studio.html','Product 360 &amp; Digital Menu | PanoClick Bangladesh','360 
 def table(rows):
     return '<div class="card price"><table>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in rows)+'</table></div>'
 body=f'<section class="hero cta"><div class="wrap stagger"><span class="pill">Pricing</span><h1>Priced to your <span>space</span></h1><p>No subscription. These are starting points; the final price is agreed with you after we understand the job.</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div></div></section>'
-body+=sec(head('Virtual tours','Indicative prices <span>by type of space</span> '+keep('Check every figure, or hide the price tables'),'360° virtual tour, one-time fee in BDT.')+table([
+body+=sec(head('Virtual tours','Indicative prices <span>by type of space</span> '+keep('Check every figure, or hide the price tables'),'360° virtual tour, one-time fee in BDT, before 5% tax.')+table([
  ('Small shop, café or office (up to 1,000 sq ft)','from ৳8,000'),('Apartment or house','৳10,000 – 20,000'),('Commercial floor or showroom','৳15,000 – 35,000'),('Restaurant or community centre','৳15,000 – 40,000'),('Hotel or resort','৳40,000 – 150,000'),('Campus, chain or multiple locations','On discussion')]),'tour-prices')
 body+=sec(head('Other services','Starting <span>prices</span> '+keep('Check every figure, or hide the price tables'))+table([
  ('3D Gaussian Splatting','from ৳20,000'),('Aerial 360° (drone)','from ৳10,000'),('Google Street View','from ৳6,000'),('Google My Maps','from ৳5,000'),('Product 360','from ৳800 per product'),('Digital menu or catalogue','from ৳5,000')]))
@@ -212,7 +213,7 @@ body+=sec(head('Extra services','Add what <span>you need</span>','Priced on disc
  ('Custom tour theme or skin','Your logo, colours, menu and buttons inside the tour.'),('Landing page','A single page to present one project or property with its tour.'),('2D floor plan','A schematic plan to sit beside the tour.'),('Video fly-through','A short video made from your tour or 3D scene.'),('QR code display','Print-ready QR artwork for signboards, brochures and tables.'),('Hosting and updates','Keeping the tour online and changing it when your space changes.'),('Google Business Profile help','Set up or tidy your profile before Street View goes live.'),('Bangla and English labels','Tour hotspots and information in both languages.'),('Re-shoot after renovation','Refresh selected rooms without redoing everything.')])+
  '<div class="card band wide"><h3>Need a dedicated website?</h3><p>For a full website, visit our parent company, Infinitech Bangladesh.</p><div class="actions"><a class="btn" href="https://infinitech.com.bd/" target="_blank" rel="noopener">For dedicated website, visit infinitech.com.bd</a></div></div>','extras')
 body+=process()
-body+=faq([('Is there a monthly subscription?','No. Work is priced per job. Any ongoing hosting or updates are agreed separately.'),('Are these prices final?','No. They are indicative. You receive the final price in writing before work starts.'),('Is travel included?','Your quotation states any travel cost for your location.'),('Can I order only one service?','Yes. Extras are optional.')])
+body+=faq([('Is there a monthly subscription?','No. Work is priced per job. Any ongoing hosting or updates are agreed separately.'),('Are these prices final?','No. They are indicative. You receive the final price in writing before work starts.'),('Is travel included?','Your quotation states any travel cost for your location.'),('Are taxes included?','No. As set out in our <a class="link" href="payment.html">payment policy</a>, 5% tax or duty is added to the total.'),('Can I order only one service?','Yes. Extras are optional.')])
 body+=cta('Tell us the job, <span>get the price</span>','Answer a few questions and we will prepare a quotation.')
 page('pricing.html','Pricing | PanoClick Bangladesh','Indicative prices for virtual tours and visual services in Bangladesh.',body)
 
@@ -291,7 +292,7 @@ def pricing(h2,intro,extra,ptitle,tiers):
     t=''.join(f'<div class="card tier"><p>{a}</p><b>{b}</b></div>' for a,b in tiers)
     return sec(head('Pricing',h2,intro)+numlist(factors(extra))+
       f'<div class="indication"><p class="eyebrow">Price indication</p><h3>{ptitle} {PRICE_KEEP}</h3><div class="grid g3 top">{t}</div>'
-      '<p class="noteline">You receive a fixed quotation in writing. We do not bill by the hour.</p>'
+      '<p class="noteline">You receive a fixed quotation in writing. We do not bill by the hour. Prices are before 5% tax.</p>'
       '<div class="actions center"><a class="btn alt" href="pricing.html">See all prices and terms</a></div></div>','price')
 def how(h2,shoot):
     return sec(head('How it works',h2)+steps([('Intake and planning','We confirm the areas, the purpose, the price and a shoot date in writing.'),
@@ -428,7 +429,7 @@ QB='<div class="actions center"><a class="btn" href="contact.html#quote">Request
 body=('<section class="hero"><div class="wrap"><div class="center-text stagger">'+crumb('Pricing')+'<span class="pill">Virtual tour cost</span><h1>How much does a <span>virtual tour cost?</span></h1><p class="lead-c">A small location starts at ৳8,000. The price covers planning, the site visit, editing and a tour link. Travel and extras are listed in your quotation.</p><div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a><a class="btn alt" href="#types">View prices per type</a></div></div>'
  f'<figure class="feature-tour"><div class="demo" data-embed="{HAZ}" data-title="Hotel sample tour"><button class="btn">Explore this hotel</button></div><figcaption><b>Castle hotel tour</b><span>Public Matterport sample, not made by PanoClick.</span><a class="link" href="{HAZ}" target="_blank" rel="noopener">Explore this hotel ↗</a></figcaption></figure><p class="closer"><a href="#look">Take a closer look ↓</a></p></div></section>')
 body+=('<section class="tight" id="look"><div class="wrap"><p class="eyebrow mid">Price indication '+PRICE_KEEP+'</p><div class="card band stats s4">'+''.join(f'<div><b>{v}</b><small>{t}</small></div>' for v,t in [('৳8,000','from, small location'),('৳40k–150k','average hotel or resort'),('About 1 week','from shoot to live tour'),('Fixed','written quotations')])+'</div></div></section>')
-body+=sec(head('Prices','Prices per <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT.')+pgrid(kinds,4)+QB,'types')
+body+=sec(head('Prices','Prices per <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT, before 5% tax.')+pgrid(kinds,4)+QB,'types')
 body+=sec(head('Factors','What determines <span>the price?</span>','Every quotation includes planning, capture, editing and delivery. These five points change the figure.')+numlist(factors('outdoor area')),'factors')
 body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>')+table([('Fixed quotation','Always'),('Reply to your request '+keep('Confirm we can reply within one working day'),'Within 1 working day'),('Tour online '+keep('Confirm our real delivery time'),'About one week')])+
   '<p class="noteline">You agree one price for a defined result, so a longer visit does not change your bill. Not sure which format you need? <a class="link" href="virtual-tours.html#compare">Compare 360° and 3D</a>.</p>'+QB,'approach')
@@ -456,6 +457,45 @@ body+=sec('<h2>Media coverage '+note+'</h2><div class="list top">'+''.join(f'<ar
 body+=sec('<h2>Brand logos</h2><div class="grid top">'+''.join(f'<figure class="card logobox">{img(p,n,"mark")}<figcaption>{n}</figcaption></figure>' for p,n in [('03/PanoClick-Logo-Only.png','Logo mark'),('03/PanoClick-Favicon.png','Icon')])+'</div>')
 body+=f'<section class="cta"><div class="wrap"><h2>Media <span>inquiries</span></h2><p>For interviews and press questions, please get in touch.</p><div class="actions"><a class="btn" href="contact.html">Contact</a><a class="btn alt" href="mailto:{MAIL}">Email directly</a></div></div></section>'
 page('press.html','Press | PanoClick','Press and media information for PanoClick.',body)
+
+# ---------- Legal pages (rewritten from the live panoclick.com policies) ----------
+def legal(file,title,h1,intro,parts):
+    def slug(t): return ''.join(c if c.isalnum() else '-' for c in t.lower())
+    body=plain_hero(title,h1,intro)
+    toc=''.join(f'<a href="#{slug(t)}">{t}</a>' for t,_ in parts)
+    doc=''.join(f'<section class="clause" id="{slug(t)}"><h2>{i}. {t}</h2>{x}</section>' for i,(t,x) in enumerate(parts,1))
+    others=''.join(f'<a class="link" href="{u}">{n}</a>' for u,n in LEGAL if u!=file)
+    body+=sec(f'<div class="legal"><aside class="card band sidebar"><h3>On this page</h3>{toc}<hr>{others}</aside><div class="card band">'
+      f'<p class="noteline">{keep("Rewritten from the live policy: have it checked before launch")}</p>{doc}'
+      f'<p>Questions about this page: <a class="link" href="mailto:{MAIL}">{MAIL}</a> · {ADDR}</p></div></div>')
+    page(file,title+' | PanoClick',intro,body)
+def P(*t): return ''.join(f'<p>{x}</p>' for x in t)
+def L(*t): return '<ul>'+''.join(f'<li>{x}</li>' for x in t)+'</ul>'
+legal('privacy.html','Privacy policy','Privacy <span>policy</span>','What information PanoClick collects, how it is used and your choices.',[
+('Information we collect',P('We may collect:')+L('Technical data such as IP address, browser type and device type.','Your name, email address and phone number when you send an enquiry, request a quotation or subscribe to updates.')),
+('How we use it',L('To provide our services and answer your enquiries.','To send promotional emails.','To improve the website, understand how it is used and carry out market research.')),
+('When we share it',P('We may share personal data with service providers who help us deliver our services, and with law enforcement or others where needed to meet a legal obligation or to protect our rights, property or safety.')),
+('Cookies and browser storage',P('Cookies or similar technologies may track website use. You can control cookies in your browser settings. This site also remembers your light or dark theme choice in your browser.')),
+('Content from other services',P('Some pages load fonts, images, maps and tours from other services, such as Google, Matterport, SuperSplat and Kuula. Those services have their own privacy policies.')),
+('Security',P('We use industry-standard measures against unauthorised access, disclosure or alteration. No transmission or storage over the internet is completely secure, so we cannot guarantee security.')),
+('Your rights',P('You may ask to access, correct or delete your personal data. You can opt out of promotional emails at any time through the unsubscribe link.')),
+('Changes to this policy',P('We may update this policy. The new version will be posted on this page, so please check it from time to time.'))])
+legal('payment.html','Payment policy','Payment <span>policy</span>','How to pay, when payment is due, and how cancellations and refunds are handled.',[
+('Payment methods',P('We accept bank transfer and bKash. Clients in Bangladesh pay in Bangladeshi Taka (BDT).')),
+('Payment terms',L('A 50% deposit is due before any project starts.','The balance is due when the work is complete.','Ongoing services are paid at the start of each billing cycle.')),
+('Late payment',P('If payment is not received by the due date, services may be suspended or ended until it is paid. A late fee of 2% per month may apply.')),
+('Refunds',P('If you are not satisfied, contact us within 7 days of project completion. We will try to resolve the issue. Refunds are decided case by case.')),
+('Cancellation',P('Tell us as early as possible if you need to cancel. A cancellation fee may apply, depending on how far the project has progressed.')),
+('Taxes',P('Listed prices and proposals do not include taxes and duties. A 5% tax or duty is added to the total.')),
+('Payment security',P('We use industry-standard security and do not store credit card information on our servers.'))])
+legal('terms.html','Terms of service','Terms of <span>service</span>','The terms that apply when you use this website and our services.',[
+('Use of our services',P('Use our services for lawful purposes only. Do not use them for unauthorised purposes or interfere with the security or integrity of the site.')),
+('Intellectual property',P('The text, graphics, logos and images on this site belong to Infinitech Bangladesh or its licensors and are protected by copyright. Do not reproduce or distribute them without written consent.')),
+('Disclaimer of warranties',P('The site and services are provided “as is” and “as available”. We do not guarantee that content is accurate, complete or reliable, and we disclaim implied warranties.')),
+('Limitation of liability',P('The company, its officers, directors, employees and affiliates are not liable for indirect, incidental, special or consequential damages arising from use of the site or services, even if told such damages were possible.')),
+('Indemnification',P('You agree to indemnify and hold harmless the company and its people against claims, losses, costs and reasonable legal fees arising from your use, your breach of these terms, or your violation of the rights of others.')),
+('Governing law',P('The law of Bangladesh applies. The courts of Bangladesh have exclusive jurisdiction over disputes.')),
+('Changes to these terms',P('We may change these terms at any time without notice. Continuing to use the site after a change means you accept it.'))])
 
 # Script the owner runs on their own computer to copy images into the repo
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))
