@@ -73,7 +73,7 @@ footer .grid{grid-template-columns:1.3fr 1fr 1fr;gap:40px}footer .grid a{display
 footer h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
 .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.75rem}
 
-@media(max-width:940px){
+@media(max-width:1080px){
 nav{display:none;position:absolute;top:58px;inset-inline:16px;flex-direction:column;border-radius:20px;padding:10px;border:1px solid var(--line)}
 nav.open{display:flex}.menu{display:block}}
 @media(max-width:760px){
@@ -122,7 +122,16 @@ nav a[aria-current]{view-transition-name:nav-pill}
 .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer .grid .brand{display:flex;color:var(--text);margin-bottom:10px}
 .soon{min-height:70vh}
-@media(max-width:940px){.g4{grid-template-columns:1fr 1fr}.bar>.brand{min-width:0}}
+@media(max-width:1080px){.g4{grid-template-columns:1fr 1fr}.bar>.brand{min-width:0}}
 @media(max-width:760px){.g2,.g4,.faq{grid-template-columns:1fr}.split.flip .media{order:0}}
 @media(max-width:420px){.bar{padding-inline:4px}.tools{gap:6px}.brand{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.reveal{opacity:1;translate:none}}
+
+/* owner review notes (turn off with REVIEW=False in tools/build.py) */
+.keep{position:relative;display:inline-block;vertical-align:middle;background:#dc2626;color:#fff;font:700 .65rem/1 'Exo 2',system-ui,sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:0;text-transform:none;cursor:help}
+.keep:hover::after,.keep:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;width:max-content;max-width:220px;background:#dc2626;color:#fff;padding:7px 10px;border-radius:8px;font-weight:500;line-height:1.4;z-index:5}
+.head:has(.keep){position:relative;z-index:2}
+.price{max-width:760px;margin:auto;padding:8px 22px}.price table{width:100%;border-collapse:collapse;font-size:.92rem}
+.price th,.price td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}.price td{text-align:right;font-weight:700;color:var(--accent);padding-left:14px}.price tr:last-child>*{border:0}
+.wide{text-align:center;margin-top:16px;padding:32px}.wide .actions{justify-content:center}.wide p{max-width:560px;margin-inline:auto}
+.small{font-size:.85rem}

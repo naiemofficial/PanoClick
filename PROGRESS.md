@@ -4,7 +4,7 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 ## Sessions
 1. [x] Layout, light/dark theme, Home
 2. [x] Page transitions, language switcher (English only), contact footer; Virtual Tours (Real Estate 360, 3D Gaussian Splatting, Aerial 360), then Google & Maps (Street View, My Maps)
-3. [ ] Studio (Product 360, Digital Menu) and Pricing with proposed prices (BDT)
+3. [x] Studio, Pricing (BDT estimates), About; commitment, compare and sample-tour sections
 4. [ ] Contact <-> Quotation switch, multi-step form with per-service fields (frontend only)
 5. [ ] Legal pages, polish, mobile check, then decide backend
 
@@ -16,10 +16,14 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 
 ## Needed from owner
 - (done) Reference design received as screenshots and recording; applied
-- Confirm: WhatsApp works on +880 1836-969709; 'Confirm scope and price' commitments; Facebook link
-- Run tools/download-images.sh and commit assets/img
+- Review every red "Keep Y/N!" note (hide all: REVIEW=False in tools/build.py)
+- Real WhatsApp number (now a placeholder +880 1700-000000)
+- Replace placeholder images: run tools/download-images.sh, or save files into assets/img with the same names
+- Check the third-party sample tours play, and replace them with our own
 - (done) GitHub repository: naiemofficial/PanoClick, preview on GitHub Pages
 - Client logo files, if they are real clients
 
 ## How to edit
 Pages are generated: change tools/build.py, run `python3 tools/build.py`. Do not edit the .html files by hand.
+
+Not yet brought over: product spin and flipbook demos from the live site.
