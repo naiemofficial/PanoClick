@@ -70,7 +70,7 @@ def applications(title='Who do we create <span>virtual tours</span> for?'):
     ('Schools, clinics and offices','Give students, patients and partners a clear look at your facilities.')]),'applications')
 
 FOOTER=f'''<footer><div class="wrap"><div class="grid">
-<div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p></div>
+<div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p><div class="follow"><a class="fico i-facebook" href="https://facebook.com/LgBangla" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="fico i-whatsapp" href="https://wa.me/8801700000000" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="fico i-mail" href="mailto:contact@panoclick.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a></div></div>
 <div><h3>Navigation</h3>{''.join(f'<a href="{u}">{n}</a>' for u,n in NAV)}<a href="organizations.html">Organizations</a><a href="press.html">Press</a></div>
 <div><h3>Contact</h3><a href="tel:+8801836969709">{TEL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{MAP}" target="_blank" rel="noopener">{ADDR}</a><a href="https://facebook.com/LgBangla" target="_blank" rel="noopener">Facebook</a></div>
 </div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="https://panoclick.com/privacy-policy/">Privacy</a> · <a href="https://panoclick.com/payment-policy/">Payment</a> · <a href="https://panoclick.com/terms/">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
@@ -229,18 +229,19 @@ body=('<section class="hero cta"><div class="wrap stagger"><span class="pill">Co
  '<div class="seg" role="tablist"><button role="tab" data-mode="contact" aria-selected="true">Contact</button><button role="tab" data-mode="quote" aria-selected="false">Quotation</button></div></div></section>')
 body+=sec('<div class="contact"><div class="card band" id="quote"><div id="forms"><noscript>Please call or email us.</noscript></div></div><aside class="card band sidebar">'
  +img('03/questions-illustration.svg','','illus')+f'<h3>Reach us directly</h3><p><a href="tel:+8801836969709">{TEL}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p>{ADDR}</p><p><a class="link" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a></p></aside></div>')
-def ico(color,d): return f'<span class="sico" style="color:{color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg></span>'
-def social(color,d,name,handle,url=''):
-    inner=f'{ico(color,d)}<div><h3>{name}</h3><small>{handle}</small></div>'
-    if url: return f'<a class="card social" href="{url}"{"" if url.startswith("mailto") else " target=_blank rel=noopener"}>{inner}</a>'
-    return f'<div class="card social">{inner}{keep("Add the real profile link, or remove this card")}</div>'
+ICONS={'mail': 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z', 'whatsapp': 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z', 'facebook': 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z', 'youtube': 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z', 'x': 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z', 'instagram': 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'}
+def ico(k): return f'<span class="sico i-{k}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{ICONS[k]}"/></svg></span>'
+def social(k,name,handle,url=''):
+    inner=f'{ico(k)}<div><h3>{name}</h3><small>{handle}</small></div>'
+    if url: return f'<a class="card social i-{k}" href="{url}"{"" if url.startswith("mailto") else " target=_blank rel=noopener"}>{inner}</a>'
+    return f'<div class="card social i-{k}">{inner}{keep("Add the real profile link, or remove this card")}</div>'
 body+=sec(head('Follow and message','Find us <span>online</span>')+'<div class="grid">'
- +social('#e5484d','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>','Email',MAIL,'mailto:'+MAIL)
- +social('#16a34a','<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/>','WhatsApp','+880 1700-000000',WA)
- +social('#1877f2','<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>','Facebook','LgBangla','https://facebook.com/LgBangla')
- +social('#ff0033','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>','YouTube','Handle to be added')
- +social('#64748b','<path d="M4 4l16 16M20 4 4 20"/>','X / Twitter','Handle to be added')
- +social('#d6336c','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>','Instagram','Handle to be added')+'</div>','social')
+ +social('mail','Email',MAIL,'mailto:'+MAIL)
+ +social('whatsapp','WhatsApp','+880 1700-000000',WA)
+ +social('facebook','Facebook','LgBangla','https://facebook.com/LgBangla')
+ +social('youtube','YouTube','Handle to be added')
+ +social('x','X / Twitter','Handle to be added')
+ +social('instagram','Instagram','Handle to be added')+'</div>','social')
 body+=faq([('What is the fastest way to reach you?','Call us on '+TEL+', or email '+MAIL+'.'),
 ('How do I get a quotation?','Choose Quotation above, pick your services and answer the questions. It takes a few steps.'),
 ('Is the quotation free?','Yes. Asking for a price has no cost and no obligation.'),
@@ -252,65 +253,189 @@ body+=f'<script src="{ver("assets/js/forms.js")}" defer></script>'
 body+='<section class="cta"><div class="wrap"><p class="eyebrow">Based in</p><h2>Dhaka, Bangladesh</h2><p>Serving clients across Bangladesh</p></div></section>'
 page('contact.html','Contact &amp; Quotation | PanoClick','Contact PanoClick or request a quotation for virtual tours and visual services in Bangladesh.',body)
 
-# ---------- Virtual tour sector pages ----------
-SAMPLE_NOTE=keep('Swap in our own tour for this sector, or hide the section')
-def sample(url,title,note): return sec(head('Sample tour',title+' '+SAMPLE_NOTE)+embed(url,'Look inside','Open sample',note),'sample')
+# ---------- Virtual tour sector pages (block order follows panorastudio.com) ----------
 HAZ='https://my.matterport.com/show/?m=kPkBtjFmUuw'; CLUB='https://my.matterport.com/show/?m=L3JcB3ez1sR'
+S1='https://superspl.at/s?id=1e56ea8e'; S2='https://superspl.at/s?id=cf17c487'; S3='https://superspl.at/s?id=fd9c8c0c'
 PRICE_KEEP=keep('Check every figure, or hide the price table')
-def sector(file,label,h1,lead,image,benefits,sm,factors,prices,faqs,cta_h):
-    body=hero(label,h1,lead,img(image,label),[('◈','Virtual tour',label)],('#benefits','What you get'))
-    body+=sec(head('Benefits','What does it <span>deliver?</span>')+cards(benefits,4),'benefits')+sample(*sm)
-    body+=sec(head('Cost','How much does <span>it cost?</span>','Each job gets its own written quotation. These points decide the price.')+cards(factors,4))
-    body+=sec(head('Prices','Indicative <span>ranges</span> '+PRICE_KEEP,'One-time fee in BDT.')+table(prices))
-    body+=process()+faq(faqs)
-    body+=sec(head('More','More <span>virtual tours</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'] if u!=file)+'</div>')
-    body+=cta(cta_h,'Request a price for your space. There is no obligation.')
-    page(file,label.replace('&amp;','and')+' virtual tour | PanoClick Bangladesh',lead,body)
-def F(extra): return [('Size','Floor area and number of rooms or viewpoints.'),('Spaces','Floors, outdoor areas and '+extra+'.'),('Travel','Distance to your location within Bangladesh.'),('Add-ons','Floor plan, labels, drone views or website setup.')]
+def crumb(label): return f'<p class="crumb"><a href="virtual-tours.html">Virtual tour</a> / {label}</p>'
+def thero(label,h1,lead,buttons,url,title,note,explore):
+    return (f'<section class="hero"><div class="wrap"><div class="center-text stagger">{crumb(label)}<h1>{h1}</h1><p class="lead-c">{lead}</p><div class="actions center">{buttons}</div></div>'
+      f'<figure class="feature-tour"><div class="demo" data-embed="{url}" data-title="{title}"><button class="btn">{explore}</button></div><figcaption><b>{title}</b><span>{note}</span><a class="link" href="{url}" target="_blank" rel="noopener">{explore} ↗</a></figcaption></figure>'
+      '<p class="closer"><a href="#look">Take a closer look ↓</a></p></div></section>')
+def stats(items,why,area=''):
+    a=f'<p class="area">{area}</p>' if area else ''
+    return (f'<section class="tight" id="look"><div class="wrap"><div class="card band stats s{len(items)}">'+''.join(f'<div><b>{v}</b><small>{t}</small></div>' for v,t in items)+
+      f'</div>{a}<p class="noteline">{keep(why)}</p></div></section>')
+def names(label,items):
+    return f'<section class="tight"><div class="wrap names"><p class="eyebrow">{label} '+keep('Placeholder names: add real clients with permission, or hide this strip')+'</p><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div></section>'
+def why(h2,items):
+    return sec(head('Why',h2)+cards(items,4)+'<div class="actions center"><a class="btn" href="contact.html">Schedule a call</a></div>','benefits')
+SAMPLE_KEEP=keep('Other companies’ samples: swap for our own projects before launch')
+def facts(rows): return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
+def pcard(image,title,text,rows,url,label='View the 3D tour',extra=''):
+    return (f'<article class="card project">{img(image,title)}<span class="tag">Sample</span><h3>{title}</h3><p>{text}</p>{facts(rows)}'
+      f'<div class="actions"><a class="btn" href="{url}" target="_blank" rel="noopener">{label}</a>{extra}</div></article>')
+def portfolio(h2,cards_html,cols,line='',button=None):
+    out=head('Portfolio',h2+' '+SAMPLE_KEEP)+f'<div class="grid g{cols}">'+''.join(cards_html)+'</div>'
+    if line: out+=f'<p class="noteline">{line}</p>'
+    if button: out+=f'<div class="actions center"><a class="btn alt" href="{button[1]}">{button[0]}</a></div>'
+    return sec(out,'tours')
+def numlist(items): return '<ol class="numlist">'+''.join(f'<li><b>{i:02}</b><div><h3>{t}</h3><p>{d}</p></div></li>' for i,(t,d) in enumerate(items,1))+'</ol>'
+def factors(extra):
+    return [('Size and complexity','The floor area and how many viewpoints are needed to cover it well.'),
+      ('Number of spaces and floors',f'Each floor, outdoor area and {extra} adds capture and editing time.'),
+      ('Travel distance','Travel from Dhaka to your location in Bangladesh, shown in the quotation.'),
+      ('Add-ons and integrations','Floor plan, Google Street View, website embed, labels or drone views.'),
+      ('Hosting and service','Online hosting and later changes, agreed separately. There is no compulsory subscription.')]
+def pricing(h2,intro,extra,ptitle,tiers):
+    t=''.join(f'<div class="card tier"><p>{a}</p><b>{b}</b></div>' for a,b in tiers)
+    return sec(head('Pricing',h2,intro)+numlist(factors(extra))+
+      f'<div class="indication"><p class="eyebrow">Price indication</p><h3>{ptitle} {PRICE_KEEP}</h3><div class="grid g3 top">{t}</div>'
+      '<p class="noteline">You receive a fixed quotation in writing. We do not bill by the hour.</p>'
+      '<div class="actions center"><a class="btn alt" href="pricing.html">See all prices and terms</a></div></div>','price')
+def how(h2,shoot):
+    return sec(head('How it works',h2)+steps([('Intake and planning','We confirm the areas, the purpose, the price and a shoot date in writing.'),
+      ('On-site capture',shoot),('Processing and quality check','We stitch, correct and label the views, then check every connection.'),
+      ('Delivery and sharing','You review a preview. After approval you get a link and an embed code.'),
+      ('Ongoing updates','When a room changes, we can re-shoot only that part.')]),'process')
+def tfaq(label,items):
+    return sec(head('FAQ',f'Questions about a <span>virtual tour for {label}</span>')+'<div class="faq">'+''.join(f'<details class="card"><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>','faq')
+def related(h2,items):
+    return sec(head('Related',h2)+'<div class="grid g4">'+''.join(f'<article class="card rel"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">{b} ↗</a></article>' for i,(t,d,b,u) in enumerate(items,1))+'</div>','related')
+def start(h2,thing):
+    return (f'<section class="cta"><div class="wrap"><p class="eyebrow">Get started</p><h2>{h2}</h2><p>Send us the location and size. Asking for a price is free and carries no obligation.</p>'
+      f'<div class="actions"><a class="btn" href="contact.html#quote">Request a quote for your {thing}</a></div></div></section>')
+def quote_btns(thing,see): return f'<a class="btn" href="contact.html#quote">Request a quote for your {thing}</a><a class="btn alt" href="#tours">{see}</a>'
 
-sector('tour-hotels.html','Hotels &amp; resorts','Let guests look in <span>before they book.</span>','A virtual tour shows your rooms, restaurant, halls and grounds to guests and event planners.','03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png',
- [('Confident bookings','Guests see the room type before choosing it.'),('Event enquiries','Planners check banquet and meeting spaces online.'),('Visibility on Google','Tour views can also support your Google listing.'),('Easy to share','Send one link with a quotation or booking reply.')],
- (HAZ,'A hotel, <span>room by room</span>','Public Matterport tour of Hazlewood Castle, not made by PanoClick.'),F('separate room types'),
- [('Guest house or small hotel','৳25,000 – 50,000'),('Hotel or resort','৳40,000 – 150,000'),('Hotel group or several properties','On discussion')],
- [('When do you shoot?','At a time that avoids disturbing guests, agreed with you in advance.'),('Do you capture every room?','Usually one of each room type, plus shared areas.'),('What happens after a renovation?','We can re-shoot only the changed areas.'),('Can visitors book from the tour?','We can add a button that links to your booking page.')],'Present your hotel <span>properly</span>')
+REL={'hotels':('Virtual tour for hotels','Rooms, restaurant and halls guests can check before booking.','View hotels','tour-hotels.html'),
+ 'venues':('Virtual tour for venues','Halls and layouts organisers can check online.','View venues','tour-venues.html'),
+ 'show':('Virtual showroom','Your display, open to customers who cannot visit today.','View showrooms','tour-showrooms.html'),
+ 're':('Virtual tour for real estate','Flats and floors that buyers can explore from anywhere.','View real estate','tour-real-estate.html'),
+ 'river':('Virtual tour for river cruises','Cabins and decks passengers can see in advance.','View river cruises','tour-river-cruises.html'),
+ 'biz':('Virtual tour for businesses','Offices, factories and institutions.','View businesses','tour-businesses.html'),
+ 'splat':('3D Gaussian Splatting','Move freely through a scanned space.','View 3D scanning','studio.html'),
+ 'cost':('What does a virtual tour cost?','Price ranges and what changes them.','View pricing','tour-cost.html'),
+ 'rooms':('Add-on: one tour per room type','A short tour for each room category.','View the add-on','pricing.html#extras')}
+def rel(*k): return [REL[x] for x in k]
 
-sector('tour-venues.html','Venues &amp; conference centres','Show the hall <span>before the site visit.</span>','Help organisers check your halls, stages and layouts online, for weddings, conferences and community events.','03/screen_3D_models-1200x594-1-1024x507.jpg',
- [('Explore first','Organisers shortlist your venue before travelling.'),('Reach planners abroad','Families and companies outside Bangladesh can look around.'),('Explain layouts','Show entrances, stage, dining and parking together.'),('Label capacity','Add seating capacity and facilities as hotspots.')],
- (CLUB,'A venue <span>you can walk</span>','Public Matterport tour, not made by PanoClick.'),F('halls'),
- [('Single hall or community centre','৳15,000 – 40,000'),('Convention centre','৳40,000 – 120,000'),('Several venues','On discussion')],
- [('Can you show different seating setups?','Yes, if each setup is arranged on the shoot day.'),('How long does the shoot take?','It depends on the number of halls. The quotation states it.'),('Can capacity be shown?','Yes, as labels inside the tour.')],'Fill your <span>event calendar</span>')
+I_HOTEL='03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png'; I_HALL='03/screen_3D_models-1200x594-1-1024x507.jpg'
+I_UI='03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg'; I_PHONE='03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg'
+I_PHONE2='03/Buyer-Exploring-Property-on-Mobile-Device.jpg'; I_CAM='04/camera-setup-inside-studio.jpg'
+I_EXP='04/Virtual-Tour-Expert-1024x694.jpg'; I_SLIDE='04/Slide2.jpg'
+def F(fmt,shows,by='Third party'): return [('Format',fmt),('Shows',shows),('Made by',by)]
+def out(file,title,desc,*blocks): page(file,title+' | PanoClick Bangladesh',desc,''.join(blocks))
+AREA='Dhaka and locations across Bangladesh'
+TIMING='Estimated timings: confirm our real shoot and delivery times'
+NAMES=lambda w,n:[f'{w} name {i}' for i in range(1,n+1)]
 
-sector('tour-showrooms.html','Showrooms &amp; retail','Keep your showroom <span>open online.</span>','Customers can walk through your showroom, shop or studio and see the display before visiting.','03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg',
- [('Visit before visiting','Customers know what you stock and where.'),('Reach other districts','Buyers outside your city can browse.'),('Product hotspots','Link items to details or an order page.'),('Visibility on Google','Support your Google listing with inside views.')],
- (KUULA,'Walk through <span>a space</span>','PanoClick’s general 360° sample.'),F('display zones'),
- [('Small shop (up to 1,000 sq ft)','from ৳8,000'),('Showroom','৳15,000 – 35,000'),('Several outlets','On discussion')],
- [('Can products link to our website?','Yes, hotspots can open a product page.'),('What if the display changes?','We can re-shoot the changed areas.'),('Do we need to close the shop?','Not usually, but a quiet time gives the best result.')],'Put your showroom <span>online</span>')
+# Hotels
+lead='Guests and event planners can look through your rooms, lobby, restaurant and facilities on any device before they book.'
+out('tour-hotels.html','Virtual tour for hotels',lead,
+ thero('Hotels','Virtual tour for <span>hotels</span>',lead,quote_btns('hotel','View hotel tours'),HAZ,'Hazlewood Castle hotel','Public Matterport sample, not made by PanoClick.','Explore this hotel'),
+ stats([('360°','rooms, lobby and grounds'),('3–6 hours','to capture an average hotel'),('About 1 week','from shoot to live tour')],TIMING),
+ names('Hotels on this site',NAMES('Hotel',5)),
+ why('What does a virtual tour for <span>hotels deliver?</span>',[('Clearer view before booking','Guests judge whether the room fits before they reserve.'),('Stronger event sales','Planners get one link for halls and meeting rooms.'),('Visible in Google','Street View imagery can appear on your Google Maps listing.'),('Easy to share','Send the link to everyone involved in the decision.')]),
+ portfolio('Hotel tours <span>to explore</span>',[pcard(I_HOTEL,'Castle hotel','A hotel and restaurant, room by room.',F('Matterport','Hotel and restaurant'),HAZ),
+   pcard(I_HALL,'Restaurant and club house','Dining and social areas as guests would see them.',F('Matterport','Dining areas'),CLUB),
+   pcard(I_UI,'360° tour with hotspots','Fixed viewpoints linked by hotspots.',F('360° photos','General space','PanoClick demo'),KUULA),
+   pcard(I_SLIDE,'3D interior scene','Move freely through a scanned interior.',F('3D splat','Interior'),S1)],2,
+   'Resorts, guest houses, serviced apartments and restaurants can be captured the same way.',('View all tour samples','virtual-tours.html#samples')),
+ pricing('How much does a virtual tour <span>for a hotel cost?</span>','The price follows the size of the property and what you add to the tour.','room type','Prices for hotels',[('A guest house or a few rooms','৳25,000 – 50,000'),('An average hotel or resort','৳40,000 – 150,000'),('A hotel group','On request')]),
+ how('Virtual tour for hotels: <span>how it works</span>','We capture rooms, halls and grounds at times that do not disturb guests.'),
+ tfaq('hotels',[('Does the hotel need to be empty or closed?','No. We work room by room and agree times that suit your guests.'),('Does every room need to be captured?','Usually one room of each type, plus the shared areas.'),('Can the tour be used with booking platforms?','It works on your own website and as a shared link. Whether a platform accepts it depends on that platform.'),('What happens after a renovation?','We re-shoot only the areas that changed.'),('How does it help event planners compare hotels?','They can check hall layouts and access before arranging a visit.'),('How long does it take?','The shoot depends on size. Your quotation states the shoot and delivery dates.'),('What decides the price?','Mainly the floor area, the number of spaces and the add-ons.'),('Will it bring more bookings?','We cannot promise a figure. A tour answers questions guests would otherwise have before booking.')]),
+ related('More for <span>hotels and venues</span>',rel('venues','river','rooms','cost')),
+ start('Your hotel, <span>professionally presented</span>','hotel'))
 
-sector('tour-real-estate.html','Real estate','Show the flat <span>to buyers anywhere.</span>','Developers and owners can show model units, ready flats and commercial floors to buyers in Bangladesh and abroad.','03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg',
- [('Fewer wasted visits','Buyers check the layout first.'),('Remote buyers','Non-resident Bangladeshis can view from abroad.'),('Under construction','Show a model unit while the project is being built.'),('Easy follow-up','Sales teams send one link after a call.')],
- (KUULA,'Walk through <span>a property</span>','PanoClick’s general 360° sample.'),F('balconies or rooftops'),
- [('Apartment or house','৳10,000 – 20,000'),('Commercial floor','৳15,000 – 35,000'),('Whole project or several units','On discussion')],
- [('Empty or furnished?','Both work. Furnished model units usually present best.'),('Can you include the surroundings?','Yes, with aerial 360°, subject to flight permission.'),('Is a floor plan included?','It is available as an extra.')],'Sell with a <span>clearer picture</span>')
+# Venues
+lead='Organisers can check your halls, stage and layouts online before they travel for a site visit.'
+out('tour-venues.html','Virtual tour for venues',lead,
+ thero('Venues','Virtual tour for <span>venues</span>',lead,quote_btns('venue','View venue tours'),CLUB,'Restaurant and club house','Public Matterport sample, not made by PanoClick.','Explore this venue'),
+ stats([('360°','halls, entrances and parking'),('½ to 1 day','to capture a convention centre'),('About 1 week','from shoot to live tour')],TIMING),
+ names('Venues on this site',NAMES('Venue',5)),
+ why('What does a virtual tour for <span>venues deliver?</span>',[('Explore before the site visit','One link shows the spaces to every decision maker.'),('Reach organisers abroad','Families and companies outside Bangladesh can look around first.'),('Works with your website','Embed the tour beside your hall details and enquiry form.'),('Plan the layout','Planners see entrances, pillars and stage position, with capacity shown as labels.')]),
+ portfolio('Venue tours <span>to explore</span>',[pcard(I_HALL,'Club house','Function and dining spaces in one tour.',F('Matterport','Club house'),CLUB),
+   pcard(I_HOTEL,'Castle venue','Halls and rooms of a hotel venue.',F('Matterport','Hotel venue'),HAZ),
+   pcard(I_UI,'360° tour with hotspots','Jump between spaces through hotspots.',F('360° photos','General space','PanoClick demo'),KUULA),
+   pcard(I_CAM,'3D house scene','A free-movement scene of a building.',F('3D splat','House'),S3)],2,
+   'Community centres, banquet halls and training centres suit the same approach.',('View all tour samples','virtual-tours.html#samples')),
+ pricing('How much does a virtual tour <span>for a venue cost?</span>','The price follows the number of halls, their size and the add-ons.','hall','Prices for venues',[('A single hall or community centre','৳15,000 – 40,000'),('A convention centre','৳40,000 – 120,000'),('A venue group','On request')]),
+ how('How the venue tour <span>process works</span>','We capture each hall when it is clean and set up, between your bookings.'),
+ tfaq('venues',[('Can you show a hall in different setups?','Yes, if each setup is arranged on a shoot day.'),('Can it work with event planning software?','Ask us. It depends on whether that software accepts an external link or embed.'),('How long does a convention centre take?','It depends on the number of halls. The quotation states the shoot time.'),('Can planners measure distances in the tour?','Only with formats that support measuring. Tell us if you need it.'),('How does the tour help planners compare venues?','They see size, entrances and layout without visiting each one.'),('Can planners see room capacity?','Yes, we can add the figures you give us as labels.'),('What does a venue tour cost?','See the ranges above. Your written quotation is the final price.'),('How soon is the tour online?','After you approve the preview. The delivery date is in your quotation.')]),
+ related('More <span>virtual tours</span>',rel('hotels','river','rooms','cost')),
+ start('Your venue, <span>professionally presented</span>','venue'))
 
-sector('tour-river-cruises.html','River cruises &amp; launches','Let passengers see the vessel <span>before they book.</span>','Show cabins, decks and dining areas of your cruise vessel or launch to passengers and travel agents.','03/Buyer-Exploring-Property-on-Mobile-Device.jpg',
- [('Direct bookings','Passengers choose a cabin with confidence.'),('Help for agents','Agents can show the vessel while selling.'),('Fewer surprises','What guests saw is what they find.'),('Visibility on Google','Give your listing something to explore.')],
- (KUULA,'How a tour <span>works</span>','General 360° sample. A vessel sample will be added.'),F('decks and cabin types'),
- [('A few cabins and one deck','৳20,000 – 40,000'),('Full vessel','৳40,000 – 150,000'),('Fleet','On discussion')],
- [('When can you shoot?','While the vessel is docked, between trips.'),('Do you capture every cabin?','Usually one of each cabin type.'),('What after a refit?','We can re-shoot the changed areas.')],'Present your vessel <span>properly</span>')
+# Showrooms
+lead='Customers can walk through your showroom, shop or studio at any hour and arrive knowing what they want.'
+out('tour-showrooms.html','Virtual showroom for retail',lead,
+ thero('Showrooms &amp; retail','Virtual showroom for <span>retail</span>',lead,quote_btns('showroom','View showroom tours'),KUULA,'360° sample tour','PanoClick’s general 360° demo.','Explore this showroom'),
+ stats([('360°','displays and aisles'),('2–4 hours','to capture an average showroom'),('About 1 week','from shoot to live tour')],TIMING),
+ names('Showrooms on this site',NAMES('Brand',4)),
+ why('What does a virtual showroom <span>deliver for your business?</span>',[('Experience before the visit','Customers come in with a clearer idea of what they want.'),('Wider reach','Buyers in other districts can browse and share the link.'),('Interactive info points','Add text, video or product links on the items you choose.'),('Visible in Google','Street View imagery can show your space in Maps and Search.')]),
+ portfolio('A virtual showroom <span>to explore</span>',[pcard(I_UI,'Showroom-style 360° tour','See how hotspots guide a visitor through a space.',[('Type','360° tour'),('Sector','Retail example'),('Tour','Linked viewpoints')],KUULA,'Explore the showroom','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1),
+ pricing('How much does a <span>virtual showroom cost?</span>','The price follows the floor area, the display zones and the hotspots you want.','display zone','Prices for showrooms',[('A small shop or studio (to 1,000 sq ft)','from ৳8,000'),('A showroom','৳15,000 – 35,000'),('Several outlets','On request')]),
+ how('Virtual showroom: <span>how it works</span>','We capture the floor when displays are arranged, preferably at a quiet hour.'),
+ tfaq('showrooms',[('Can we add product details or links?','Yes. Hotspots can open information or a product page.'),('What if the layout or collection changes?','We re-shoot the changed areas.'),('Must the shop close during the shoot?','Usually not, though a quiet time gives a cleaner result.'),('Can the tour appear on our Google listing?','Street View images can be published to your Google Business Profile. Google decides how they appear.'),('How soon does the tour go live?','After you approve the preview.'),('What does it cost?','From ৳8,000 for a small shop. See the ranges above.'),('Does it work on a phone?','Yes. It opens in the browser, with no app to install.')]),
+ related('More <span>virtual tours</span>',rel('biz','re','splat','cost')),
+ start('Your showroom, <span>professionally presented</span>','showroom'))
 
-sector('tour-businesses.html','Businesses &amp; offices','Introduce your workplace <span>online.</span>','Let customers, partners and job candidates look around your office, factory floor or institution.','04/camera-setup-inside-studio.jpg',
- [('Preview the site','Visitors know the place before arriving.'),('Attract candidates','Show the working environment.'),('Floor plan option','Add a plan to help people find their way.'),('Several locations','Link branches into one experience.')],
- ('https://superspl.at/s?id=1e56ea8e','Explore <span>an interior</span>','Sample 3D scene from SuperSplat, not made by PanoClick.'),F('restricted areas to leave out'),
- [('Small office','from ৳8,000'),('Business premises','৳15,000 – 40,000'),('Multiple locations','On discussion')],
- [('Will it disturb work?','We schedule around your hours.'),('Can private areas be left out?','Yes. We capture only the areas you approve.'),('Can it go on our website?','Yes, with the embed code we provide.')],'Open your doors <span>online</span>')
+# Real estate
+lead='Buyers and tenants can shortlist online and visit only the properties that suit them.'
+out('tour-real-estate.html','Virtual tour for real estate',lead,
+ thero('Real estate','Virtual tour for <span>real estate</span>',lead,quote_btns('property','View property tours'),S2,'Apartment 3D scene','Sample from SuperSplat, not made by PanoClick.','Explore this property'),
+ stats([('360°','rooms and balconies'),('1–2 hours','to capture an average flat'),('About 1 week','from shoot to live tour'),('All BD','service area')],TIMING,AREA),
+ why('What does a virtual tour for <span>real estate deliver?</span>',[('More targeted viewings','Buyers check the layout first, so fewer visits are wasted.'),('Reach beyond the city','Non-resident Bangladeshis and investors can view from abroad.'),('Floor plan option','A simple plan can sit beside the tour.'),('Stand out in listings','Give people more than a few photos to look at.')]),
+ portfolio('Property tours <span>to explore</span>',[pcard(I_PHONE,'Apartment','A flat you can move through freely.',[('Type','Apartment'),('Use','Sale or rent'),('Format','3D splat, third party')],S2),
+   pcard(I_PHONE2,'House','A whole house as one 3D scene.',[('Type','House'),('Use','Sale or rent'),('Format','3D splat, third party')],S3)],2,
+   'Flats, houses, offices, shops and projects under construction (model units) can all be captured.',('View the full portfolio','virtual-tours.html#samples')),
+ pricing('How much does a virtual tour <span>for real estate cost?</span>','The price follows the unit size and how many units or floors you want shown.','balcony or rooftop','Prices for properties',[('An apartment or house','৳10,000 – 20,000'),('A commercial floor','৳15,000 – 35,000'),('A project or several units','On request')]),
+ how('Virtual tour for real estate: <span>how it works</span>','We capture the unit once it is tidy and ready to be seen.'),
+ tfaq('real estate',[('Can it be added to property listing sites?','You can share the link. Whether a site embeds it depends on that site.'),('How quickly is the tour ready?','The delivery date is stated in your quotation.'),('Is a floor plan included?','It is an optional extra.'),('Empty or furnished?','Both work. A furnished model unit usually presents better.'),('Can buyers measure distances?','Only with formats that support measuring. Tell us if you need it.'),('What does it cost?','৳10,000 – 20,000 is typical for a flat or house.'),('Does it bring more serious viewings?','Visitors who have seen the layout tend to ask more specific questions. We do not promise a figure.')]),
+ related('More <span>virtual tours</span>',rel('biz','show','splat','cost')),
+ start('Your property, <span>professionally presented</span>','property'))
 
-body=f'<section class="hero cta"><div class="wrap stagger"><span class="pill">Cost guide</span><h1>What does a virtual tour <span>cost?</span></h1><p>It depends mainly on the size of the space and what you add. Here is how we work it out.</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div></div></section>'
-body+=sec(head('Prices','Price by <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT.')+table([('Small location','from ৳8,000'),('House or flat','৳10,000 – 20,000'),('Commercial property or showroom','৳15,000 – 35,000'),('Hotel or resort','৳40,000 – 150,000'),('Convention centre','৳40,000 – 120,000'),('Chains or multiple locations','On discussion')]))
-body+=sec(head('Factors','What determines <span>the cost?</span>')+cards([('Size and complexity','Larger or divided spaces need more viewpoints.'),('Spaces and floors','Each floor and outdoor area adds time.'),('Travel','Distance to your location.'),('Add-ons','Floor plans, drone views and integrations.'),('Hosting and updates','Ongoing online hosting is agreed separately.'),('Method','360° photos or 3D Gaussian Splatting.')]))
-body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>','You agree one price for a defined result before we start, so a longer visit does not change your bill.'))
-body+=sec(head('Optional extras','Add if <span>you need</span>')+cards([('2D floor plan','A schematic plan beside the tour.'),('Google Street View link','Publish views to your Google listing.'),('Hosting and service','Keep the tour online and supported.'),('Re-shoot','Update rooms after renovation.')],4))
-body+=faq([('Is there a subscription?','No. Work is priced per job.'),('Is the quotation free?','Yes, requesting one has no cost.'),('Are these the final prices?','No. Your written quotation is the final price.')])
-body+=sec(head('By sector','See tours <span>per sector</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'][:-1])+'</div>')+cta('Your location, <span>professionally presented</span>','Tell us about it and we will quote.')
+# River cruises
+lead='Passengers and travel agents can explore cabins, dining, lounge and sun deck on any device.'
+out('tour-river-cruises.html','Virtual tour for river cruises',lead,
+ thero('River cruises','Virtual tour for <span>river cruises</span>',lead,quote_btns('vessel','View the vessel tour'),KUULA,'360° sample tour','PanoClick’s general demo. A vessel sample will be added.','Step on board'),
+ stats([('360°','cabins, decks and dining'),('No trips lost','we capture while docked'),('About 1 week','from shoot to live tour')],TIMING),
+ why('What does a virtual tour for <span>river cruises deliver?</span>',[('Direct bookings','Passengers book on your own page with more confidence.'),('Help for travel agents','Agents show the exact cabin type with one link.'),('Fewer mismatches','Guests know the cabin size and deck layout beforehand.'),('Visible in Google','Imagery can support your Google Maps listing.')]),
+ portfolio('A vessel tour <span>to explore</span>',[pcard(I_PHONE2,'Vessel project slot','A cruise vessel or launch tour will be shown here. Until then, open the general demo.',[('Cabins','To be added'),('Decks','To be added'),('Home ghat','To be added')],KUULA,'Step on board','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1),
+ pricing('How much does a virtual tour <span>for a river vessel cost?</span>','The price follows the decks, the cabin types and where the vessel is docked.','deck or cabin type','Prices for vessels',[('A few cabins or one deck','৳20,000 – 40,000'),('A full vessel','৳40,000 – 150,000'),('A fleet','On request')]),
+ how('Virtual tour for river cruises: <span>how it works</span>','We capture during a layover or maintenance stop, so trips are not interrupted.'),
+ tfaq('river cruises',[('Must the vessel leave service?','No. We work while it is docked.'),('Does every cabin need capturing?','Usually one cabin of each category.'),('Can travel agents and booking platforms use it?','Agents can use the link. Platforms decide whether they embed it.'),('What happens after a refit?','We re-shoot the changed areas.'),('How does it help travel agents?','They can show the vessel while the customer is still deciding.'),('How soon is the tour online?','After you approve the preview.'),('What does it cost?','From ৳20,000. You receive a fixed quotation.'),('Can passengers preview the vessel before booking?','Yes, from your website or a shared link.')]),
+ related('More <span>virtual tours</span>',rel('hotels','venues','cost','splat')),
+ start('Your vessel, <span>professionally presented</span>','vessel'))
+
+# Businesses
+lead='Customers, partners and job candidates can look around your office, factory or institution before they arrive.'
+out('tour-businesses.html','Virtual tour for businesses',lead,
+ thero('Businesses &amp; offices','Virtual tour for <span>businesses</span>',lead,quote_btns('business','View the business tour'),S1,'Interior 3D scene','Sample from SuperSplat, not made by PanoClick.','Explore this building'),
+ stats([('360°','workspaces and reception'),('2D floor plan','available from the same visit'),('About 1 week','from shoot to live tour')],TIMING,AREA),
+ why('What does a virtual tour <span>deliver for your business?</span>',[('Visitors see the site first','Clients know the place before the meeting.'),('Show candidates the workplace','Job applicants see where they would work.'),('Floor plan option','A plan helps people find their way.'),('Multiple locations','Link branches into one experience.')]),
+ portfolio('A business location <span>to explore</span>',[pcard(I_CAM,'Interior scene','An interior captured as a free-movement 3D scene.',[('Type','Interior'),('Sector','Business example'),('Tour','3D splat, third party')],S1,'Explore the building','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1,
+   'Offices, production floors, warehouses, clinics and schools can be captured.'),
+ pricing('How much does a virtual tour <span>for a business cost?</span>','The price follows the area, the floors and the number of locations.','restricted zone to plan around','Prices for businesses',[('A small office','from ৳8,000'),('Business premises','৳15,000 – 40,000'),('Multiple premises','On request')]),
+ how('The process for a <span>business virtual tour</span>','We capture only approved areas and work around your office hours.'),
+ tfaq('businesses',[('How soon is it online?','After you approve the preview.'),('Does the shoot disturb work?','We plan around your hours and move area by area.'),('Can we use it on our website and job adverts?','Yes, as a link or embed.'),('Do you make floor plans?','As an optional extra.'),('Does it work on mobile?','Yes, in the phone browser.'),('What does it cost?','From ৳8,000 for a small office.'),('Can you cover several locations?','Yes. Each is quoted and can be linked together.')]),
+ related('More <span>virtual tours</span>',rel('show','re','splat','cost')),
+ start('Your business, <span>professionally presented</span>','business'))
+
+# Cost guide
+kinds=[('Small location','A shop, café or office up to 1,000 sq ft.','from ৳8,000'),('House or flat','A home for sale or rent.','৳10,000 – 20,000'),('Commercial property','An office or commercial floor.','৳15,000 – 35,000'),('Larger commercial property','Several floors or a large site.','On request'),('Showroom or retail space','Display areas with product hotspots.','৳15,000 – 35,000'),('Hotel or resort','Room types and shared areas.','৳40,000 – 150,000'),('Convention centre','Halls, foyers and parking.','৳40,000 – 120,000'),('Chain or multiple locations','Branches linked together.','On request')]
+EXTRA=[('2D floor plan','A schematic plan beside the tour.','from ৳3,000'),('Google Street View linking','Views published to your Google listing.','from ৳6,000'),('Website or software integration','Embedding in your site or another system.','On request'),('Hosting and service','Keeping the tour online and supported.','On request'),('Re-shoot after renovation','Only the changed areas are captured again.','On request')]
+def pgrid(items,cols): return f'<div class="grid g{cols}">'+''.join(f'<article class="card kind"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><b>{pr}</b></article>' for i,(t,d,pr) in enumerate(items,1))+'</div>'
+QB='<div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a></div>'
+body=('<section class="hero"><div class="wrap"><div class="center-text stagger">'+crumb('Pricing')+'<span class="pill">Virtual tour cost</span><h1>How much does a <span>virtual tour cost?</span></h1><p class="lead-c">A small location starts at ৳8,000. The price covers planning, the site visit, editing and a tour link. Travel and extras are listed in your quotation.</p><div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a><a class="btn alt" href="#types">View prices per type</a></div></div>'
+ f'<figure class="feature-tour"><div class="demo" data-embed="{HAZ}" data-title="Hotel sample tour"><button class="btn">Explore this hotel</button></div><figcaption><b>Castle hotel tour</b><span>Public Matterport sample, not made by PanoClick.</span><a class="link" href="{HAZ}" target="_blank" rel="noopener">Explore this hotel ↗</a></figcaption></figure><p class="closer"><a href="#look">Take a closer look ↓</a></p></div></section>')
+body+=('<section class="tight" id="look"><div class="wrap"><p class="eyebrow mid">Price indication '+PRICE_KEEP+'</p><div class="card band stats s4">'+''.join(f'<div><b>{v}</b><small>{t}</small></div>' for v,t in [('৳8,000','from, small location'),('৳40k–150k','average hotel or resort'),('About 1 week','from shoot to live tour'),('Fixed','written quotations')])+'</div></div></section>')
+body+=sec(head('Prices','Prices per <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT.')+pgrid(kinds,4)+QB,'types')
+body+=sec(head('Factors','What determines <span>the price?</span>','Every quotation includes planning, capture, editing and delivery. These five points change the figure.')+numlist(factors('outdoor area')),'factors')
+body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>')+table([('Fixed quotation','Always'),('Reply to your request '+keep('Confirm we can reply within one working day'),'Within 1 working day'),('Tour online '+keep('Confirm our real delivery time'),'About one week')])+
+  '<p class="noteline">You agree one price for a defined result, so a longer visit does not change your bill. Not sure which format you need? <a class="link" href="virtual-tours.html#compare">Compare 360° and 3D</a>.</p>'+QB,'approach')
+body+=sec(head('Optional extras','Add if <span>you need</span>','Choose only what is useful for your location. '+PRICE_KEEP)+pgrid(EXTRA,3),'optional')
+body+=faq([('What does a hotel tour cost?','Usually ৳40,000 – 150,000, depending on size and room types.'),('Are there recurring costs?','There is no compulsory subscription. Hosting or updates are agreed separately.'),('How are renovation updates priced?','By the areas that need to be captured again.'),('How is a 3D tour different from 360° photos?','360° photos move between fixed viewpoints. 3D splats let you move freely through the space.'),('How fast do you send a quotation?','Send the details through the quotation form and we will reply with the price.'),('What changes the price most?','Floor area, the number of spaces and the add-ons.'),('What do you need to prepare a quote?','Location, approximate size, type of space and what you want to use the tour for.'),('How long until the tour is live?','Your quotation states the shoot and delivery dates.')])
+body+=sec(head('By sector','Tours <span>per sector</span>')+'<div class="grid g4">'+''.join(f'<article class="card rel"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">View ↗</a></article>' for i,(t,d,u) in enumerate([('Hotels','Rooms and facilities.','tour-hotels.html'),('Venues','Halls and layouts.','tour-venues.html'),('Real estate','Flats and floors.','tour-real-estate.html'),('Showrooms','Displays and aisles.','tour-showrooms.html')],1))+'</div>','sectors')
+body+='<section class="cta"><div class="wrap"><h2>Your location, <span>professionally presented</span></h2><p>Tell us about it and we will send a fixed quotation.</p><div class="actions"><a class="btn" href="contact.html#quote">Request a quote</a></div></div></section>'
 page('tour-cost.html','Virtual tour cost | PanoClick Bangladesh','What a virtual tour costs in Bangladesh and what decides the price.',body)
 
 # ---------- Organizations and Press ----------

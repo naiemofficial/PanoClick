@@ -29,3 +29,8 @@ Pages are generated: change tools/build.py, run `python3 tools/build.py`. Do not
 
 Not yet brought over: product spin and flipbook demos from the live site.
 Organizations and Press hold sample entries (marked Keep Y/N!); replace with real, permitted content.
+
+## Session 6
+- [x] Social icons redone with official brand marks and colours (contact page and footer)
+- [x] Seven Virtual Tours subpages rebuilt in panorastudio.com block order and item counts
+- [ ] Confirm the estimated shoot/delivery times, placeholder client names and sample projects (marked "Keep Y/N!")
