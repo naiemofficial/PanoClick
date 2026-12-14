@@ -18,7 +18,7 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 - (done) Reference design received as screenshots and recording; applied
 - Review every red "Keep Y/N!" note (hide all: REVIEW=False in tools/build.py)
 - Real WhatsApp number (now a placeholder +880 1700-000000)
-- Replace placeholder images: run tools/download-images.sh, or save files into assets/img with the same names
+- Images load from panoclick.com; a file saved in assets/img under the same name takes over after rebuilding (tools/download-images.sh)
 - Check the third-party sample tours play, and replace them with our own
 - (done) GitHub repository: naiemofficial/PanoClick, preview on GitHub Pages
 - Client logo files, if they are real clients

@@ -11,9 +11,10 @@ NAV=[('index.html','Home'),('virtual-tours.html','Virtual Tours'),('google-maps.
 IMAGES=set()
 
 def src(p):
-    """Images are served from assets/img; replace a placeholder by saving the real file under the same name."""
-    IMAGES.add(p); return 'assets/img/'+p.split('/')[-1]
-def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" alt="{alt}" loading="lazy" decoding="async">'
+    """The live panoclick.com image, unless a file with the same name has been saved in assets/img."""
+    IMAGES.add(p); f=p.split('/')[-1]
+    return 'assets/img/'+f if os.path.exists(os.path.join(ROOT,'assets/img',f)) else U+p
+def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" title="{p.split(chr(47))[-1] if REVIEW else chr(32)}" alt="{alt}" loading="lazy" decoding="async">'
 
 def keep(why):
     return f'<span class="keep" tabindex="0" data-tip="{why}">Keep Y/N!</span>' if REVIEW else ''
