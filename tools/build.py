@@ -9,6 +9,17 @@ MAP='https://maps.google.com/maps?cid=9837885015730556441'
 ADDR='BTI Premier Plaza, Suite 11/A, Level 02, Cha-90/A, Dhaka 1212, Bangladesh'
 NAV=[('index.html','Home'),('virtual-tours.html','Virtual Tours'),('google-maps.html','Google &amp; Maps'),('studio.html','Studio'),('pricing.html','Pricing'),('about.html','About'),('contact.html','Contact')]
 IMAGES=set()
+SUBS={'virtual-tours.html':[('tour-hotels.html','Hotels &amp; resorts'),('tour-venues.html','Venues &amp; conference centres'),('tour-showrooms.html','Showrooms &amp; retail'),('tour-real-estate.html','Real estate'),('tour-river-cruises.html','River cruises &amp; launches'),('tour-businesses.html','Businesses &amp; offices'),('tour-cost.html','What does a virtual tour cost?')],
+      'about.html':[('about.html','About PanoClick'),('organizations.html','Organizations'),('press.html','Press')]}
+def menu(name):
+    out=''
+    for u,n in NAV:
+        subs=SUBS.get(u,[])
+        cur=' aria-current=page' if u==name or name in [x for x,_ in subs] else ''
+        if not subs: out+=f'<a href="{u}"{cur}>{n}</a>'; continue
+        links=''.join(f'<a href="{x}"{" class=here" if x==name else ""}>{t}</a>' for x,t in subs)
+        out+=f'<div class="has"><a href="{u}"{cur}>{n}<span class="caret" aria-hidden="true"></span></a><div class="drop"><div>{links}</div></div></div>'
+    return out
 
 def src(p):
     """The live panoclick.com image, unless a file with the same name has been saved in assets/img."""
@@ -60,14 +71,14 @@ def applications(title='Who do we create <span>virtual tours</span> for?'):
 
 FOOTER=f'''<footer><div class="wrap"><div class="grid">
 <div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p></div>
-<div><h3>Navigation</h3>{''.join(f'<a href="{u}">{n}</a>' for u,n in NAV)}</div>
+<div><h3>Navigation</h3>{''.join(f'<a href="{u}">{n}</a>' for u,n in NAV)}<a href="organizations.html">Organizations</a><a href="press.html">Press</a></div>
 <div><h3>Contact</h3><a href="tel:+8801836969709">{TEL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{MAP}" target="_blank" rel="noopener">{ADDR}</a><a href="https://facebook.com/LgBangla" target="_blank" rel="noopener">Facebook</a></div>
 </div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="https://panoclick.com/privacy-policy/">Privacy</a> · <a href="https://panoclick.com/payment-policy/">Payment</a> · <a href="https://panoclick.com/terms/">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
 
-PRESELECT={'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
+PRESELECT={**{u:'re360' for u,_ in SUBS['virtual-tours.html']},'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
 def page(name,title,desc,body):
     if name in PRESELECT: body=body.replace('contact.html#quote',f'contact.html?service={PRESELECT[name]}#quote')
-    nav=''.join(f'<a href="{u}"{" aria-current=page" if u==name else ""}>{n}</a>' for u,n in NAV)
+    nav=menu(name)
     open(os.path.join(ROOT,name),'w').write(f'''<!doctype html>
 <html lang="en">
 <head>
@@ -153,7 +164,7 @@ body+=split(img('03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg','To
 body+=split(img('03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png','3D view of a full property layout'),'3D Gaussian Splatting','Move freely in <span>photoreal 3D</span>','A newer capture method that rebuilds a space in 3D from many images, so viewers are not limited to fixed standing points.',['Smooth free movement and fly-through','Natural look for reflections and fine detail','Web embed or video fly-through','Best for viewing; ask us if you need measurements'],True,'gaussian-splatting')
 body+=split(img('03/Drone-Capturing-360-Aerial-View-of-Large-Property-1024x595.jpg','Drone capturing a large property'),'Aerial 360°','Show the <span>surroundings</span>','Drone panoramas show the plot, access roads and neighbourhood, useful for land, projects and resorts.',['Several viewpoints and heights','Can be linked into your indoor tour','Flights depend on location, weather and permission'],id='aerial')
 body+=sec(head('Recent views','Examples of what <span>viewers see</span>')+'<div class="grid g2">'+img('03/Buyer-Exploring-Property-on-Mobile-Device.jpg','Viewing a property on a phone')+img('03/screen_3D_models-1200x594-1-1024x507.jpg','Site and context shown on screen')+'</div>')
-body+=compare()+gallery()+applications()+behind(True)+commitment()+process()
+body+=sec(head('By sector','Virtual tours for <span>your business</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'])+'</div>','sectors')+compare()+gallery()+applications()+behind(True)+commitment()+process()
 body+=sec(head('Price','What affects the <span>quotation</span>')+cards([('Size','Floor area and number of rooms or viewpoints.'),('Method','360° photos, Gaussian Splatting or drone.'),('Location','Travel within Bangladesh from Dhaka.'),('Extras','Floor plan, video, labels or website setup.')],4)+'<div class="actions center"><a class="btn alt" href="pricing.html">View pricing</a></div>')
 body+=faq([('Which option should I choose?','360° tours suit most spaces. Choose Gaussian Splatting for free movement in 3D, and add aerial views when the surroundings matter.'),('How long does it take?','Typically a few days, depending on the size of the space. We state the expected date in your quotation.'),('Can furnished and empty spaces both be captured?','Yes. Tidy, well-lit spaces give the best result.'),('Can you add drone views later?','Yes, subject to location and flight permission.')])
 body+=cta('Put your property <span>online in 360°</span>','Send us the size and location, and we will quote it.')
@@ -216,11 +227,91 @@ page('about.html','About PanoClick | A company of Infinitech Bangladesh','PanoCl
 # ---------- Contact ----------
 body=('<section class="hero cta"><div class="wrap stagger"><span class="pill">Contact</span><h1>Let\u2019s talk about <span>your space</span></h1><p>Send a quick message, or answer a few questions to get a quotation.</p>'
  '<div class="seg" role="tablist"><button role="tab" data-mode="contact" aria-selected="true">Contact</button><button role="tab" data-mode="quote" aria-selected="false">Quotation</button></div></div></section>')
-body+=sec('<div class="contact"><div class="card band" id="quote"><div id="forms"><noscript>Please call or email us.</noscript></div></div><aside class="card band">'
+body+=sec('<div class="contact"><div class="card band" id="quote"><div id="forms"><noscript>Please call or email us.</noscript></div></div><aside class="card band sidebar">'
  +img('03/questions-illustration.svg','','illus')+f'<h3>Reach us directly</h3><p><a href="tel:+8801836969709">{TEL}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p>{ADDR}</p><p><a class="link" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a></p></aside></div>')
 body+=sec('<div class="demo" data-embed="https://maps.google.com/maps?q=BTI+Premier+Plaza,+Cha-90/A,+Dhaka+1212&amp;output=embed" data-title="Office location"><button class="btn">Show our office on the map</button></div>')
 body+=f'<script src="{ver("assets/js/forms.js")}" defer></script>'
 page('contact.html','Contact &amp; Quotation | PanoClick','Contact PanoClick or request a quotation for virtual tours and visual services in Bangladesh.',body)
+
+# ---------- Virtual tour sector pages ----------
+SAMPLE_NOTE=keep('Swap in our own tour for this sector, or hide the section')
+def sample(url,title,note): return sec(head('Sample tour',title+' '+SAMPLE_NOTE)+embed(url,'Look inside','Open sample',note),'sample')
+HAZ='https://my.matterport.com/show/?m=kPkBtjFmUuw'; CLUB='https://my.matterport.com/show/?m=L3JcB3ez1sR'
+PRICE_KEEP=keep('Check every figure, or hide the price table')
+def sector(file,label,h1,lead,image,benefits,sm,factors,prices,faqs,cta_h):
+    body=hero(label,h1,lead,img(image,label),[('◈','Virtual tour',label)],('#benefits','What you get'))
+    body+=sec(head('Benefits','What does it <span>deliver?</span>')+cards(benefits,4),'benefits')+sample(*sm)
+    body+=sec(head('Cost','How much does <span>it cost?</span>','Each job gets its own written quotation. These points decide the price.')+cards(factors,4))
+    body+=sec(head('Prices','Indicative <span>ranges</span> '+PRICE_KEEP,'One-time fee in BDT.')+table(prices))
+    body+=process()+faq(faqs)
+    body+=sec(head('More','More <span>virtual tours</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'] if u!=file)+'</div>')
+    body+=cta(cta_h,'Request a price for your space. There is no obligation.')
+    page(file,label.replace('&amp;','and')+' virtual tour | PanoClick Bangladesh',lead,body)
+def F(extra): return [('Size','Floor area and number of rooms or viewpoints.'),('Spaces','Floors, outdoor areas and '+extra+'.'),('Travel','Distance to your location within Bangladesh.'),('Add-ons','Floor plan, labels, drone views or website setup.')]
+
+sector('tour-hotels.html','Hotels &amp; resorts','Let guests look in <span>before they book.</span>','A virtual tour shows your rooms, restaurant, halls and grounds to guests and event planners.','03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png',
+ [('Confident bookings','Guests see the room type before choosing it.'),('Event enquiries','Planners check banquet and meeting spaces online.'),('Visibility on Google','Tour views can also support your Google listing.'),('Easy to share','Send one link with a quotation or booking reply.')],
+ (HAZ,'A hotel, <span>room by room</span>','Public Matterport tour of Hazlewood Castle, not made by PanoClick.'),F('separate room types'),
+ [('Guest house or small hotel','৳25,000 – 50,000'),('Hotel or resort','৳40,000 – 150,000'),('Hotel group or several properties','On discussion')],
+ [('When do you shoot?','At a time that avoids disturbing guests, agreed with you in advance.'),('Do you capture every room?','Usually one of each room type, plus shared areas.'),('What happens after a renovation?','We can re-shoot only the changed areas.'),('Can visitors book from the tour?','We can add a button that links to your booking page.')],'Present your hotel <span>properly</span>')
+
+sector('tour-venues.html','Venues &amp; conference centres','Show the hall <span>before the site visit.</span>','Help organisers check your halls, stages and layouts online, for weddings, conferences and community events.','03/screen_3D_models-1200x594-1-1024x507.jpg',
+ [('Explore first','Organisers shortlist your venue before travelling.'),('Reach planners abroad','Families and companies outside Bangladesh can look around.'),('Explain layouts','Show entrances, stage, dining and parking together.'),('Label capacity','Add seating capacity and facilities as hotspots.')],
+ (CLUB,'A venue <span>you can walk</span>','Public Matterport tour, not made by PanoClick.'),F('halls'),
+ [('Single hall or community centre','৳15,000 – 40,000'),('Convention centre','৳40,000 – 120,000'),('Several venues','On discussion')],
+ [('Can you show different seating setups?','Yes, if each setup is arranged on the shoot day.'),('How long does the shoot take?','It depends on the number of halls. The quotation states it.'),('Can capacity be shown?','Yes, as labels inside the tour.')],'Fill your <span>event calendar</span>')
+
+sector('tour-showrooms.html','Showrooms &amp; retail','Keep your showroom <span>open online.</span>','Customers can walk through your showroom, shop or studio and see the display before visiting.','03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg',
+ [('Visit before visiting','Customers know what you stock and where.'),('Reach other districts','Buyers outside your city can browse.'),('Product hotspots','Link items to details or an order page.'),('Visibility on Google','Support your Google listing with inside views.')],
+ (KUULA,'Walk through <span>a space</span>','PanoClick’s general 360° sample.'),F('display zones'),
+ [('Small shop (up to 1,000 sq ft)','from ৳8,000'),('Showroom','৳15,000 – 35,000'),('Several outlets','On discussion')],
+ [('Can products link to our website?','Yes, hotspots can open a product page.'),('What if the display changes?','We can re-shoot the changed areas.'),('Do we need to close the shop?','Not usually, but a quiet time gives the best result.')],'Put your showroom <span>online</span>')
+
+sector('tour-real-estate.html','Real estate','Show the flat <span>to buyers anywhere.</span>','Developers and owners can show model units, ready flats and commercial floors to buyers in Bangladesh and abroad.','03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg',
+ [('Fewer wasted visits','Buyers check the layout first.'),('Remote buyers','Non-resident Bangladeshis can view from abroad.'),('Under construction','Show a model unit while the project is being built.'),('Easy follow-up','Sales teams send one link after a call.')],
+ (KUULA,'Walk through <span>a property</span>','PanoClick’s general 360° sample.'),F('balconies or rooftops'),
+ [('Apartment or house','৳10,000 – 20,000'),('Commercial floor','৳15,000 – 35,000'),('Whole project or several units','On discussion')],
+ [('Empty or furnished?','Both work. Furnished model units usually present best.'),('Can you include the surroundings?','Yes, with aerial 360°, subject to flight permission.'),('Is a floor plan included?','It is available as an extra.')],'Sell with a <span>clearer picture</span>')
+
+sector('tour-river-cruises.html','River cruises &amp; launches','Let passengers see the vessel <span>before they book.</span>','Show cabins, decks and dining areas of your cruise vessel or launch to passengers and travel agents.','03/Buyer-Exploring-Property-on-Mobile-Device.jpg',
+ [('Direct bookings','Passengers choose a cabin with confidence.'),('Help for agents','Agents can show the vessel while selling.'),('Fewer surprises','What guests saw is what they find.'),('Visibility on Google','Give your listing something to explore.')],
+ (KUULA,'How a tour <span>works</span>','General 360° sample. A vessel sample will be added.'),F('decks and cabin types'),
+ [('A few cabins and one deck','৳20,000 – 40,000'),('Full vessel','৳40,000 – 150,000'),('Fleet','On discussion')],
+ [('When can you shoot?','While the vessel is docked, between trips.'),('Do you capture every cabin?','Usually one of each cabin type.'),('What after a refit?','We can re-shoot the changed areas.')],'Present your vessel <span>properly</span>')
+
+sector('tour-businesses.html','Businesses &amp; offices','Introduce your workplace <span>online.</span>','Let customers, partners and job candidates look around your office, factory floor or institution.','04/camera-setup-inside-studio.jpg',
+ [('Preview the site','Visitors know the place before arriving.'),('Attract candidates','Show the working environment.'),('Floor plan option','Add a plan to help people find their way.'),('Several locations','Link branches into one experience.')],
+ ('https://superspl.at/s?id=1e56ea8e','Explore <span>an interior</span>','Sample 3D scene from SuperSplat, not made by PanoClick.'),F('restricted areas to leave out'),
+ [('Small office','from ৳8,000'),('Business premises','৳15,000 – 40,000'),('Multiple locations','On discussion')],
+ [('Will it disturb work?','We schedule around your hours.'),('Can private areas be left out?','Yes. We capture only the areas you approve.'),('Can it go on our website?','Yes, with the embed code we provide.')],'Open your doors <span>online</span>')
+
+body=f'<section class="hero cta"><div class="wrap stagger"><span class="pill">Cost guide</span><h1>What does a virtual tour <span>cost?</span></h1><p>It depends mainly on the size of the space and what you add. Here is how we work it out.</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div></div></section>'
+body+=sec(head('Prices','Price by <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT.')+table([('Small location','from ৳8,000'),('House or flat','৳10,000 – 20,000'),('Commercial property or showroom','৳15,000 – 35,000'),('Hotel or resort','৳40,000 – 150,000'),('Convention centre','৳40,000 – 120,000'),('Chains or multiple locations','On discussion')]))
+body+=sec(head('Factors','What determines <span>the cost?</span>')+cards([('Size and complexity','Larger or divided spaces need more viewpoints.'),('Spaces and floors','Each floor and outdoor area adds time.'),('Travel','Distance to your location.'),('Add-ons','Floor plans, drone views and integrations.'),('Hosting and updates','Ongoing online hosting is agreed separately.'),('Method','360° photos or 3D Gaussian Splatting.')]))
+body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>','You agree one price for a defined result before we start, so a longer visit does not change your bill.'))
+body+=sec(head('Optional extras','Add if <span>you need</span>')+cards([('2D floor plan','A schematic plan beside the tour.'),('Google Street View link','Publish views to your Google listing.'),('Hosting and service','Keep the tour online and supported.'),('Re-shoot','Update rooms after renovation.')],4))
+body+=faq([('Is there a subscription?','No. Work is priced per job.'),('Is the quotation free?','Yes, requesting one has no cost.'),('Are these the final prices?','No. Your written quotation is the final price.')])
+body+=sec(head('By sector','See tours <span>per sector</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'][:-1])+'</div>')+cta('Your location, <span>professionally presented</span>','Tell us about it and we will quote.')
+page('tour-cost.html','Virtual tour cost | PanoClick Bangladesh','What a virtual tour costs in Bangladesh and what decides the price.',body)
+
+# ---------- Organizations and Press ----------
+def plain_hero(pill,h1,text): return f'<section class="hero cta"><div class="wrap stagger"><span class="pill">{pill}</span><h1>{h1}</h1><p>{text}</p></div></section>'
+def org(mark,name,role,text,tag,url=''):
+    link=f'<a class="link" href="{url}" target="_blank" rel="noopener">Visit website →</a>' if url else ''
+    return f'<article class="card"><div class="orghead"><span class="logo">{mark}</span><div><h3>{name}</h3><small>{role}</small></div></div><p>{text}</p><span class="tag">{tag}</span>{link}</article>'
+body=plain_hero('Organizations','The <span>organisations</span>','Who is behind PanoClick, and who we work with.')
+body+=sec('<h2>Core organisations</h2><div class="grid g2 top">'+org('P','PanoClick','Virtual tours and visual content','360° tours, Google Street View, maps, product views and digital menus across Bangladesh.','Studio')+org('I','Infinitech Bangladesh','Parent company','The parent company of PanoClick, and the place to go for a dedicated website.','Parent','https://infinitech.com.bd/')+'</div>')
+body+=sec('<h2>Clients and partners '+keep('Sample entries: add real names with permission, or hide')+'</h2><div class="grid top">'+''.join(org(i,f'Client name {i}','Sector','A short line about the work done for this client.','Sample') for i in (1,2,3,4,5,6))+'</div>')
+body+=cta('Interested in <span>collaboration?</span>','Developers, agencies, hotels and event venues are welcome to talk to us.')
+page('organizations.html','Organizations | PanoClick','PanoClick, its parent company Infinitech Bangladesh, and partners.',body)
+
+body=plain_hero('Press &amp; media','In the <span>news</span>','News, coverage and brand material for PanoClick.')
+note=keep('Sample entries: add real coverage or hide this page')
+body+=sec(f'<article class="card band feature"><span class="tag">Featured</span><h3>Your featured story headline {note}</h3><p>A one-line summary of the article or announcement goes here.</p></article>')
+body+=sec('<h2>Media coverage '+note+'</h2><div class="list top">'+''.join(f'<article class="card row"><time>Month Year</time><div><span class="tag">Publication</span><p>Headline of coverage {i}</p></div></article>' for i in (1,2,3))+'</div>')
+body+=sec('<h2>Brand logos</h2><div class="grid top">'+''.join(f'<figure class="card logobox">{img(p,n,"mark")}<figcaption>{n}</figcaption></figure>' for p,n in [('03/PanoClick-Logo-Only.png','Logo mark'),('03/PanoClick-Favicon.png','Icon')])+'</div>')
+body+=f'<section class="cta"><div class="wrap"><h2>Media <span>inquiries</span></h2><p>For interviews and press questions, please get in touch.</p><div class="actions"><a class="btn" href="contact.html">Contact</a><a class="btn alt" href="mailto:{MAIL}">Email directly</a></div></div></section>'
+page('press.html','Press | PanoClick','Press and media information for PanoClick.',body)
 
 # Script the owner runs on their own computer to copy images into the repo
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))

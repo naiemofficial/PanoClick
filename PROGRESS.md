@@ -6,7 +6,8 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 2. [x] Page transitions, language switcher (English only), contact footer; Virtual Tours (Real Estate 360, 3D Gaussian Splatting, Aerial 360), then Google & Maps (Street View, My Maps)
 3. [x] Studio, Pricing (BDT estimates), About; commitment, compare and sample-tour sections
 4. [x] Contact <-> Quotation multi-step form (frontend only: opens email or copies text); sliding menu; bottom-only toast
-5. [ ] Legal pages, polish, mobile check, then decide backend
+5. [x] Virtual Tours dropdown (6 sector pages + cost guide), Organizations, Press, sticky sidebar, back arrow
+6. [ ] Legal pages, polish, mobile check, then decide backend
 
 ## Decisions
 - Email: contact@panoclick.com
@@ -27,3 +28,4 @@ Plan doc: https://claude.ai/artifact/C9e1UXvHh4LnijbCZa4ZTD
 Pages are generated: change tools/build.py, run `python3 tools/build.py`. Do not edit the .html files by hand.
 
 Not yet brought over: product spin and flipbook demos from the live site.
+Organizations and Press hold sample entries (marked Keep Y/N!); replace with real, permitted content.
