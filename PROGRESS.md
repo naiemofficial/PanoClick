@@ -33,7 +33,7 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 ## Session 6
 - [x] Social icons redone with official brand marks and colours (contact page and footer)
 - [x] Seven Virtual Tours subpages rebuilt in panorastudio.com block order and item counts
-- [ ] Confirm the estimated shoot/delivery times, placeholder client names and sample projects (marked "Keep Y/N!")
+- [ ] Confirm placeholder client names and sample projects (marked "Keep Y/N!")
 - [x] Privacy, Payment and Terms pages (rewritten from the live policies; check wording)
-- [x] 5% tax note on pricing pages; mobile menu fixed
+- [x] Mobile menu fixed; typical shoot and delivery times added
 - [ ] Next: owner review of "Keep Y/N!" notes, then decide the backend
