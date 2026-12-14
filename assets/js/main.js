@@ -1,5 +1,5 @@
 const root = document.documentElement, themeBtn = document.getElementById('theme');
-const setTheme = t => { root.dataset.theme = t; themeBtn.firstElementChild.textContent = t === 'dark' ? '☾' : '☀'; };
+const setTheme = t => { root.dataset.theme = t; themeBtn.firstElementChild.className = 'fa-solid ' + (t === 'dark' ? 'fa-moon' : 'fa-sun-bright'); };
 setTheme(root.dataset.theme);
 themeBtn.onclick = () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
