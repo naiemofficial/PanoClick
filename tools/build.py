@@ -28,6 +28,41 @@ def src(p):
     return 'assets/img/'+f if os.path.exists(os.path.join(ROOT,'assets/img',f)) else U+p
 def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" title="{p.split(chr(47))[-1] if REVIEW else chr(32)}" alt="{alt}" loading="lazy" decoding="async">'
 
+# Picture at the top of every numbered card: title -> short image name
+PICS={'ui':'03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg','bmap':'03/Buisness-on-Google-Maps.png','phone':'03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg','phone2':'03/Buyer-Exploring-Property-on-Mobile-Device.jpg','drone':'03/Drone-Capturing-360-Aerial-View-of-Large-Property-1024x595.jpg','gbp':'03/GBP-Header-Graphic-979x1024.png','gsvp':'03/GSVP-Square-min.png','doll':'03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png','hero':'03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png','ecom':'03/ecommerce-360-product-view-1024x576.jpg','mapd':'03/mymaps-desktop-1024x576.png','mapm':'03/mymaps-tablet-and-phone.jpg','map3d':'03/SUPER-DETAILED-3D-Map-1024x576.jpg','screen':'03/screen_3D_models-1200x594-1-1024x507.jpg','word':'03/word-image-1.png','ask':'03/questions-illustration.svg','flip':'04/3d-flipbook-min-1024x835.png','flipi':'04/interactive-flipbook-min-1024x550.png','s2':'04/Slide2.jpg','s3':'04/Slide3-scaled.jpg','s4':'04/Slide4-scaled.jpg','expert':'04/Virtual-Tour-Expert-1024x694.jpg','cam':'04/camera-setup-inside-studio.jpg','menu':'04/digital-food-menu-for-restaurants-on-laptop-and-mobile-1024x768.jpg','wed':'04/drone-wedding-aerial-shot.jpg','deal':'04/handshake-deal.svg'}
+CARD_PIC={}
+for _k,_titles in {
+ 'ui':['Make it easy to open','Interactive info points','Custom tour theme or skin','Virtual tour for hotels','Method'],
+ 'bmap':['Visible in Google','Location','Shops and showrooms'],
+ 'phone':['Real estate','Easy to share','Visitors see the site first','Reach beyond your area','Reach beyond the city','QR code display','Direct bookings'],
+ 'phone2':['More targeted viewings','Always open','House or flat','Experience before the visit'],
+ 'drone':['Schools, clinics and offices','Larger commercial property','Respect for your premises','Reach organisers abroad','Wider reach'],
+ 'gbp':['Google Business Profile help','Multiple locations'],
+ 'gsvp':['Google Street View linking'],
+ 'doll':['Commercial property','2D floor plan','Floor plan option','Size and complexity','Plan the layout','Size','3D Gaussian Splatting','Add-on: one tour per room type'],
+ 'hero':['Show it as it is','Hotels and resorts','Hotels','Hotel or resort','Virtual tour for real estate','Clearer view before booking','Reach beyond your area'],
+ 'ecom':['Online shops'],
+ 's3':['Help for travel agents','Furniture and appliance brands'],
+ 'mapd':['Offices and institutions','Chain or multiple locations'],
+ 'mapm':['Bangla and English labels'],
+ 'map3d':['Stand out in listings','Virtual tour for river cruises'],
+ 'screen':['Venues and community centres','Venues','Virtual tour for venues','Website or software integration','Explore before the site visit','Stronger event sales','Convention centre'],
+ 'word':['Fewer mismatches','Fewer wasted visits','Virtual showroom'],
+ 'ask':['What does a virtual tour cost?','Explain before we charge'],
+ 'flip':['Manufacturers','Add-ons','Extras'],
+ 'flipi':['Landing page','Works with your website'],
+ 's2':['Real estate developers','Video fly-through'],
+ 's4':['Fashion and accessories','Re-shoot after renovation'],
+ 'expert':['Preview before publishing','Showrooms and retail','Showrooms','Showroom or retail space','Virtual tour for businesses','Gyms and studios','Show candidates the workplace'],
+ 'cam':['Clinics and diagnostic centres','Small location','Hosting and updates','Hosting and service'],
+ 'menu':['Restaurants and cafés'],
+ 'deal':['Scope and price first'],
+ 'wed':[],
+}.items():
+    for _t in _titles: CARD_PIC[_t]=_k
+def pic(title):
+    k=CARD_PIC[title]; p=PICS[k]
+    return img(p,title,'thumb contain' if k in ('ask','deal','gsvp') else 'thumb')
 def keep(why):
     return f'<span class="keep" tabindex="0" data-tip="{why}">Keep Y/N!</span>' if REVIEW else ''
 def ver(f): return f+'?v='+hashlib.md5(open(os.path.join(ROOT,f),'rb').read()).hexdigest()[:8]  # beats browser cache
@@ -35,7 +70,7 @@ def head(eyebrow,h2,sub=''):
     return f'<div class="head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div>'
 def sec(inner,id=''): return f'<section{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="wrap">{inner}</div></section>'
 def cards(items,cols=3):
-    return f'<div class="grid g{cols}">'+''.join(f'<article class="card"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(items,1))+'</div>'
+    return f'<div class="grid g{cols}">'+''.join(f'<article class="card">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(items,1))+'</div>'
 def ticks(items): return '<ul class="ticks">'+''.join(f'<li>{x}</li>' for x in items)+'</ul>'
 def split(image,eyebrow,h2,text,points,flip=False,id='',btn=True):
     b='<div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div>' if btn else ''
@@ -302,7 +337,7 @@ def how(h2,shoot):
 def tfaq(label,items):
     return sec(head('FAQ',f'Questions about a <span>virtual tour for {label}</span>')+'<div class="faq">'+''.join(f'<details class="card"><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>','faq')
 def related(h2,items):
-    return sec(head('Related',h2)+'<div class="grid g4">'+''.join(f'<article class="card rel"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">{b} ↗</a></article>' for i,(t,d,b,u) in enumerate(items,1))+'</div>','related')
+    return sec(head('Related',h2)+'<div class="grid g4">'+''.join(f'<article class="card rel">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">{b} ↗</a></article>' for i,(t,d,b,u) in enumerate(items,1))+'</div>','related')
 def start(h2,thing):
     return (f'<section class="cta"><div class="wrap"><p class="eyebrow">Get started</p><h2>{h2}</h2><p>Send us the location and size. Asking for a price is free and carries no obligation.</p>'
       f'<div class="actions"><a class="btn" href="contact.html#quote">Request a quote for your {thing}</a></div></div></section>')
@@ -423,7 +458,7 @@ out('tour-businesses.html','Virtual tour for businesses',lead,
 # Cost guide
 kinds=[('Small location','A shop, café or office up to 1,000 sq ft.','from ৳8,000'),('House or flat','A home for sale or rent.','৳10,000 – 20,000'),('Commercial property','An office or commercial floor.','৳15,000 – 35,000'),('Larger commercial property','Several floors or a large site.','On request'),('Showroom or retail space','Display areas with product hotspots.','৳15,000 – 35,000'),('Hotel or resort','Room types and shared areas.','৳40,000 – 150,000'),('Convention centre','Halls, foyers and parking.','৳40,000 – 120,000'),('Chain or multiple locations','Branches linked together.','On request')]
 EXTRA=[('2D floor plan','A schematic plan beside the tour.','from ৳3,000'),('Google Street View linking','Views published to your Google listing.','from ৳6,000'),('Website or software integration','Embedding in your site or another system.','On request'),('Hosting and service','Keeping the tour online and supported.','On request'),('Re-shoot after renovation','Only the changed areas are captured again.','On request')]
-def pgrid(items,cols): return f'<div class="grid g{cols}">'+''.join(f'<article class="card kind"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><b>{pr}</b></article>' for i,(t,d,pr) in enumerate(items,1))+'</div>'
+def pgrid(items,cols): return f'<div class="grid g{cols}">'+''.join(f'<article class="card kind">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><b>{pr}</b></article>' for i,(t,d,pr) in enumerate(items,1))+'</div>'
 QB='<div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a></div>'
 body=('<section class="hero"><div class="wrap"><div class="center-text stagger">'+crumb('Pricing')+'<span class="pill">Virtual tour cost</span><h1>How much does a <span>virtual tour cost?</span></h1><p class="lead-c">A small location starts at ৳8,000. The price covers planning, the site visit, editing and a tour link. Travel and extras are listed in your quotation.</p><div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a><a class="btn alt" href="#types">View prices per type</a></div></div>'
  f'<figure class="feature-tour"><div class="demo" data-embed="{HAZ}" data-title="Hotel sample tour"><button class="btn">Explore this hotel</button></div><figcaption><b>Castle hotel tour</b><span>Public Matterport sample, not made by PanoClick.</span><a class="link" href="{HAZ}" target="_blank" rel="noopener">Explore this hotel ↗</a></figcaption></figure><p class="closer"><a href="#look">Take a closer look ↓</a></p></div></section>')
@@ -434,7 +469,7 @@ body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>')+table([('F
   '<p class="noteline">You agree one price for a defined result, so a longer visit does not change your bill. Not sure which format you need? <a class="link" href="virtual-tours.html#compare">Compare 360° and 3D</a>.</p>'+QB,'approach')
 body+=sec(head('Optional extras','Add if <span>you need</span>','Choose only what is useful for your location. '+PRICE_KEEP)+pgrid(EXTRA,3),'optional')
 body+=faq([('What does a hotel tour cost?','Usually ৳40,000 – 150,000, depending on size and room types.'),('Are there recurring costs?','There is no compulsory subscription. Hosting or updates are agreed separately.'),('How are renovation updates priced?','By the areas that need to be captured again.'),('How is a 3D tour different from 360° photos?','360° photos move between fixed viewpoints. 3D splats let you move freely through the space.'),('How fast do you send a quotation?','Usually within 1–2 working days of receiving your details through the quotation form.'),('What changes the price most?','Floor area, the number of spaces and the add-ons.'),('What do you need to prepare a quote?','Location, approximate size, type of space and what you want to use the tour for.'),('How long until the tour is live?','Usually 3–7 days after the shoot.')])
-body+=sec(head('By sector','Tours <span>per sector</span>')+'<div class="grid g4">'+''.join(f'<article class="card rel"><span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">View ↗</a></article>' for i,(t,d,u) in enumerate([('Hotels','Rooms and facilities.','tour-hotels.html'),('Venues','Halls and layouts.','tour-venues.html'),('Real estate','Flats and floors.','tour-real-estate.html'),('Showrooms','Displays and aisles.','tour-showrooms.html')],1))+'</div>','sectors')
+body+=sec(head('By sector','Tours <span>per sector</span>')+'<div class="grid g4">'+''.join(f'<article class="card rel">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><a class="link" href="{u}">View ↗</a></article>' for i,(t,d,u) in enumerate([('Hotels','Rooms and facilities.','tour-hotels.html'),('Venues','Halls and layouts.','tour-venues.html'),('Real estate','Flats and floors.','tour-real-estate.html'),('Showrooms','Displays and aisles.','tour-showrooms.html')],1))+'</div>','sectors')
 body+='<section class="cta"><div class="wrap"><h2>Your location, <span>professionally presented</span></h2><p>Tell us about it and we will send a fixed quotation.</p><div class="actions"><a class="btn" href="contact.html#quote">Request a quote</a></div></div></section>'
 page('tour-cost.html','Virtual tour cost | PanoClick Bangladesh','What a virtual tour costs in Bangladesh and what decides the price.',body)
 

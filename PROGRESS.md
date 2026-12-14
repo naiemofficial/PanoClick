@@ -37,3 +37,4 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - [x] Privacy, Payment and Terms pages (rewritten from the live policies; check wording)
 - [x] Mobile menu fixed; typical shoot and delivery times added
 - [ ] Next: owner review of "Keep Y/N!" notes, then decide the backend
+- [x] Picture on top of every numbered card (mapping: CARD_PIC in tools/build.py); owner to review the look

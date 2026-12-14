@@ -12,6 +12,7 @@ curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Matterport-Dollhouse
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/PanoClick-Favicon.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/PanoClick-Logo-Only.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/SUPER-DETAILED-3D-Map-1024x576.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/ecommerce-360-product-view-1024x576.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-desktop-1024x576.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/mymaps-tablet-and-phone.jpg"

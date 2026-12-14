@@ -230,3 +230,6 @@ section.tight{padding:22px 0}
 /* open mobile menu drops below the header instead of squashing it */
 @media(max-width:1080px){header nav{position:absolute;top:58px;inset-inline:16px}.has>a{justify-content:space-between}}
 .clause li{font-size:.9rem}.legal .noteline{margin:0 0 14px;text-align:left}
+/* picture on top of numbered cards */
+.thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--soft)}.thumb.contain{object-fit:contain;padding:12px}
+.rel .thumb,.kind .thumb{flex:none}
