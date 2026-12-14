@@ -301,11 +301,11 @@ def thero(label,h1,lead,buttons,url,title,note,explore,eyebrow=''):
       f'<figure class="feature-tour"><div class="demo poster" data-embed="{url}" data-title="{title}">{poster}<button class="explore"><i class="fa-solid fa-play" aria-hidden="true"></i><span><b>{title}</b><small>{explore}</small></span><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></button></div>'
       f'<figcaption><span>{note}</span><a class="link" href="{url}" target="_blank" rel="noopener">Open in a new tab <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a></figcaption></figure></div>'
       '<p class="closer"><a href="#look">Take a closer look <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></p></div></section>')
-def stats(items,area='',side='',note='Typical times. They vary with size and layout.'):
+def stats(items,area='',side='',note=''):
     if area: side=f'<p class="eyebrow">Service area</p><p class="vnames">{area}</p>'
-    right=f'<div class="vside">{side}</div>' if side else ''
-    return (f'<section class="vband" id="look"><div class="wrap"><div class="vrow"><div class="vstats">'+''.join(f'<div><b>{v}</b><small>{t}</small></div>' for v,t in items)+
-      f'</div>{right}</div><p class="vnote">{note}</p></div></section>')
+    if not side: side='<p class="eyebrow">Good to know</p>'
+    return (f'<section class="vband" id="look"><div class="wrap vrow"><div class="vstats">'+''.join(f'<div><b>{v}</b><small>{t}</small></div>' for v,t in items)+
+      f'</div><div class="vside">{side}<p class="vnote">{note}</p></div></div></section>')
 def names(label,items):
     return f'<p class="eyebrow">{label} '+keep('Placeholder names: add real clients with permission, or hide this list')+'</p><p class="vnames">'+' · '.join(f'<span>{x}</span>' for x in items)+'</p>'
 def why(h2,items):
@@ -371,7 +371,7 @@ NAMES=lambda w,n:[f'{w} name {i}' for i in range(1,n+1)]
 lead='Guests and event planners can look through your rooms, lobby, restaurant and facilities on any device before they book.'
 out('tour-hotels.html','Virtual tour for hotels',lead,
  thero('Hotels','Virtual tour for <span>hotels</span>',lead,quote_btns('hotel','View hotel tours'),HAZ,'Hazlewood Castle hotel','Public Matterport sample, not made by PanoClick.','Explore this hotel'),
- stats([('360°','rooms, lobby and grounds'),('4–6 hours','to capture an average hotel'),('3–7 days','from shoot to live tour')],side=names('Hotels on this site',NAMES('Hotel',5))),
+ stats([('360°','rooms, lobby and grounds'),('4–6 hours','to capture an average hotel'),('3–7 days','from shoot to live tour')],side=names('Hotels on this site',NAMES('Hotel',5)),note='Typical times. They vary with the size of the property and the number of room types.'),
  why('What does a virtual tour for <span>hotels deliver?</span>',[('Clearer view before booking','Guests judge whether the room fits before they reserve.'),('Stronger event sales','Planners get one link for halls and meeting rooms.'),('Visible in Google','Street View imagery can appear on your Google Maps listing.'),('Easy to share','Send the link to everyone involved in the decision.')]),
  portfolio('Hotel tours <span>to explore</span>',[pcard(I_HOTEL,'Castle hotel','A hotel and restaurant, room by room.',F('Matterport','Hotel and restaurant'),HAZ),
    pcard(I_HALL,'Restaurant and club house','Dining and social areas as guests would see them.',F('Matterport','Dining areas'),CLUB),
@@ -388,7 +388,7 @@ out('tour-hotels.html','Virtual tour for hotels',lead,
 lead='Organisers can check your halls, stage and layouts online before they travel for a site visit.'
 out('tour-venues.html','Virtual tour for venues',lead,
  thero('Venues','Virtual tour for <span>venues</span>',lead,quote_btns('venue','View venue tours'),CLUB,'Restaurant and club house','Public Matterport sample, not made by PanoClick.','Explore this venue'),
- stats([('360°','halls, entrances and parking'),('½ to 1 day','to capture a convention centre'),('3–7 days','from shoot to live tour')],side=names('Venues on this site',NAMES('Venue',5))),
+ stats([('360°','halls, entrances and parking'),('½ to 1 day','to capture a convention centre'),('3–7 days','from shoot to live tour')],side=names('Venues on this site',NAMES('Venue',5)),note='Typical times. They vary with the number and size of halls.'),
  why('What does a virtual tour for <span>venues deliver?</span>',[('Explore before the site visit','One link shows the spaces to every decision maker.'),('Reach organisers abroad','Families and companies outside Bangladesh can look around first.'),('Works with your website','Embed the tour beside your hall details and enquiry form.'),('Plan the layout','Planners see entrances, pillars and stage position, with capacity shown as labels.')]),
  portfolio('Venue tours <span>to explore</span>',[pcard(I_HALL,'Club house','Function and dining spaces in one tour.',F('Matterport','Club house'),CLUB),
    pcard(I_HOTEL,'Castle venue','Halls and rooms of a hotel venue.',F('Matterport','Hotel venue'),HAZ),
@@ -405,7 +405,7 @@ out('tour-venues.html','Virtual tour for venues',lead,
 lead='Customers can walk through your showroom, shop or studio at any hour and arrive knowing what they want.'
 out('tour-showrooms.html','Virtual showroom for retail',lead,
  thero('Showrooms &amp; retail','Virtual showroom for <span>retail</span>',lead,quote_btns('showroom','View showroom tours'),KUULA,'360° sample tour','PanoClick’s general 360° demo.','Explore this showroom'),
- stats([('360°','displays and aisles'),('2–4 hours','to capture an average showroom'),('3–7 days','from shoot to live tour')],side=names('Showrooms on this site',NAMES('Brand',4))),
+ stats([('360°','displays and aisles'),('2–4 hours','to capture an average showroom'),('3–7 days','from shoot to live tour')],side=names('Showrooms on this site',NAMES('Brand',4)),note='Typical times. They vary with the floor area and the number of display zones.'),
  why('What does a virtual showroom <span>deliver for your business?</span>',[('Experience before the visit','Customers come in with a clearer idea of what they want.'),('Wider reach','Buyers in other districts can browse and share the link.'),('Interactive info points','Add text, video or product links on the items you choose.'),('Visible in Google','Street View imagery can show your space in Maps and Search.')]),
  portfolio('A virtual showroom <span>to explore</span>',[pcard(I_UI,'Showroom-style 360° tour','See how hotspots guide a visitor through a space.',[('Type','360° tour'),('Sector','Retail example'),('Tour','Linked viewpoints')],KUULA,'Explore the showroom','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1),
  pricing('How much does a <span>virtual showroom cost?</span>','The price follows the floor area, the display zones and the hotspots you want.','display zone','Prices for showrooms',[('A small shop or studio (to 1,000 sq ft)','from ৳8,000'),('A showroom','৳15,000 – 35,000'),('Several outlets','On request')]),
@@ -418,7 +418,7 @@ out('tour-showrooms.html','Virtual showroom for retail',lead,
 lead='Buyers and tenants can shortlist online and visit only the properties that suit them.'
 out('tour-real-estate.html','Virtual tour for real estate',lead,
  thero('Real estate','Virtual tour for <span>real estate</span>',lead,quote_btns('property','View property tours'),S2,'Apartment 3D scene','Sample from SuperSplat, not made by PanoClick.','Explore this property'),
- stats([('360°','rooms and balconies'),('1–2 hours','to capture an average flat'),('3–7 days','from shoot to live tour'),('All BD','service area')],AREA),
+ stats([('360°','rooms and balconies'),('1–2 hours','to capture an average flat'),('3–7 days','from shoot to live tour'),('All BD','service area')],AREA,note='Typical times. They vary with the unit size and the number of floors.'),
  why('What does a virtual tour for <span>real estate deliver?</span>',[('More targeted viewings','Buyers check the layout first, so fewer visits are wasted.'),('Reach beyond the city','Non-resident Bangladeshis and investors can view from abroad.'),('Floor plan option','A simple plan can sit beside the tour.'),('Stand out in listings','Give people more than a few photos to look at.')]),
  portfolio('Property tours <span>to explore</span>',[pcard(I_PHONE,'Apartment','A flat you can move through freely.',[('Type','Apartment'),('Use','Sale or rent'),('Format','3D splat, third party')],S2),
    pcard(I_PHONE2,'House','A whole house as one 3D scene.',[('Type','House'),('Use','Sale or rent'),('Format','3D splat, third party')],S3)],2,
@@ -433,7 +433,7 @@ out('tour-real-estate.html','Virtual tour for real estate',lead,
 lead='Passengers and travel agents can explore cabins, dining, lounge and sun deck on any device.'
 out('tour-river-cruises.html','Virtual tour for river cruises',lead,
  thero('River cruises','Virtual tour for <span>river cruises</span>',lead,quote_btns('vessel','View the vessel tour'),KUULA,'360° sample tour','PanoClick’s general demo. A vessel sample will be added.','Step on board'),
- stats([('360°','cabins, decks and dining'),('No trips lost','we capture while docked'),('3–7 days','from shoot to live tour')]),
+ stats([('360°','cabins, decks and dining'),('No trips lost','we capture while docked'),('3–7 days','from shoot to live tour')],note='Typical times. They vary with the number of decks and cabin types.'),
  why('What does a virtual tour for <span>river cruises deliver?</span>',[('Direct bookings','Passengers book on your own page with more confidence.'),('Help for travel agents','Agents show the exact cabin type with one link.'),('Fewer mismatches','Guests know the cabin size and deck layout beforehand.'),('Visible in Google','Imagery can support your Google Maps listing.')]),
  portfolio('A vessel tour <span>to explore</span>',[pcard(I_PHONE2,'Vessel project slot','A cruise vessel or launch tour will be shown here. Until then, open the general demo.',[('Cabins','To be added'),('Decks','To be added'),('Home ghat','To be added')],KUULA,'Step on board','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1),
  pricing('How much does a virtual tour <span>for a river vessel cost?</span>','The price follows the decks, the cabin types and where the vessel is docked.','deck or cabin type','Prices for vessels',[('A few cabins or one deck','৳20,000 – 40,000'),('A full vessel','৳40,000 – 150,000'),('A fleet','On request')]),
@@ -446,7 +446,7 @@ out('tour-river-cruises.html','Virtual tour for river cruises',lead,
 lead='Customers, partners and job candidates can look around your office, factory or institution before they arrive.'
 out('tour-businesses.html','Virtual tour for businesses',lead,
  thero('Businesses &amp; offices','Virtual tour for <span>businesses</span>',lead,quote_btns('business','View the business tour'),S1,'Interior 3D scene','Sample from SuperSplat, not made by PanoClick.','Explore this building'),
- stats([('360°','workspaces and reception'),('2D floor plan','available from the same visit'),('3–7 days','from shoot to live tour')],AREA),
+ stats([('360°','workspaces and reception'),('2D floor plan','available from the same visit'),('3–7 days','from shoot to live tour')],AREA,note='Typical times. They vary with the area, floors and number of locations.'),
  why('What does a virtual tour <span>deliver for your business?</span>',[('Visitors see the site first','Clients know the place before the meeting.'),('Show candidates the workplace','Job applicants see where they would work.'),('Floor plan option','A plan helps people find their way.'),('Multiple locations','Link branches into one experience.')]),
  portfolio('A business location <span>to explore</span>',[pcard(I_CAM,'Interior scene','An interior captured as a free-movement 3D scene.',[('Type','Interior'),('Sector','Business example'),('Tour','3D splat, third party')],S1,'Explore the building','<a class="btn alt" href="virtual-tours.html#samples">View all samples</a>')],1,
    'Offices, production floors, warehouses, clinics and schools can be captured.'),
@@ -462,7 +462,7 @@ EXTRA=[('2D floor plan','A schematic plan beside the tour.','from ৳3,000'),('G
 def pgrid(items,cols): return f'<div class="grid g{cols}">'+''.join(f'<article class="card kind">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p><b>{pr}</b></article>' for i,(t,d,pr) in enumerate(items,1))+'</div>'
 QB='<div class="actions center"><a class="btn" href="contact.html#quote">Request a quote</a></div>'
 body=thero('Pricing','How much does a <span>virtual tour cost?</span>','A small location starts at ৳8,000. The price covers planning, the site visit, editing and a tour link. Travel and extras are listed in your quotation.','<a class="btn" href="contact.html#quote">Request a quote</a><a class="btn alt" href="#types">View prices per type</a>',HAZ,'Castle hotel tour','Public Matterport sample, not made by PanoClick.','Explore this hotel','Virtual tour cost')
-body+=stats([('৳8,000','from, small location'),('৳40k–150k','average hotel or resort'),('3–7 days','from shoot to live tour'),('Fixed','written quotations')],side='<p class="eyebrow">Price indication '+PRICE_KEEP+'</p><p class="vnames">One-time fee in BDT</p>')
+body+=stats([('৳8,000','from, small location'),('৳40k–150k','average hotel or resort'),('3–7 days','from shoot to live tour'),('Fixed','written quotations')],side='<p class="eyebrow">Price indication '+PRICE_KEEP+'</p><p class="vnames">One-time fee in BDT</p>',note='Typical prices and times. They vary with size and layout.')
 body+=sec(head('Prices','Prices per <span>type of location</span> '+PRICE_KEEP,'One-time fee in BDT.')+pgrid(kinds,4)+QB,'types')
 body+=sec(head('Factors','What determines <span>the price?</span>','Every quotation includes planning, capture, editing and delivery. These five points change the figure.')+numlist(factors('outdoor area')),'factors')
 body+=sec(head('Pricing approach','Why no <span>hourly rate?</span>')+table([('Fixed quotation','Always'),('Reply to your request','Usually 1–2 working days'),('Tour online','Usually 3–7 days after the shoot')])+

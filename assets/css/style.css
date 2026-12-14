@@ -251,3 +251,7 @@ section.vband{padding:26px 0;background:var(--surface);border-block:1px solid va
 @media(max-width:900px){.vcols{grid-template-columns:1fr;gap:28px}.vrow{flex-direction:column;align-items:flex-start;gap:20px}.vside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px;width:100%}.vstats{gap:16px 28px}}
 .vcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vhero .actions .btn{padding:11px 18px;font-size:.84rem}
 @media(max-width:900px){.vcols{grid-template-columns:1fr}}
+/* strip: everything sits in two vertically centred columns */
+.vrow{gap:32px}.vstats{gap:14px 30px;flex:0 1 auto}.vstats small{display:block;max-width:230px;line-height:1.4}
+.vside{padding-left:32px;flex:1 1 320px}.vside .eyebrow{margin:0 0 4px}.vnames{font-size:.88rem;line-height:1.55}.vside .vnote{margin-top:4px;line-height:1.45}
+@media(max-width:900px){.vside{padding-left:0;flex-basis:auto}}
