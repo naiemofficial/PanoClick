@@ -45,3 +45,4 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 
 - Session 7 stage 2: Virtual Tours page and subpages (no repeated sections, quotation button only in hero/end, compact Recent views, sector list, 12 applications, contained images).
 - Session 7 stage 3: Google & Maps rebuilt (zoom slider hero, Street View Trusted, benefits, applications, My Maps, direct live map, Animated Map section + process).
+- Session 7 stage 4: Studio rebuilt (video hero, food-details scroll sample, dflip flipbook demos from local SVG pages, compare table, samples, demo books, Professional Photography section). dflip 2.3.58 lite is vendored in assets/vendor/dflip (GPL).

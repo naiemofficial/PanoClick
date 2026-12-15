@@ -23,5 +23,6 @@ curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/3d-flipbook-min-1024
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/Virtual-Tour-Expert-1024x694.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/camera-setup-inside-studio.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/digital-food-menu-for-restaurants-on-laptop-and-mobile-1024x768.jpg"
+curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/drone-wedding-aerial-shot.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/handshake-deal.svg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/interactive-flipbook-min-1024x550.png"
