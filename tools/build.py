@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the HTML pages. Edit content here, then run: python3 tools/build.py"""
-import os,hashlib
+import os,re,hashlib
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 U='https://panoclick.com/wp-content/uploads/2026/'
 MAIL='contact@panoclick.com'; TEL='+880 1836-969709'; WA='https://wa.me/8801700000000'  # TODO placeholder number
@@ -28,41 +28,52 @@ def src(p):
     return 'assets/img/'+f if os.path.exists(os.path.join(ROOT,'assets/img',f)) else U+p
 def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" title="{p.split(chr(47))[-1] if REVIEW else chr(32)}" alt="{alt}" loading="lazy" decoding="async">'
 
-# Picture at the top of every numbered card: title -> short image name
-PICS={'ui':'03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg','bmap':'03/Buisness-on-Google-Maps.png','phone':'03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg','phone2':'03/Buyer-Exploring-Property-on-Mobile-Device.jpg','drone':'03/Drone-Capturing-360-Aerial-View-of-Large-Property-1024x595.jpg','gbp':'03/GBP-Header-Graphic-979x1024.png','gsvp':'03/GSVP-Square-min.png','doll':'03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png','hero':'03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png','ecom':'03/ecommerce-360-product-view-1024x576.jpg','mapd':'03/mymaps-desktop-1024x576.png','mapm':'03/mymaps-tablet-and-phone.jpg','map3d':'03/SUPER-DETAILED-3D-Map-1024x576.jpg','screen':'03/screen_3D_models-1200x594-1-1024x507.jpg','word':'03/word-image-1.png','ask':'03/questions-illustration.svg','flip':'04/3d-flipbook-min-1024x835.png','flipi':'04/interactive-flipbook-min-1024x550.png','s2':'04/Slide2.jpg','s3':'04/Slide3-scaled.jpg','s4':'04/Slide4-scaled.jpg','expert':'04/Virtual-Tour-Expert-1024x694.jpg','cam':'04/camera-setup-inside-studio.jpg','menu':'04/digital-food-menu-for-restaurants-on-laptop-and-mobile-1024x768.jpg','wed':'04/drone-wedding-aerial-shot.jpg','deal':'04/handshake-deal.svg'}
-CARD_PIC={}
-for _k,_titles in {
- 'ui':['Make it easy to open','Interactive info points','Custom tour theme or skin','Virtual tour for hotels','Method'],
- 'bmap':['Visible in Google','Location','Shops and showrooms'],
- 'phone':['Real estate','Easy to share','Visitors see the site first','Reach beyond your area','Reach beyond the city','QR code display','Direct bookings'],
- 'phone2':['More targeted viewings','Always open','House or flat','Experience before the visit'],
- 'drone':['Schools, clinics and offices','Larger commercial property','Respect for your premises','Reach organisers abroad','Wider reach'],
- 'gbp':['Google Business Profile help','Multiple locations'],
- 'gsvp':['Google Street View linking'],
- 'doll':['Commercial property','2D floor plan','Floor plan option','Size and complexity','Plan the layout','Size','3D Gaussian Splatting','Add-on: one tour per room type'],
- 'hero':['Show it as it is','Hotels and resorts','Hotels','Hotel or resort','Virtual tour for real estate','Clearer view before booking','Reach beyond your area'],
- 'ecom':['Online shops'],
- 's3':['Help for travel agents','Furniture and appliance brands'],
- 'mapd':['Offices and institutions','Chain or multiple locations'],
- 'mapm':['Bangla and English labels'],
- 'map3d':['Stand out in listings','Virtual tour for river cruises'],
- 'screen':['Venues and community centres','Venues','Virtual tour for venues','Website or software integration','Explore before the site visit','Stronger event sales','Convention centre'],
- 'word':['Fewer mismatches','Fewer wasted visits','Virtual showroom'],
- 'ask':['What does a virtual tour cost?','Explain before we charge'],
- 'flip':['Manufacturers','Add-ons','Extras'],
- 'flipi':['Landing page','Works with your website'],
- 's2':['Real estate developers','Video fly-through'],
- 's4':['Fashion and accessories','Re-shoot after renovation'],
- 'expert':['Preview before publishing','Showrooms and retail','Showrooms','Showroom or retail space','Virtual tour for businesses','Gyms and studios','Show candidates the workplace'],
- 'cam':['Clinics and diagnostic centres','Small location','Hosting and updates','Hosting and service'],
- 'menu':['Restaurants and cafés'],
- 'deal':['Scope and price first'],
- 'wed':[],
-}.items():
-    for _t in _titles: CARD_PIC[_t]=_k
-def pic(title):
-    k=CARD_PIC[title]; p=PICS[k]
-    return img(p,title,'thumb contain' if k in ('ask','deal','gsvp') else 'thumb')
+# Free stock photos hotlinked from Wikimedia Commons (credit line in the footer). key -> file name
+import urllib.parse
+STOCK={'apt':'Modern living room with stylish furniture and a view of the outdoors in a cozy apartment setting.jpg','living':'Living room (Unsplash).jpg',
+'hotelroom':'Hotel room interior at hotel Radisson Blu Oulu.jpg','lobby':'Adolphus Hotel lobby 01.jpg','banquet':'Elegant banquet setup for wedding reception with beautifully arranged tables in soft lighting.jpg',
+'hall':'Royal Palace Banquet Hall.jpg','restaurant':'Restaurant interior, Paris.jpg','cafe':'Interior of Cafe Kapitan Restaurant.jpg','showroom':'Godrej Interio furniture store.jpg',
+'office':'Working in open office space (Unsplash).jpg','desks':'Desks in an open office space (Unsplash).jpg','tower':'Meem Tower Uttara Sector 6, Dhaka, Bangladesh.jpg',
+'tower2':'Rupayan tower in Banglamotor, Dhaka.jpg','tower3':'Doreen Tower, at night.jpg','vr':'VR (Unsplash VK284NKoAVU).jpg','vr2':'Man wearing Oculus Meta Quest 3 (cropped).jpg',
+'clinic':'Sala de espera de hospital.jpg','shake':'Business man and woman handshake in work office.jpg','contract':'Contract signing.jpg','svcar':'Google Street View camera car.jpg',
+'lightbox':'Sample Ultimate Photobox Lightbox (21959683404).jpg','plans':'Megan Mailloux and Gus Meneses reviewing construction plans (5413351220).jpg',
+'model':'Architecture Site Masterplan Miniature Scale Model.jpg','launch':'Launch Sadarghat Port.jpg','launch2':'M.V Surovi-9, Bangladesh (29295396920).jpg','gym':'Interior of a Gym.jpg',
+'school':'Class Room International Bangladesh Hope School.jpg','plan':'3d-design-floor-plan-coloured.jpg','phone':'Smartphone in Hand (Unsplash).jpg',
+'wedding':'Wedding photographer in Miami Beach.jpg','drone':'Quadcopter camera drone in flight.jpg','market':'Dhaka New Market (06).jpg'}
+def stock(k,alt,cls='thumb',w=900):
+    f=STOCK[k]; return f'<img class="{cls}" src="https://commons.wikimedia.org/wiki/Special:FilePath/{urllib.parse.quote(f)}?width={w}" title="{f if REVIEW else chr(32)}" alt="{alt}" loading="lazy" decoding="async">'
+UI='P:03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg'; EXPERT='P:04/Virtual-Tour-Expert-1024x694.jpg'
+PICMAP={}
+for _k,_t in {
+ 'apt':['Show it as it is','Help buyers decide','Stand out in listings','3D house scene','Apartment'],
+ 'phone':['Make it easy to open','Easy to share','QR code display','Help for travel agents','Extras','Hosting and service','Bangla and English labels'],
+ 'contract':['Explain before we charge','Scope and price first','What does a virtual tour cost?'],
+ 'restaurant':['Restaurants and cafés','Restaurant and club house'],'cafe':[],
+ 'hotelroom':['Hotels and resorts','Hotel or resort','Virtual tour for hotels','Clearer view before booking','Fewer mismatches','Add-on: one tour per room type','Castle hotel'],
+ 'lobby':['Hotels','Visitors see the site first','Hotels and resorts '],
+ 'banquet':['Venues and community centres','Virtual tour for venues','Stronger event sales','Venues','Castle venue'],
+ 'hall':['Convention centre','Explore before the site visit','Club house'],
+ 'showroom':['Showrooms and retail','Showroom or retail space','Virtual showroom','Showrooms','Experience before the visit','Furniture and appliance brands','Shops and showrooms','Showroom-style 360° tour'],
+ 'office':['Offices and institutions','Commercial property','Virtual tour for businesses','Interior scene','Manufacturers'],
+ 'desks':['Show candidates the workplace','Works with your website','Landing page','Website or software integration','Hosting and updates'],
+ 'tower':['Real estate developers','Real estate','Virtual tour for real estate','Location','Multiple locations','Wider reach'],
+ 'tower2':['Larger commercial property'],'tower3':['Always open','Reach beyond the city','Chain or multiple locations'],
+ 'vr':['Reach beyond your area','Reach organisers abroad','Virtual Tours'],'vr2':['Custom tour theme or skin','3D Gaussian Splatting','Interior 3D'],
+ 'plan':['2D floor plan','Floor plan option','Size and complexity','Plan the layout','Size'],
+ 'model':['Bring designs to life','Re-shoot after renovation'],'shake':['Get better enquiries'],
+ 'plans':['Preview before publishing'],'living':['Fewer wasted visits','More targeted viewings','House or flat','House','3D interior scene'],
+ 'svcar':['Visible in Google','Google Street View linking','Google Business Profile help'],
+ 'launch':['Virtual tour for river cruises','Vessel project slot'],'launch2':['Direct bookings'],
+ 'school':['Schools, clinics and offices'],'clinic':['Clinics and diagnostic centres'],'gym':['Gyms and studios'],
+ 'market':['Small location','Fashion and accessories','Online shops'],'lightbox':[],'drone':['Video fly-through'],
+ }.items():
+    for _x in _t: PICMAP[_x.strip()]=_k
+PICMAP.update({'Respect for your premises':'lobby','Method':EXPERT,'Interactive info points':UI,'360° tour with hotspots':UI,'Hotels and resorts':'hotelroom','Cafés':'cafe'})
+def pic(title,cls='thumb'):
+    k=PICMAP.get(re.sub(r'<[^>]*>','',title).strip())
+    if not k: return ''
+    return img(k[2:],title,cls) if k.startswith('P:') else stock(k,title,cls)
+def FA(n): return f'<i class="fa-solid fa-{n}" aria-hidden="true"></i>'
 def keep(why):
     return f'<span class="keep" tabindex="0" data-tip="{why}">Keep Y/N!</span>' if REVIEW else ''
 def ver(f): return f+'?v='+hashlib.md5(open(os.path.join(ROOT,f),'rb').read()).hexdigest()[:8]  # beats browser cache
@@ -86,7 +97,7 @@ def hero(pill,h1,lead,image,chips,second):
     return f'<section class="hero"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><h1 class="two">{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="{second[0]}">{second[1]}</a></div></div><div class="visual">{image}{c}</div></div></section>'
 
 def behind(flip=False):
-    return split(img('04/camera-setup-inside-studio.jpg','Camera set up for a shoot'),'Behind the camera','We come to you. <span>They look around.</span>',
+    return split(img('04/Virtual-Tour-Expert-1024x694.jpg','A tour maker capturing a space'),'Behind the camera','We come to you. <span>They look around.</span>',
     'Our work starts at your location in Bangladesh. We plan the viewpoints with you, shoot when the space is ready, then edit and check everything before you see it.',
     ['A visit time that suits your business hours','Lighting and viewpoints planned before shooting','You review the result before it is published','One point of contact from booking to delivery'],flip,'behind',False)
 PROCESS=[('Tell us what you need','Share the location, size and purpose through our quotation form or by phone.'),
@@ -109,7 +120,7 @@ FOOTER=f'''<footer><div class="wrap"><div class="grid">
 <div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p><div class="follow"><a class="fico i-facebook" href="https://facebook.com/LgBangla" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a class="fico i-whatsapp" href="https://wa.me/8801700000000" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a class="fico i-mail" href="mailto:contact@panoclick.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div></div>
 <div><h3>Navigation</h3>{''.join(f'<a href="{u}">{n}</a>' for u,n in NAV)}<a href="organizations.html">Organizations</a><a href="press.html">Press</a></div>
 <div><h3>Contact</h3><a href="tel:+8801836969709">{TEL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{MAP}" target="_blank" rel="noopener">{ADDR}</a><a href="https://facebook.com/LgBangla" target="_blank" rel="noopener">Facebook</a></div>
-</div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="payment.html">Payment</a> · <a href="terms.html">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span></div></div></footer>'''
+</div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="payment.html">Payment</a> · <a href="terms.html">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span><span class="credit">Some photos: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> contributors, under free licences</span></div></div></footer>'''
 
 PRESELECT={**{u:'re360' for u,_ in SUBS['virtual-tours.html']},'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
 def page(name,title,desc,body):
@@ -172,15 +183,14 @@ demo=[('04/Slide2.jpg','Bring designs to life','Walk buyers through a project be
 ('04/Slide4-scaled.jpg','Help buyers decide','Show layout and finish clearly, from anywhere.')]
 body=hero('Virtual tours · Bangladesh','Step inside <span>before you visit.</span>',
  'PanoClick creates 360° virtual tours of properties and businesses across Bangladesh, ready to open on any phone or computer.',
- img('03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg','Buyer exploring a property tour on a phone'),
- [('⌂','Real estate','360° tours'),('◎','Google','Street View'),('▲','Aerial','Drone 360°')],('#demo','See a live tour'))
-body+=sec('<div class="card band stats"><div><b>Bangladesh</b><small>Service area</small></div><div><b data-count="7">7</b><small>Services</small></div><div><b data-count="360" data-suffix="°">360°</b><small>View</small></div><div><b>Any</b><small>Phone or computer</small></div></div>')
-body+=sec(head('What we do','Start with a <span>virtual tour</span>')+'<div class="grid">'
- '<a class="card featured" href="virtual-tours.html"><span class="tag">Most requested</span><h3>Virtual Tours</h3><p>Real estate 360°, 3D Gaussian Splatting and aerial 360° drone views.</p></a>'
- '<a class="card" href="google-maps.html"><span class="tag">Be found</span><h3>Google &amp; Maps</h3><p>Street View for your business and custom Google My Maps.</p></a>'
- '<a class="card" href="studio.html"><span class="tag">Sell better</span><h3>Studio</h3><p>360° product views and digital menus or catalogues.</p></a></div>','services')
-TOUR='<div class="demo" data-embed="https://kuula.co/share/collection/7fW2v?logo=0&amp;info=2&amp;fs=2&amp;vr=2&amp;sd=2&amp;thumbs=2" data-title="360 virtual tour demo"><button class="btn">Open the 360° tour</button></div>'
-body+=sec(head('Live example','Look around <span>for yourself</span>','Drag to turn and use the hotspots to move between rooms.')+TOUR+'<div class="grid top">'+''.join(f'<article class="card">{img(p,t)}<h3>{t}</h3><p>{d}</p></article>' for p,t,d in demo)+'</div>','demo')
+ img('03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png','360 virtual tour of a property'),
+ [(FA('house'),'Real estate','360° tours'),(FA('location-dot'),'Google','Street View'),(FA('drone'),'Aerial','Drone 360°')],('#demo','See a live tour'))
+body+=sec(head('What we do','Start with a <span>virtual tour</span>')+f'<div class="grid">'
+f'<a class="card featured" href="virtual-tours.html">{stock("vr","Virtual tours")}<span class="tag">Most requested</span><h3>Virtual Tours</h3><p>Real estate 360°, 3D Gaussian Splatting and aerial 360° drone views.</p></a>'
+f'<a class="card" href="google-maps.html">{stock("svcar","Google Street View")}<span class="tag">Be found</span><h3>Google &amp; Maps</h3><p>Street View for your business and custom Google My Maps.</p></a>'
+f'<a class="card" href="studio.html">{stock("lightbox","Product photography")}<span class="tag">Sell better</span><h3>Studio</h3><p>360° product views and digital menus or catalogues.</p></a></div>','services')
+TOUR='<div class="demo"><iframe src="https://kuula.co/share/collection/7fW2v?logo=0&amp;info=2&amp;fs=2&amp;vr=2&amp;sd=2&amp;thumbs=2" title="360 virtual tour demo" loading="lazy" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe></div>'
+body+=sec(head('Live example','Look around <span>for yourself</span>','Drag to turn and use the hotspots to move between rooms.')+TOUR+'<div class="grid top">'+''.join(f'<article class="card">{pic(t)}<h3>{t}</h3><p>{d}</p></article>' for p,t,d in demo)+'</div>','demo')
 body+=applications()+behind()+commitment()+process()
 body+=faq([('Which areas do you cover?','We currently work in Bangladesh only. Tell us your location and we will confirm travel details in the quotation.'),
 ('Do visitors need an app?','No. A tour opens in a web browser on a phone or computer.'),
@@ -313,7 +323,7 @@ def why(h2,items):
 SAMPLE_KEEP=keep('Other companies’ samples: swap for our own projects before launch')
 def facts(rows): return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
 def pcard(image,title,text,rows,url,label='View the 3D tour',extra=''):
-    return (f'<article class="card project">{img(image,title)}<span class="tag">Sample</span><h3>{title}</h3><p>{text}</p>{facts(rows)}'
+    return (f'<article class="card project">{pic(title,'shot') or img(image,title)}<span class="tag">Sample</span><h3>{title}</h3><p>{text}</p>{facts(rows)}'
       f'<div class="actions"><a class="btn" href="{url}" target="_blank" rel="noopener">{label}</a>{extra}</div></article>')
 def portfolio(h2,cards_html,cols,line='',button=None):
     out=head('Portfolio',h2+' '+SAMPLE_KEEP)+f'<div class="grid g{cols}">'+''.join(cards_html)+'</div>'

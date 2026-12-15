@@ -39,3 +39,6 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - [ ] Next: owner review of "Keep Y/N!" notes, then decide the backend
 - [x] Picture on top of every numbered card (mapping: CARD_PIC in tools/build.py); owner to review the look
 - [x] Poppins (self-hosted); Font Awesome Pro icons as a small subset (assets/css/icons.css; a new icon needs the licensed package); two-column heroes with a full-width strip on Virtual Tour subpages
+
+## Session 7 (feedback list)
+- [x] Telenor font (self-hosted via tools/icons.py), handshake SVG, home page fixes, stock photos by title (STOCK/PICMAP in tools/build.py, Wikimedia Commons hotlinks; check licences and fit)
