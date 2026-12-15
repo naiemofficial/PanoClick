@@ -70,3 +70,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     el.classList.add('reveal'); seen.observe(el);
   });
 }
+
+(function(){var g=document.querySelector('.gslider');if(!g)return;var s=g.querySelectorAll('.slide'),d=g.querySelectorAll('.dots button'),i=0,t;
+function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}
+function run(){clearInterval(t);t=setInterval(function(){go(i+1)},6000)}
+d.forEach(function(b,n){b.addEventListener('click',function(){go(n);run()})});run()})();
