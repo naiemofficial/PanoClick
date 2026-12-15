@@ -83,7 +83,7 @@ def sec(inner,id=''): return f'<section{f" id={chr(34)}{id}{chr(34)}" if id else
 def cards(items,cols=3):
     return f'<div class="grid g{cols}">'+''.join(f'<article class="card">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(items,1))+'</div>'
 def ticks(items): return '<ul class="ticks">'+''.join(f'<li>{x}</li>' for x in items)+'</ul>'
-def split(image,eyebrow,h2,text,points,flip=False,id='',btn=True):
+def split(image,eyebrow,h2,text,points,flip=False,id='',btn=False):
     b='<div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div>' if btn else ''
     return sec(f'<div class="split{" flip" if flip else ""}"><div class="media">{image}</div><div class="copytext"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p class="gap">{text}</p>{ticks(points)}{b}</div></div>',id)
 def steps(items):
@@ -107,14 +107,21 @@ PROCESS=[('Tell us what you need','Share the location, size and purpose through 
 ('Delivery and support','You receive a link and embed code, and we help you add it to your website or Google listing.')]
 def process(): return sec(head('How it works','From first call to <span>live link</span>')+steps(PROCESS),'process')
 
-def applications(title='Who do we create <span>virtual tours</span> for?'):
-    return sec(head('Applications',title,'If people want to see a place before they commit, a tour helps.')+cards([
-    ('Real estate developers','Show apartments, model units and commercial floors to buyers, including buyers living abroad.'),
+def applications(title='Who do we create <span>virtual tours</span> for?',full=False):
+    items=[('Real estate developers','Show apartments, model units and commercial floors to buyers, including buyers living abroad.'),
     ('Hotels and resorts','Let guests see rooms, restaurants and grounds before they book.'),
     ('Venues and community centres','Help organisers check halls and layouts for weddings, conferences and events.'),
     ('Restaurants and cafés','Show seating and atmosphere to people choosing where to go.'),
-    ('Showrooms and retail','Keep your display open to customers who cannot visit today.'),
-    ('Schools, clinics and offices','Give students, patients and partners a clear look at your facilities.')]),'applications')
+    ('Showrooms and retail','Keep your display open to customers who cannot visit today.')]
+    if full: items+=[('Schools and universities','Let parents and students see classrooms, labs and campus before admission.'),
+      ('Clinics and diagnostic centres','Help patients know what to expect before they arrive.'),
+      ('Offices and coworking spaces','Show clients, partners and job candidates where you work.'),
+      ('Gyms and fitness studios','Let members see the equipment and space first.'),
+      ('River cruises and launches','Show cabins, decks and dining to passengers and travel agents.'),
+      ('Shopping malls and markets','Help shoppers find shops and plan a visit.'),
+      ('Model apartments and project sites','Present units that are still under construction.')]
+    else: items+=[('Schools, clinics and offices','Give students, patients and partners a clear look at your facilities.')]
+    return sec(head('Applications',title,'If people want to see a place before they commit, a tour helps.')+cards(items),'applications')
 
 FOOTER=f'''<footer><div class="wrap"><div class="grid">
 <div><a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a><p>We help businesses across Bangladesh present their spaces through 360° tours and smart mapping.</p><div class="follow"><a class="fico i-facebook" href="https://facebook.com/LgBangla" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a class="fico i-whatsapp" href="https://wa.me/8801700000000" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a class="fico i-mail" href="mailto:contact@panoclick.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div></div>
@@ -162,20 +169,28 @@ def commitment():
     ('Preview before publishing','You check the result and tell us about corrections before it goes live.'),
     ('Respect for your premises','We capture only the areas you approve and work around your business hours.')]),'commitment')
 
-def embed(url,title,label,note=''):
-    return f'<div><div class="demo" data-embed="{url}" data-title="{title}"><button class="btn">{label}</button></div><h3 class="top">{title}</h3><p class="small">{note}</p></div>'
+def embed(url,title,label,note='',poster=''):
+    if poster: inner=(img(poster[2:],title,'poster-img') if poster.startswith('P:') else stock(poster,title,'poster-img'))+f'<button class="explore"><i class="fa-solid fa-play" aria-hidden="true"></i><span><b>{title}</b><small>{label}</small></span></button>'; cls='demo poster'
+    else: inner=f'<button class="btn">{label}</button>'; cls='demo'
+    return f'<div><div class="{cls}" data-embed="{url}" data-title="{title}">{inner}</div><h3 class="top">{title}</h3><p class="small">{note}</p></div>'
 KUULA='https://kuula.co/share/collection/7fW2v?logo=0&amp;info=2&amp;fs=2&amp;vr=2&amp;sd=2&amp;thumbs=2'
 def compare():
     return sec(head('Compare','360&deg; tour vs <span>3D Gaussian Splatting</span> '+keep('Third-party 3D sample: replace with our own or hide'),'Open both and move around to feel the difference.')+
-    '<div class="grid g2">'+embed(KUULA,'360&deg; virtual tour','Open the 360&deg; tour','You move between fixed viewpoints and look around from each one.')+
-    embed('https://superspl.at/s?id=1e56ea8e','3D Gaussian Splatting','Open the 3D scene','You move freely through the space. Sample scene from SuperSplat, not made by PanoClick.')+'</div>','compare')
+    '<div class="grid g2">'+embed(KUULA,'360&deg; virtual tour','Open the 360&deg; tour','You move between fixed viewpoints and look around from each one.',UI)+
+    embed('https://superspl.at/s?id=1e56ea8e','3D Gaussian Splatting','Open the 3D scene','You move freely through the space. Sample scene from SuperSplat, not made by PanoClick.','living')+'</div>','compare')
 def gallery():
     items=[('https://superspl.at/s?id=cf17c487','Apartment','3D splat sample on SuperSplat'),
     ('https://superspl.at/s?id=fd9c8c0c','House','3D splat sample on SuperSplat'),
     ('https://my.matterport.com/show/?m=kPkBtjFmUuw','Hotel and restaurant','Hazlewood Castle, public Matterport tour'),
     ('https://my.matterport.com/show/?m=L3JcB3ez1sR','Restaurant and club house','Public Matterport tour')]
     return sec(head('Sample tours','Try tours of <span>different spaces</span> '+keep('Other companies’ samples: swap for our own tours before launch'),'These public samples were made by others. They show what a tour can feel like.')+
-    '<div class="grid g2">'+''.join(embed(u,t,'Open sample',n) for u,t,n in items)+'</div>','samples')
+    '<div class="grid g2">'+''.join(embed(u,t,'Open sample',n,k) for (u,t,n),k in zip(items,('apt','living','hotelroom','restaurant')))+'</div>','samples')
+
+SAMPLE_KEEP=keep('Other companies’ samples: swap for our own projects before launch')
+def facts(rows): return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
+def pcard(image,title,text,rows,url,label='View the 3D tour',extra=''):
+    return (f'<article class="card project">{pic(title,'shot') or img(image,title)}<span class="tag">Sample</span><h3>{title}</h3><p>{text}</p>{facts(rows)}'
+      f'<div class="actions"><a class="btn" href="{url}" target="_blank" rel="noopener">{label}</a>{extra}</div></article>')
 
 # ---------- Home ----------
 demo=[('04/Slide2.jpg','Bring designs to life','Walk buyers through a project before construction finishes.'),
@@ -208,8 +223,11 @@ body+=sec(head('Benefits','What a tour <span>does for you</span>')+cards([('Fewe
 body+=split(img('03/360-Virtual-Tour-Interface-with-Navigation-Hotspots.jpg','Tour interface with navigation hotspots'),'Real Estate 360°','Walk from room <span>to room</span>','Linked 360° photos with hotspots. A practical choice for apartments, offices, hotels and showrooms.',['Hotspots and information labels','Works on phone, computer and VR headset','Floor plan available on request'],id='real-estate')
 body+=split(img('03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png','3D view of a full property layout'),'3D Gaussian Splatting','Move freely in <span>photoreal 3D</span>','A newer capture method that rebuilds a space in 3D from many images, so viewers are not limited to fixed standing points.',['Smooth free movement and fly-through','Natural look for reflections and fine detail','Web embed or video fly-through','Best for viewing; ask us if you need measurements'],True,'gaussian-splatting')
 body+=split(img('03/Drone-Capturing-360-Aerial-View-of-Large-Property-1024x595.jpg','Drone capturing a large property'),'Aerial 360°','Show the <span>surroundings</span>','Drone panoramas show the plot, access roads and neighbourhood, useful for land, projects and resorts.',['Several viewpoints and heights','Can be linked into your indoor tour','Flights depend on location, weather and permission'],id='aerial')
-body+=sec(head('Recent views','Examples of what <span>viewers see</span>')+'<div class="grid g2">'+img('03/Buyer-Exploring-Property-on-Mobile-Device.jpg','Viewing a property on a phone')+img('03/screen_3D_models-1200x594-1-1024x507.jpg','Site and context shown on screen')+'</div>')
-body+=sec(head('By sector','Virtual tours for <span>your business</span>')+'<div class="chips">'+''.join(f'<a href="{u}">{t}</a>' for u,t in SUBS['virtual-tours.html'])+'</div>','sectors')+compare()+gallery()+applications()+behind(True)+commitment()+process()
+body+=sec(head('Recent views','Examples of what <span>viewers see</span> '+SAMPLE_KEEP)+'<div class="grid g2 compact">'+pcard(None,'Apartment','A flat you can move through freely.',[('Type','Apartment'),('Use','Sale or rent'),('Format','3D splat, third party')],'https://superspl.at/s?id=cf17c487')+pcard(None,'House','A whole house as one 3D scene.',[('Type','House'),('Use','Sale or rent'),('Format','3D splat, third party')],'https://superspl.at/s?id=fd9c8c0c')+'</div>','views')
+SECT_LINES={'tour-hotels.html':('Hotels and resorts','Rooms, restaurant and halls before booking.','hotelroom'),'tour-venues.html':('Venues and conference centres','Halls and layouts for organisers.','banquet'),
+ 'tour-showrooms.html':('Showrooms and retail','Displays open at any hour.','showroom'),'tour-real-estate.html':('Real estate','Flats and floors buyers can explore.','tower'),
+ 'tour-river-cruises.html':('River cruises','Cabins and decks, seen in advance.','launch'),'tour-businesses.html':('Businesses and offices','Workplaces, factories and institutions.','office'),'tour-cost.html':('Virtual tour cost','Price ranges and what changes them.','plan')}
+body+=sec(head('By sector','Virtual tours for <span>your business</span>')+'<div class="sectorlist">'+''.join(f'<a href="{u}"><span class="sthumb">{stock(k,t,"")}</span><span class="stext"><b>{t}</b><small>{d}</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' for u,(t,d,k) in SECT_LINES.items())+'</div>','sectors')+compare()+gallery()+applications(full=True)
 body+=sec(head('Price','What affects the <span>quotation</span>')+cards([('Size','Floor area and number of rooms or viewpoints.'),('Method','360° photos, Gaussian Splatting or drone.'),('Location','Travel within Bangladesh from Dhaka.'),('Extras','Floor plan, video, labels or website setup.')],4)+'<div class="actions center"><a class="btn alt" href="pricing.html">View pricing</a></div>')
 body+=faq([('Which option should I choose?','360° tours suit most spaces. Choose Gaussian Splatting for free movement in 3D, and add aerial views when the surroundings matter.'),('How long does it take?','Typically a few days, depending on the size of the space. We state the expected date in your quotation.'),('Can furnished and empty spaces both be captured?','Yes. Tidy, well-lit spaces give the best result.'),('Can you add drone views later?','Yes, subject to location and flight permission.')])
 body+=cta('Put your property <span>online in 360°</span>','Send us the size and location, and we will quote it.')
@@ -320,11 +338,6 @@ def names(label,items):
     return f'<p class="eyebrow">{label} '+keep('Placeholder names: add real clients with permission, or hide this list')+'</p><p class="vnames">'+' · '.join(f'<span>{x}</span>' for x in items)+'</p>'
 def why(h2,items):
     return sec(head('Why',h2)+cards(items,4)+'<div class="actions center"><a class="btn" href="contact.html">Schedule a call</a></div>','benefits')
-SAMPLE_KEEP=keep('Other companies’ samples: swap for our own projects before launch')
-def facts(rows): return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
-def pcard(image,title,text,rows,url,label='View the 3D tour',extra=''):
-    return (f'<article class="card project">{pic(title,'shot') or img(image,title)}<span class="tag">Sample</span><h3>{title}</h3><p>{text}</p>{facts(rows)}'
-      f'<div class="actions"><a class="btn" href="{url}" target="_blank" rel="noopener">{label}</a>{extra}</div></article>')
 def portfolio(h2,cards_html,cols,line='',button=None):
     out=head('Portfolio',h2+' '+SAMPLE_KEEP)+f'<div class="grid g{cols}">'+''.join(cards_html)+'</div>'
     if line: out+=f'<p class="noteline">{line}</p>'

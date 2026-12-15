@@ -42,3 +42,5 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 
 ## Session 7 (feedback list)
 - [x] Telenor font (self-hosted via tools/icons.py), handshake SVG, home page fixes, stock photos by title (STOCK/PICMAP in tools/build.py, Wikimedia Commons hotlinks; check licences and fit)
+
+- Session 7 stage 2: Virtual Tours page and subpages (no repeated sections, quotation button only in hero/end, compact Recent views, sector list, 12 applications, contained images).

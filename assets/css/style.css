@@ -260,3 +260,17 @@ section.vband{padding:26px 0;background:var(--surface);border-block:1px solid va
 .card.featured .thumb,.grid>a.card .thumb{margin-bottom:14px}
 .demo iframe{display:block}
 .credit{flex-basis:100%;font-size:.72rem;color:var(--muted)}
+/* split images: larger, no frame or shadow, rounded corners kept */
+.split .media .shot{background:none;box-shadow:none;border:0;aspect-ratio:auto;object-fit:contain;padding:0;border-radius:22px;width:100%}
+.poster-img{width:100%;height:100%;object-fit:cover}.demo.poster{position:relative}
+.demo.poster .explore{position:absolute;left:16px;bottom:16px}
+/* smaller sample cards */
+.compact{max-width:880px;margin-inline:auto}.compact .project .shot{aspect-ratio:16/8}.compact .project{padding:18px}.compact .facts{display:none}
+/* by-sector list: slim two-column rows */
+.sectorlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:auto}
+.sectorlist a{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:.2s}
+.sectorlist a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sthumb{flex:none;width:54px;height:54px;border-radius:12px;overflow:hidden;background:var(--soft)}.sthumb img{width:100%;height:100%;object-fit:cover}
+.stext{flex:1;min-width:0;display:flex;flex-direction:column}.stext b{font-size:.95rem}.stext small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.sectorlist a>i{color:var(--accent);font-size:.8rem}
+@media(max-width:700px){.sectorlist{grid-template-columns:1fr}}
