@@ -46,3 +46,10 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Session 7 stage 2: Virtual Tours page and subpages (no repeated sections, quotation button only in hero/end, compact Recent views, sector list, 12 applications, contained images).
 - Session 7 stage 3: Google & Maps rebuilt (zoom slider hero, Street View Trusted, benefits, applications, My Maps, direct live map, Animated Map section + process).
 - Session 7 stage 4: Studio rebuilt (video hero, food-details scroll sample, dflip flipbook demos from local SVG pages, compare table, samples, demo books, Professional Photography section). dflip 2.3.58 lite is vendored in assets/vendor/dflip (GPL).
+
+## Session 8 (panoclick screenshots, videos)
+- New pages: tour-3d, tour-aerial, google-street-view, google-business-view (Google My Business), google-my-maps, animated-map, product-360, digital-menu, professional-photography.
+- Google & Maps and Studio are hub pages with dropdowns; Virtual Tours dropdown gets 3D, Aerial, Street View.
+- Components: tools/svc_parts.py (video hero, grid/list/carousel viewer, project popup, hub blocks, text slider); pages in tools/services.py; content notes in tools/CONTENT_NOTES.md.
+- Home: new hero text/image, What we do (carousel/grid), Built for Different Businesses, Why virtual tour matters, Why choose us.
+- TODO user: drop demo PDF into assets/demo/demo-restaurant-food-menu.pdf to show it in the flipbook (otherwise sample SVG pages); replace sample project names; Product 360 side video and samples are placeholders.
