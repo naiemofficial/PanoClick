@@ -121,7 +121,7 @@ document.querySelectorAll('[data-ytp]').forEach(function(el){
 /* grid / list / carousel switcher (Swiper for the carousel) */
 document.querySelectorAll('.pwrap').forEach(function(w){var stage=w.querySelector('.pstage'),sw=w.querySelector('.swiper'),items=w.querySelector('.pitems'),bs=w.querySelectorAll('.vsw button'),inst=null,cur='';
   function slides(on){[].forEach.call(items.children,function(c){c.classList.toggle('swiper-slide',on)});items.classList.toggle('swiper-wrapper',on)}
-  function start(){slides(true);if(!window.Swiper)return;inst=new Swiper(sw,{slidesPerView:1.15,spaceBetween:18,watchOverflow:true,keyboard:{enabled:true},navigation:{prevEl:w.querySelector('.pnav.prev'),nextEl:w.querySelector('.pnav.next')},pagination:{el:w.querySelector('.ppag'),clickable:true},breakpoints:{560:{slidesPerView:2},900:{slidesPerView:3},1200:{slidesPerView:4}}})}
+  function start(){slides(true);if(!window.Swiper)return;inst=new Swiper(sw,{slidesPerView:1.15,spaceBetween:18,watchOverflow:true,keyboard:{enabled:true},navigation:{prevEl:w.querySelector('.pnav.prev'),nextEl:w.querySelector('.pnav.next')},pagination:{el:w.querySelector('.ppag'),clickable:true},breakpointsBase:'container',breakpoints:{520:{slidesPerView:2},780:{slidesPerView:3},980:{slidesPerView:4}}})}
   function stop(){if(inst){inst.destroy(true,true);inst=null}slides(false)}
   function apply(v){if(v==='car'){items.className='pitems';start()}else{stop();items.className='pitems v-'+v}w.dataset.view=v;cur=v;bs.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)})}
   function set(v){if(v===cur)return;if(!cur||calm){apply(v);return}

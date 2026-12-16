@@ -49,8 +49,12 @@
 .fa-duo.fa-mobile-screen::before{content:"\f3cf"}.fa-duo.fa-mobile-screen::after{content:"\10f3cf"}
 .fa-duo.fa-gem::before{content:"\f3a5"}.fa-duo.fa-gem::after{content:"\10f3a5"}
 .fa-duo.fa-circle-check::before{content:"\f058"}.fa-duo.fa-circle-check::after{content:"\10f058"}
-@font-face{font-family:'Telenor';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/telenor-400.woff2) format('woff2')}
-@font-face{font-family:'Telenor';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/telenor-500.woff2) format('woff2')}
-@font-face{font-family:'Telenor';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/telenor-600.woff2) format('woff2')}
-@font-face{font-family:'Telenor';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/telenor-700.woff2) format('woff2')}
-@font-face{font-family:'Telenor';font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/telenor-800.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/exo2-400.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/exo2-500.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/exo2-600.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/exo2-700.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/exo2-800.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Bengali';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/nsb-bn-400.woff2) format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Noto Serif Bengali';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/nsb-bn-500.woff2) format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Noto Serif Bengali';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/nsb-bn-600.woff2) format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Noto Serif Bengali';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/nsb-bn-700.woff2) format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
