@@ -53,3 +53,11 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Components: tools/svc_parts.py (video hero, grid/list/carousel viewer, project popup, hub blocks, text slider); pages in tools/services.py; content notes in tools/CONTENT_NOTES.md.
 - Home: new hero text/image, What we do (carousel/grid), Built for Different Businesses, Why virtual tour matters, Why choose us.
 - TODO user: drop demo PDF into assets/demo/demo-restaurant-food-menu.pdf to show it in the flipbook (otherwise sample SVG pages); replace sample project names; Product 360 side video and samples are placeholders.
+
+## Session 9
+- Swiper carousels (vendored 11.1.14) with smooth grid/list/carousel switch, arrows and dots.
+- Hero videos via YouTube API (`data-ytp`), container-query cover sizing, Ken Burns on image heroes, lighter overlays, full-width white header on hero pages.
+- Circle-check ticks, redesigned tag tiles / feature + timeline boxes / "Why work with us for X" cards.
+- Home: old hero image, 3 cards removed, commitment removed, duotone icons, new built-for images.
+- Per-page fixes (3D, Aerial, GSV, GMB swiper hero + Benefits, Product 360 Sketchfab, Digital Menu PDF with CORS fallback, Photography images).
+- TODO: crawl exact FAQ text for Aerial, GSV/GMB, My Maps, Animated, Product 360 (3D, Photography, Menu done).

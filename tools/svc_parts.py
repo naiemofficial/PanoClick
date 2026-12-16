@@ -1,22 +1,23 @@
 # Shared components for the service pages (exec'd by build.py after helpers exist)
 def ext(url,alt,cls='shot'): return f'<img class="{cls}" src="{url}" alt="{alt}" loading="lazy" decoding="async">'
-def svh(h1,lead,yt=None,s=0,e=0,image=None,b1=('Get a quotation','contact.html#quote'),b2=None,extra=''):
-    bg=f'https://i.ytimg.com/vi/{yt}/hqdefault.jpg' if yt else src(image)
-    dat=f' data-yt="{yt}" data-s="{s}" data-e="{e}"' if yt else ''
+def svh(h1,lead,yt=None,s=0,e=0,image=None,b1=('Get a quotation','contact.html#quote'),b2=None,extra='',light=False,loop=True):
+    poster=f'https://i.ytimg.com/vi/{yt}/hqdefault.jpg' if yt else src(image)
+    dat=f' data-ytp="{yt}" data-s="{s}" data-e="{e}" data-loop="{1 if loop else 0}" data-bg="1"' if yt else ''
     btn2=f'<a class="btn alt" href="{b2[1]}">{b2[0]}</a>' if b2 else ''
-    return f'<section class="svh"><div class="vbg"{dat}><img src="{bg}" alt=""></div><div class="wrap svh-in"><div class="svh-cap"><h1>{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="{b1[1]}">{b1[0]}</a>{btn2}</div></div>{extra}</div></section>'
-def yt(i,s=0,e=0):
-    q=f'autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={i}&amp;playsinline=1&amp;rel=0'+(f'&amp;start={s}' if s else '')+(f'&amp;end={e}' if e else '')
-    return f'<div class="demo vid"><iframe src="https://www.youtube-nocookie.com/embed/{i}?{q}" title="Video" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    kb='' if yt else ' class="kb"'
+    return f'<section class="svh{" light" if light else ""}"><div class="vbg"{dat}><img{kb} src="{poster}" alt=""></div><div class="wrap svh-in"><div class="svh-cap"><h1>{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="{b1[1]}">{b1[0]}</a>{btn2}</div></div>{extra}</div></section>'
+def yt(i,s=0,e=0,loop=True):
+    return f'<div class="demo vid ytp" data-ytp="{i}" data-s="{s}" data-e="{e}" data-loop="{1 if loop else 0}"><div class="ytbox"><img src="https://i.ytimg.com/vi/{i}/hqdefault.jpg" alt="" loading="lazy"></div><div class="ytbar" title="Seek"><i></i></div></div>'
 def dbox(t,items,num=False):
-    if num: return f'<div class="dbox"><h3>{t}</h3><ol class="nl">'+''.join(f'<li>{x}</li>' for x in items)+'</ol></div>'
-    return f'<div class="dbox"><h3>{t}</h3>{ticks(items)}</div>'
-def whybox(t,items): return sec(dbox(t,items),'why-us')
+    if num: return f'<div class="dbox tl"><h3>{t}</h3><ol class="nl">'+''.join(f'<li>{x}</li>' for x in items)+'</ol></div>'
+    return f'<div class="dbox ft"><h3>{t}</h3><ul class="fl">'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>'
+def whybox(t,items):
+    return sec(f'<div class="whyus"><div class="head"><h2>{t}</h2></div><div class="whygrid">'+''.join(f'<div class="wcard"><i class="fa-regular fa-circle-check"></i><span>{x}</span></div>' for x in items)+'</div></div>','why-us')
 def tagbox(h2,tags,b1,b2,id=''):
-    return sec(f'<div class="head"><h2>{h2}</h2></div><div class="tagrow">'+''.join(f'<span>{t}</span>' for t in tags)+f'</div><div class="grid g2 dgrid">{dbox(*b1)}{dbox(b2[0],b2[1],True)}</div>',id)
-SW='<div class="vsw" role="group" aria-label="Change view"><button type="button" data-v="grid" aria-label="Grid view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></button><button type="button" data-v="list" aria-label="List view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 4h14v3H3zM3 8.5h14v3H3zM3 13h14v3H3z" fill="currentColor"/></svg></button><button type="button" data-v="car" aria-label="Carousel view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M1 5h3v10H1zM6 3h8v14H6zM16 5h3v10h-3z" fill="currentColor"/></svg></button></div><div class="cnav"><button type="button" data-d="-1" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>'
+    return sec(f'<div class="head"><h2>{h2}</h2></div><div class="tagtiles">'+''.join(f'<span>{FA("arrow-up-right")}{t}</span>' for t in tags)+f'</div><div class="grid g2 dgrid">{dbox(*b1)}{dbox(b2[0],b2[1],True)}</div>',id)
+SW='<div class="vsw" role="group" aria-label="Change view"><button type="button" data-v="grid" aria-label="Grid view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></button><button type="button" data-v="list" aria-label="List view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 4h14v3H3zM3 8.5h14v3H3zM3 13h14v3H3z" fill="currentColor"/></svg></button><button type="button" data-v="car" aria-label="Carousel view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M1 5h3v10H1zM6 3h8v14H6zM16 5h3v10h-3z" fill="currentColor"/></svg></button></div>'
 def viewer(h2,sub,items,view='car',id=''):
-    return sec(f'<div class="pwrap" data-view="{view}"><div class="head vhead"><div><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div><div class="vctl">{SW}</div></div><div class="pitems v-{view}">{"".join(items)}</div></div>',id)
+    return sec(f'<div class="pwrap" data-view="{view}"><div class="head vhead"><div><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div><div class="vctl">{SW}</div></div><div class="pstage"><div class="swiper"><div class="pitems v-{view}">{"".join(items)}</div></div><button type="button" class="pnav prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="pnav next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button><div class="ppag"></div></div></div>',id)
 def pitem(name,loc,thumb,kind,srcu):
     return f'<button type="button" class="pi" data-kind="{kind}" data-src="{srcu}" data-title="{name}"><span class="pt">{thumb}<i class="fa-solid fa-play"></i></span><span class="pm"><b>{name}</b><small><i class="fa-solid fa-location-dot"></i> {loc}</small></span></button>'
 def projects(h2,items,sub='Select a sample to open it.',id='projects'):
@@ -32,3 +33,9 @@ def dslider(items):
 def svcpage(name,title,desc,body,ps='re360'):
     PRESELECT[name]=ps; page(name,title,desc,body)
 def svfaq(items): return faq(items)
+
+def gmbhero(slides):
+    out=''
+    for i,(pill,h1,lead,p) in enumerate(slides):
+        out+=f'<div class="swiper-slide"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><h1 class="two">{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="#benefits">See the benefits</a></div></div><div class="visual">{img(p,h1,"")}</div></div></div>'
+    return f'<section class="hero gmb"><div class="swiper gmbs"><div class="swiper-wrapper">{out}</div><div class="swiper-pagination"></div></div></section>'

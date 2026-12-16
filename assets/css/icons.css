@@ -2,7 +2,11 @@
 @font-face{font-family:'PC Icons';font-weight:900;font-display:block;src:url(../fonts/fa-solid-used.woff2) format('woff2')}
 @font-face{font-family:'PC Brands';font-weight:400;font-display:block;src:url(../fonts/fa-brands-used.woff2) format('woff2')}
 .fa-solid,.fa-brands{display:inline-block;font-style:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}
-.fa-solid{font-family:'PC Icons';font-weight:900}.fa-brands{font-family:'PC Brands';font-weight:400}
+.fa-solid{font-family:'PC Icons';font-weight:900}
+@font-face{font-family:'PC Regular';font-weight:400;font-display:block;src:url(../fonts/fa-regular-used.woff2) format('woff2')}
+@font-face{font-family:'PC Duo';font-weight:900;font-display:block;src:url(../fonts/fa-duotone-used.woff2) format('woff2')}
+.fa-regular{display:inline-block;font:400 1em/1 'PC Regular';font-style:normal}
+.fa-duo{display:inline-block;position:relative;font:900 1em/1 'PC Duo';font-style:normal;width:1.25em;text-align:center}.fa-duo::after{position:absolute;left:0;right:0;top:0;opacity:.4}.fa-brands{font-family:'PC Brands';font-weight:400}
 .fa-arrow-right::before{content:"\f061"}
 .fa-arrow-down::before{content:"\f063"}
 .fa-arrow-left::before{content:"\f060"}
@@ -36,6 +40,15 @@
 .fa-youtube::before{content:"\f167"}
 .fa-x-twitter::before{content:"\e61b"}
 .fa-instagram::before{content:"\f16d"}
+.fa-circle-check::before{content:"\f058"}
+.fa-duo.fa-cube::before{content:"\f1b2"}.fa-duo.fa-cube::after{content:"\10f1b2"}
+.fa-duo.fa-chart-line-up::before{content:"\e0e5"}.fa-duo.fa-chart-line-up::after{content:"\10e0e5"}
+.fa-duo.fa-user-tie::before{content:"\f508"}.fa-duo.fa-user-tie::after{content:"\10f508"}
+.fa-duo.fa-sparkles::before{content:"\f890"}.fa-duo.fa-sparkles::after{content:"\10f890"}
+.fa-duo.fa-hand-pointer::before{content:"\f25a"}.fa-duo.fa-hand-pointer::after{content:"\10f25a"}
+.fa-duo.fa-mobile-screen::before{content:"\f3cf"}.fa-duo.fa-mobile-screen::after{content:"\10f3cf"}
+.fa-duo.fa-gem::before{content:"\f3a5"}.fa-duo.fa-gem::after{content:"\10f3a5"}
+.fa-duo.fa-circle-check::before{content:"\f058"}.fa-duo.fa-circle-check::after{content:"\10f058"}
 @font-face{font-family:'Telenor';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/telenor-400.woff2) format('woff2')}
 @font-face{font-family:'Telenor';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/telenor-500.woff2) format('woff2')}
 @font-face{font-family:'Telenor';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/telenor-600.woff2) format('woff2')}

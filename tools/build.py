@@ -12,6 +12,9 @@ IMAGES=set()
 LEGAL=[('privacy.html','Privacy policy'),('payment.html','Payment policy'),('terms.html','Terms of service')]
 SUBS={'virtual-tours.html':[('tour-hotels.html','Hotels &amp; resorts'),('tour-venues.html','Venues &amp; conference centres'),('tour-showrooms.html','Showrooms &amp; retail'),('tour-real-estate.html','Real estate'),('tour-river-cruises.html','River cruises &amp; launches'),('tour-businesses.html','Businesses &amp; offices'),('tour-cost.html','What does a virtual tour cost?')],
       'about.html':[('about.html','About PanoClick'),('organizations.html','Organizations'),('press.html','Press')]}
+SUBS['virtual-tours.html']=[('tour-3d.html','3D Virtual Tour'),('tour-aerial.html','Aerial 360°'),('google-street-view.html','Google Street View')]+SUBS['virtual-tours.html']
+SUBS['google-maps.html']=[('google-street-view.html','Google Street View'),('google-business-view.html','Google My Business'),('google-my-maps.html','Google My Maps'),('animated-map.html','Animated Map')]
+SUBS['studio.html']=[('product-360.html','Product 360'),('digital-menu.html','Digital Menu &amp; Catalogue'),('professional-photography.html','Professional Photography')]
 def menu(name):
     out=''
     for u,n in NAV:
@@ -24,6 +27,7 @@ def menu(name):
 
 def src(p):
     """The live panoclick.com image, unless a file with the same name has been saved in assets/img."""
+    if p.startswith('http'): return p
     IMAGES.add(p); f=p.split('/')[-1]
     return 'assets/img/'+f if os.path.exists(os.path.join(ROOT,'assets/img',f)) else U+p
 def img(p,alt,cls='shot'): return f'<img class="{cls}" src="{src(p)}" title="{p.split(chr(47))[-1] if REVIEW else chr(32)}" alt="{alt}" loading="lazy" decoding="async">'
@@ -82,10 +86,14 @@ def head(eyebrow,h2,sub=''):
 def sec(inner,id=''): return f'<section{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="wrap">{inner}</div></section>'
 def cards(items,cols=3):
     return f'<div class="grid g{cols}">'+''.join(f'<article class="card">{pic(t)}<span class="num">{i:02}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(items,1))+'</div>'
-def ticks(items): return '<ul class="ticks">'+''.join(f'<li>{x}</li>' for x in items)+'</ul>'
+def ticks(items): return '<ul class="ticks">'+''.join((f'<li class="plain">{x[1:]}</li>' if x.startswith('~') else f'<li>{x}</li>') for x in items)+'</ul>'
 def split(image,eyebrow,h2,text,points,flip=False,id='',btn=False):
     b='<div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a></div>' if btn else ''
-    return sec(f'<div class="split{" flip" if flip else ""}"><div class="media">{image}</div><div class="copytext"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p class="gap">{text}</p>{ticks(points)}{b}</div></div>',id)
+    plain=re.sub('<[^>]+>','',text or '')
+    short=0<len(plain)<170
+    hd=head(eyebrow,h2,text if short else '')
+    para='' if (short or not text) else f'<p class="gap">{text}</p>'
+    return sec(f'{hd}<div class="split{" flip" if flip else ""}"><div class="media">{image}</div><div class="copytext">{para}{ticks(points)}{b}</div></div>',id)
 def steps(items):
     return '<ol class="steps">'+''.join(f'<li class="card"><b>{i}</b><div><h3>{t}</h3><p>{d}</p></div></li>' for i,(t,d) in enumerate(items,1))+'</ol>'
 def faq(items):
@@ -143,6 +151,7 @@ def page(name,title,desc,body):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{U}03/PanoClick-Favicon.png">
 <link rel="stylesheet" href="{ver("assets/css/icons.css")}">
+<link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
 <link rel="stylesheet" href="{ver("assets/css/style.css")}">
 <script>var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
@@ -158,6 +167,7 @@ def page(name,title,desc,body):
 {body}
 </main>
 {FOOTER}
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 <script src="{ver("assets/js/main.js")}"></script>
 </body>
 </html>
@@ -199,7 +209,7 @@ demo=[('04/Slide2.jpg','Bring designs to life','Walk buyers through a project be
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'svc_parts.py')).read())
 body=hero('Step inside before you visit','Showcase Your Business <span>with Immersive Visual Solutions</span>',
  'Bring your space, products, and services to life with modern visual solutions.',
- img('04/man-exploring-virtual-tour-inside-luxury-decoration.jpg','Man exploring a virtual tour inside a luxury interior'),
+ img('03/Real-Estate-360-Virtual-Tour-Hero-Section-Fallback.png','Real estate 360° virtual tour'),
  [(FA('house'),'Real estate','360° tours'),(FA('location-dot'),'Google','Street View'),(FA('drone'),'Aerial','Drone 360°')],('#demo','See a live tour'))
 WWD=[('virtual-tours.html','Real Estate 360° Virtual Tour','Let buyers explore your property anytime, anywhere with interactive 360° walkthroughs that feel like a real visit.','03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg'),
 ('tour-3d.html','3D Virtual Tour','Real estate and spaces experienced in true 3D, with dollhouse view and floor plans.','03/Matterport-Dollhouse-View-Showing-Full-Property-Layout.png'),
@@ -214,15 +224,16 @@ WWD=[('virtual-tours.html','Real Estate 360° Virtual Tour','Let buyers explore 
 def svlink(h,t,d,im): return f'<a class="sv fit" href="{h}">{img(im,t,"")}<div><h3>{t}</h3><p>{d}</p></div></a>'
 body+=viewer('What <span>we do</span>','Explore our range of visual and digital solutions designed to present your business in a more engaging way.',[svlink(*x) for x in WWD],'car','services').replace('<button type="button" data-v="list"','<button type="button" hidden data-v="list"')
 TOUR='<div class="demo"><iframe src="https://kuula.co/share/collection/7fW2v?logo=0&amp;info=2&amp;fs=2&amp;vr=2&amp;sd=2&amp;thumbs=2" title="360 virtual tour demo" loading="lazy" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe></div>'
-body+=sec(head('Live example','Look around <span>for yourself</span>','Drag to turn and use the hotspots to move between rooms.')+TOUR+'<div class="grid top">'+''.join(f'<article class="card">{pic(t)}<h3>{t}</h3><p>{d}</p></article>' for p,t,d in demo)+'</div>','demo')
-BIZ=[('Real Estate','04/Rupayan-City.jpg'),('Hotel','https://nobili-design.com/storage/gallery/8226/lg/hotel-interior-design-hotel-interior-designer-nobili-design_18076603.webp'),('Restaurants','04/Bangladeshi-Restaurant.jpg'),('Events','04/Wedding-stage.jpg'),('Shops','04/Supershop.jpg'),('Corporate','04/cooperate-office-interior.jpg'),('Education','S:school'),('Healthcare','S:clinic'),('Fitness','S:gym'),('Travel and cruises','S:launch')]
+body+=sec(head('Live example','Look around <span>for yourself</span>','Drag to turn and use the hotspots to move between rooms.')+TOUR,'demo')
+BIZ=[('Real Estate','04/Rupayan-City.jpg'),('Hotel','https://nobili-design.com/storage/gallery/8226/lg/hotel-interior-design-hotel-interior-designer-nobili-design_18076603.webp'),('Restaurants','04/Bangladeshi-Restaurant.jpg'),('Events','04/Wedding-stage.jpg'),('Shops','04/Supershop.jpg'),('Corporate','04/cooperate-office-interior.jpg'),('Education','S:school'),('Healthcare','https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80'),('Gym &amp; Fitness','https://cdn.panopticmotion.co.uk/wp-content/uploads/2018/01/01175910/Screenshot-2020-04-01-17.57.49-scaled.jpg'),('Travel and Cruises','https://i.ibb.co.com/fGvyL0J8/731072442-18091008527573773-6703075602882955902-n.jpg'),('Factory and Garments','https://www.navvis.com/hs-fs/hubfs/navvis-factory-tour-image1.jpg?width=8003&name=navvis-factory-tour-image1.jpg')]
 def biz(t,p):
     im=stock(p[2:],t,'') if p.startswith('S:') else (f'<img src="{p}" alt="{t}" loading="lazy">' if p.startswith('http') else img(p,t,''))
     return f'<article class="bz">{im}<span>{t}</span></article>'
 body+=viewer('Built for <span>different businesses</span>','Our solutions adapt to different industries and use cases.',[biz(*x) for x in BIZ],'car','industries').replace('<button type="button" data-v="list"','<button type="button" hidden data-v="list"')
-body+=split(img('03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg','Buyer exploring a property on a tablet'),'Why it matters','Why virtual tour <span>matters</span>','These solutions are not just visuals: they help your business attract, engage, and convert customers.',['Better first impression','More engagement','Easy access for customers','Modern brand image','<b>Bring designs to life:</b> experience your vision in immersive 3D, before construction begins.','<b>Generate more leads:</b> capture buyer interest with engaging virtual tours that drive pre-sales.','<b>Empower buyer decisions:</b> give prospects the clarity they need to make informed decisions and move forward with confidence.'],True,'matters')
-body+=split(img('04/Virtual-Tour-Expert.jpg','Photographers setting up professional equipment in a living room'),'Why choose us','Why <span>choose us?</span>','We combine the right equipment, technical expertise, and practical approach to deliver high-quality visual solutions for your business.',['Professional-grade cameras and lenses for sharp, high-quality visuals','High-resolution output ready for web and marketing use','Stable and reliable setup for any environment','Focus on detail, lighting, and composition','Clean and modern editing style','Flexible solutions based on your requirements','<b>Starting fresh, focused on quality:</b> we are building with a focus on delivering high-quality work and long-term value for every client.'],False,'choose')
-body+=commitment()+process()
+DUO=[('sparkles','Better first impression','Show your place at its best before anyone visits.'),('hand-pointer','More engagement','People explore at their own pace and stay longer.'),('mobile-screen','Easy access for customers','Open it on any phone, tablet or computer.'),('gem','Modern brand image','Look current and trustworthy to every visitor.')]
+body+=sec(head('Why it matters','Why virtual tour <span>matters</span>','These solutions are not just visuals: they help your business attract, engage, and convert customers.')+'<div class="split"><div class="media">'+img('03/Buyer-Exploring-Property-on-Mobile-Device-1.jpg','Buyer exploring a property on a tablet')+'</div><div class="copytext"><ul class="duolist">'+''.join(f'<li><i class="fa-duo fa-{ic}"></i><div><b>{t}</b><span>{d}</span></div></li>' for ic,t,d in DUO)+'</ul></div></div><div class="trio">'+''.join(f'<div><i class="fa-duo fa-{ic}"></i><h3>{t}</h3><p>{d}</p></div>' for ic,t,d in [('cube','Bring designs to life','Experience your vision in immersive 3D, before construction begins.'),('chart-line-up','Generate more leads','Capture buyer interest with engaging virtual tours that drive pre-sales.'),('user-tie','Empower buyer decisions','Give prospects the clarity they need to make informed decisions and move forward with confidence.')])+'</div>','matters')
+body+=split(img('04/Virtual-Tour-Expert.jpg','Photographers setting up professional equipment in a living room'),'Why choose us','Why <span>choose us?</span>','We combine the right equipment, technical expertise, and practical approach to deliver high-quality visual solutions for your business.',['Professional-grade cameras and lenses for sharp, high-quality visuals','High-resolution output ready for web and marketing use','Stable and reliable setup for any environment','Focus on detail, lighting, and composition','Clean and modern editing style','Flexible solutions based on your requirements','~<b>Starting fresh, focused on quality:</b> we are building with a focus on delivering high-quality work and long-term value for every client.'],False,'choose')
+body+=process()
 body+=faq([('Which areas do you cover?','We currently work in Bangladesh only. Tell us your location and we will confirm travel details in the quotation.'),
 ('Do visitors need an app?','No. A tour opens in a web browser on a phone or computer.'),
 ('Can the tour go on our website?','Yes. We give you a link and embed code.'),

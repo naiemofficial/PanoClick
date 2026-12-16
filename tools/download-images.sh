@@ -45,6 +45,5 @@ curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/event-photography.jp
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/graduation-event.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/handshake-deal.svg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/interactive-flipbook-min.png"
-curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/man-exploring-virtual-tour-inside-luxury-decoration.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/menu-flipbook-3d.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/04/scan-to-see-menu.jpg"
