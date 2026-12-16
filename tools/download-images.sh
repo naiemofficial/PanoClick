@@ -9,7 +9,6 @@ curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Drone-Capturing-360-
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Drone-Capturing-360-Aerial-View-of-Large-Property.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/GBP-Header-Graphic.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/GSVP-Square-min.png"
-curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Google-Business-Profile-min.jpg"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Matterport-Dollhouse-View-Showing-Full-Property-Layout-1024x759.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/Matterport-Dollhouse-View-Showing-Full-Property-Layout.png"
 curl -fLO "https://panoclick.com/wp-content/uploads/2026/03/PanoClick-Favicon.png"

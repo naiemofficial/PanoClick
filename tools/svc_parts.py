@@ -1,3 +1,4 @@
+import re
 # Shared components for the service pages (exec'd by build.py after helpers exist)
 def ext(url,alt,cls='shot'): return f'<img class="{cls}" src="{url}" alt="{alt}" loading="lazy" decoding="async">'
 def svh(h1,lead,yt=None,s=0,e=0,image=None,b1=('Get a quotation','contact.html#quote'),b2=None,extra='',light=False,loop=True):
@@ -11,10 +12,12 @@ def yt(i,s=0,e=0,loop=True):
 def dbox(t,items,num=False):
     if num: return f'<div class="dbox tl"><h3>{t}</h3><ol class="nl">'+''.join(f'<li>{x}</li>' for x in items)+'</ol></div>'
     return f'<div class="dbox ft"><h3>{t}</h3><ul class="fl">'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>'
-def whybox(t,items):
-    return sec(f'<div class="whyus"><div class="head"><h2>{t}</h2></div><div class="whygrid">'+''.join(f'<div class="wcard"><i class="fa-regular fa-circle-check"></i><span>{x}</span></div>' for x in items)+'</div></div>','why-us')
+def whybox(t,items,intro='',pill='Why choose us?'):
+    return sec('<div class="gmbwhy"><div><span class="pill">'+pill+'</span><h2>'+t+'</h2>'+(f'<p>{intro}</p>' if intro else '')+'</div><ol>'+''.join(f'<li><i class="fa-regular fa-circle-check"></i><span>{x}</span></li>' for x in items)+'</ol></div>','why-us')
 def tagbox(h2,tags,b1,b2,id=''):
-    return sec(f'<div class="head"><h2>{h2}</h2></div><div class="tagtiles">'+''.join(f'<span>{FA("arrow-up-right")}{t}</span>' for t in tags)+f'</div><div class="grid g2 dgrid">{dbox(*b1)}{dbox(b2[0],b2[1],True)}</div>',id)
+    m=re.match(r'(Best for|Perfect for) (?:<span>)?(.*?)(?:</span>)?$',h2)
+    hd=f'<div class="head"><p class="eyebrow">{m.group(1)}</p><h2><span>{m.group(2)}</span></h2></div>' if m else f'<div class="head"><h2>{h2}</h2></div>'
+    return sec(hd+f'<div class="tagtiles">'+''.join(f'<span>{FA("arrow-up-right")}{t}</span>' for t in tags)+f'</div><div class="grid g2 dgrid">{dbox(*b1)}{dbox(b2[0],b2[1],True)}</div>',id)
 SW='<div class="vsw" role="group" aria-label="Change view"><button type="button" data-v="grid" aria-label="Grid view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></button><button type="button" data-v="list" aria-label="List view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 4h14v3H3zM3 8.5h14v3H3zM3 13h14v3H3z" fill="currentColor"/></svg></button><button type="button" data-v="car" aria-label="Carousel view"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M1 5h3v10H1zM6 3h8v14H6zM16 5h3v10h-3z" fill="currentColor"/></svg></button></div>'
 def viewer(h2,sub,items,view='car',id=''):
     return sec(f'<div class="pwrap" data-view="{view}"><div class="head vhead"><div><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div><div class="vctl">{SW}</div></div><div class="pstage"><div class="swiper"><div class="pitems v-{view}">{"".join(items)}</div></div><button type="button" class="pnav prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="pnav next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button><div class="ppag"></div></div></div>',id)
@@ -37,5 +40,8 @@ def svfaq(items): return faq(items)
 def gmbhero(slides):
     out=''
     for i,(pill,h1,lead,p) in enumerate(slides):
-        out+=f'<div class="swiper-slide"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><h1 class="two">{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="#benefits">See the benefits</a></div></div><div class="visual">{img(p,h1,"")}</div></div></div>'
-    return f'<section class="hero gmb"><div class="swiper gmbs"><div class="swiper-wrapper">{out}</div><div class="swiper-pagination"></div></div></section>'
+        out+=f'<div class="swiper-slide"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><h1 class="two">{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="#benefits">See the benefits</a></div></div><div class="visual">{img(p,re.sub("<[^>]+>","",h1),"")}</div></div></div>'
+    return f'<section class="hero gmb"><div class="swiper gmbs"><div class="swiper-wrapper">{out}</div><div class="swiper-pagination"></div></div><div class="wrap gmbnav"><button type="button" class="gmbn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="gmbn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div></section>'
+def ytembed(i,s=0,e=0,loop=True,mute=True):
+    q=f'start={s}'+(f'&amp;end={e}' if e else '')+('&amp;mute=1' if mute else '')+(f'&amp;loop=1&amp;playlist={i}' if loop else '')+'&amp;autoplay=1&amp;rel=0&amp;playsinline=1'
+    return f'<div class="demo"><iframe src="https://www.youtube-nocookie.com/embed/{i}?{q}" title="Video" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
