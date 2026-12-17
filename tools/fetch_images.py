@@ -6,6 +6,7 @@ ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 M=json.load(open(os.path.join(ROOT,'tools/remote-images.json')))
 UA='PanoClickSiteBuilder/1.0 (https://panoclick.com; contact@panoclick.com)'
 ok=bad=skip=0
+print('manifest entries',len(M))
 for url,rel in M.items():
     dst=os.path.join(ROOT,rel)
     if os.path.exists(dst) and os.path.getsize(dst)>200: skip+=1; continue
