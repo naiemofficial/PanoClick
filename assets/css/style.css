@@ -486,3 +486,23 @@ body:has(.svh) .svh{padding-top:96px;box-sizing:border-box}
 .prose h2{font-size:1.45rem;margin:2.2em 0 .5em}.prose p,.prose li{font-size:1.05rem;line-height:1.85}
 .prose ul,.prose ol{padding-left:1.3em}.prose li{margin:.5em 0}.prose a{color:var(--accent);text-decoration:underline}
 .prose .lead{font-size:1.2rem;color:var(--muted)}
+
+/* mobile menu: sheet with accordion groups */
+@media(max-width:1080px){
+header nav{top:calc(100% + 10px);inset-inline:0;padding:10px;gap:2px;border-radius:22px;background:var(--surface);box-shadow:0 24px 60px rgba(10,20,50,.28);max-height:calc(100dvh - 96px);overscroll-behavior:contain}
+header nav.open{animation:navin .26s cubic-bezier(.3,.7,.2,1)}
+@keyframes navin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+body:has(#nav.open)::after{content:"";position:fixed;inset:0;z-index:15;background:rgba(8,14,32,.45);backdrop-filter:blur(3px);animation:fadein .25s}
+@keyframes fadein{from{opacity:0}}
+header .ink{display:none}
+header nav>a,header nav .has>a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 16px;border-radius:14px;font-size:1rem;font-weight:600;color:var(--text);white-space:normal}
+header nav>a.on:not([aria-current]),header nav .has>a.on:not([aria-current]){color:var(--text)}
+header nav a[aria-current]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+header nav .has>a .caret{display:grid;place-items:center;width:34px;height:34px;margin:-4px -8px -4px 8px;border-radius:50%;background:var(--soft);font-size:.7rem;transition:transform .25s,background .2s}
+header nav .has.open>a .caret{transform:rotate(180deg);background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+header .drop{display:none;padding:2px 0 6px 18px;margin-left:16px;border-left:2px solid var(--line)}
+header nav .has.open>.drop{display:block;animation:navin .22s}
+header .drop a{display:block;padding:11px 14px;border-radius:12px;font-size:.93rem;font-weight:500;color:var(--muted);white-space:normal}
+header .drop a:hover,header .drop a.here{background:var(--soft);color:var(--accent)}
+}
+@media(max-width:1080px){header nav a[aria-current] .caret,header nav .has.open>a[aria-current] .caret{background:rgba(255,255,255,.22);color:#fff}}

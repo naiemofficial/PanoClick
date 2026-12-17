@@ -7,7 +7,16 @@ themeBtn.onclick = () => {
   try { localStorage.setItem('theme', t); } catch {}
 };
 const menu = document.getElementById('menu');
-menu.onclick = () => menu.setAttribute('aria-expanded', document.getElementById('nav').classList.toggle('open'));
+const navEl = document.getElementById('nav'), mq = matchMedia('(max-width:1080px)');
+const closeNav = () => { navEl.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
+menu.onclick = () => menu.setAttribute('aria-expanded', navEl.classList.toggle('open'));
+// Mobile: the caret opens a group, the label still links to its page
+navEl.querySelectorAll('.has').forEach(h => {
+  if (h.querySelector('.drop a.here, .drop a[aria-current]') || h.querySelector(':scope > a[aria-current]')) h.classList.add('open');
+  h.querySelector('.caret').addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); e.stopPropagation(); h.classList.toggle('open'); });
+});
+document.addEventListener('click', e => { if (navEl.classList.contains('open') && !navEl.contains(e.target) && !menu.contains(e.target)) closeNav(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
 
 // Language switcher lives in i18n.js
 let toastTimer;
