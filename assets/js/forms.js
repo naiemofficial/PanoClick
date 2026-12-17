@@ -37,8 +37,8 @@ const STEPS = ['Services', 'Location', 'Floor plan', 'Details', 'Timing', 'Conta
 
 /* ---------- state (kept across language switches) ---------- */
 const KEY = 'pc-quote';
-const S = window.__pcS || (window.__pcS = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {} return Object.assign({services: [], d: {}, pts: [], extras: []}, d); })());
-const P = window.__pcP || (window.__pcP = {url: '', kind: '', name: '', grid: false, img: null});
+const S = window.__pcS || (window.__pcS = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {} if (typeof d.via === 'string') d.via = [d.via]; return Object.assign({services: [], d: {}, pts: [], extras: []}, d); })());
+const P = window.__pcP || (window.__pcP = {url: '', names: [], grid: false, img: null});
 const get = p => p.split('.').reduce((o, k) => o?.[k], S);
 const set = (p, v) => { const a = p.split('.'), l = a.pop(); a.reduce((o, k) => o[k] ??= {}, S)[l] = v; save(); };
 let st; const save = () => { clearTimeout(st); st = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }, 300); };
@@ -70,8 +70,9 @@ const panels = () => `
   <div class="qz-q"><span>${T('Approximate size')}</span><b class="qz-out" data-out="area"></b></div><input type="range" class="qz-range" data-in="area" min="0" max="12000" step="100" aria-label="${esc(T('Approximate size'))}"><p class="qz-note">${T('A rough size is fine. Drag to the right for larger spaces.')}</p>
   ${nHTML('floors', 'Number of floors')}</section>
 <section class="qz-p" data-p="2" hidden><h3>${T('Floor plan and camera points')} <small class="qz-opt">${T('Optional')}</small></h3><p class="qz-sub">${T('Upload a plan, or use a blank grid, then tap to mark where the tripod or camera should stand. Skip it if you do not have one.')}</p>
-  <div class="qz-tools"><label class="btn alt qz-up"><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i> ${T('Upload floor plan')}<input type="file" id="qfile" accept="image/*,application/pdf" hidden></label><button type="button" class="btn alt" id="qgrid">${T('Use blank grid')}</button><button type="button" class="btn alt" id="qundo">${T('Undo')}</button><button type="button" class="btn alt" id="qclear">${T('Clear points')}</button><button type="button" class="btn alt" id="qdrop">${T('Remove plan')}</button></div>
-  <div class="qz-stage" id="qstage"><p class="qz-note" id="qempty">${T('Image files (JPG, PNG) can be marked here. For a PDF, attach it to your email at the end.')}</p></div>
+  <div class="qz-tools"><label class="btn alt qz-up"><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i> ${T('Upload floor plan')}<input type="file" id="qfile" accept="image/*,.pdf,.dwg,.dxf,.svg" multiple hidden></label><button type="button" class="btn alt" id="qgrid">${T('Use blank grid')}</button><button type="button" class="btn alt" id="qundo">${T('Undo')}</button><button type="button" class="btn alt" id="qclear">${T('Clear points')}</button><button type="button" class="btn alt" id="qdrop">${T('Remove plan')}</button></div>
+  <div class="qz-stage" id="qstage"><p class="qz-note" id="qempty">${T('Images (JPG, PNG, SVG) can be marked here. PDF and CAD files (DWG, DXF) cannot be previewed, so mark the points on the blank grid and attach the file to your email.')}</p></div>
+  <p class="qz-note" id="qfiles" hidden></p>
   <p class="qz-note"><b id="qcnt">0</b> ${T('points')} · ${T('Tap the plan to add a point. Drag to move it. Tap a point, then × to remove it.')}</p></section>
 <section class="qz-p" data-p="3" hidden><h3>${T('A few quick details')}</h3><p class="qz-sub">${T('Just the essentials for each service. Skip anything you are unsure about.')}</p><div id="qdet"></div></section>
 <section class="qz-p" data-p="4" hidden><h3>${T('When and how much?')}</h3>
@@ -80,10 +81,19 @@ const panels = () => `
   <div class="qz-q"><span>${T('Budget range (BDT)')}</span></div>${chipHTML('budget', ['Under 10,000', '10,000 – 25,000', '25,000 – 50,000', '50,000 – 100,000', 'Above 100,000', 'Not sure'])}
   <div class="qz-q"><span>${T('Site access hours')}</span></div>${chipHTML('access', ['Morning', 'Afternoon', 'Evening', 'Any time'])}
   <div class="qz-q"><span>${T('Add-ons')}</span></div>${chipHTML('extras', EXTRAS, true)}
+  <details class="qz-opts"><summary>${T('A few optional questions')} <small class="qz-opt">${T('Helps us quote faster')}</small></summary>
+    <div class="qz-q"><span>${T('Would you like to see a sample first?')}</span></div>${chipHTML('sample', ['Yes, show me a sample', 'No, not needed'])}
+    <div class="qz-q"><span>${T('Do you need a site visit before the quotation?')}</span></div>${chipHTML('visit', ['Yes', 'No', 'Not sure'])}
+    <div class="qz-q"><span>${T('How many locations or branches?')}</span></div>${chipHTML('branches', ['One', '2 to 5', '6 or more'])}
+    <div class="qz-q"><span>${T('Is the place ready on the shoot day?')}</span></div>${chipHTML('ready', ['Clean and ready', 'Needs some preparation', 'Not sure'])}
+    <div class="qz-q"><span>${T('Do we need building or management permission?')}</span></div>${chipHTML('permit', ['Yes', 'No', 'Not sure'])}
+    <div class="qz-q"><span>${T('Where will you share it?')}</span></div>${chipHTML('share', ['My website', 'Facebook or Instagram', 'Google listing', 'Property portal', 'Presentations or print', 'WhatsApp'], true)}
+    <div class="qz-q"><span>${T('You are the')}</span></div>${chipHTML('role', ['Owner', 'Agent or developer', 'Manager', 'Other'])}
+    <div class="qz-q"><span>${T('How did you hear about us?')}</span></div>${chipHTML('heard', ['Google', 'Facebook', 'Friend or referral', 'Existing client', 'Other'])}</details>
   <label class="qz-f"><span>${T('Anything else we should know?')}</span><textarea data-in="notes" rows="3"></textarea></label></section>
 <section class="qz-p" data-p="5" hidden><h3>${T('How can we reach you?')}</h3>
   <div class="qz-two">${inp('name', 'Your name *')}${inp('phone', 'Phone number *', 'tel', 'inputmode="tel"')}${inp('email', 'Email', 'email')}${inp('company', 'Company')}</div>
-  <div class="qz-q"><span>${T('Preferred contact')}</span></div>${chipHTML('via', ['Phone call', 'WhatsApp', 'Email'])}
+  <div class="qz-q"><span>${T('Preferred contact')}</span></div>${chipHTML('via', ['Phone call', 'WhatsApp', 'Email'], true)}
   <p class="qz-note">${T('We use your details only to prepare your quotation. Nothing is sent until you choose to send it.')}</p></section>`;
 
 const boot = () => {
@@ -223,6 +233,7 @@ const drawStage = () => {
   stage.classList.toggle('has', !!has);
   stage.querySelectorAll('.qz-plan,.qz-dot').forEach(n => n.remove());
   q('#qempty').hidden = !!has;
+  const fl = q('#qfiles'), np = P.names.length && !P.url; fl.hidden = !P.names.length; fl.textContent = P.names.length ? `${T('Files')}: ${P.names.join(', ')}` + (np ? ` · ${T('No preview for this file type. Mark the points on the grid and attach the file to your email.')}` : '') : '';
   if (!has) { q('#qcnt').textContent = bnd(S.pts.length); return; }
   const plan = document.createElement('div'); plan.className = 'qz-plan' + (P.grid ? ' grid' : '');
   if (P.url) { const im = document.createElement('img'); im.src = P.url; im.alt = T('Your floor plan'); im.draggable = false; plan.append(im); }
@@ -255,19 +266,18 @@ stage.addEventListener('pointermove', e => {
 const endDrag = () => { if (!drag) return; const {d, moved} = drag; drag = null; if (moved) save(); else { stage.querySelectorAll('.qz-dot.sel').forEach(n => n !== d && n.classList.remove('sel')); d.classList.toggle('sel'); } };
 stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
 q('#qfile').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  if (P.url) URL.revokeObjectURL(P.url);
-  P.name = f.name; P.kind = f.type;
-  if (f.type.startsWith('image/')) { P.url = URL.createObjectURL(f); P.grid = false; const im = new Image(); im.onload = () => P.img = im; im.src = P.url; }
-  else { P.url = ''; P.grid = true; P.img = null; q('#qempty').hidden = false; }
-  S.pts = []; save(); drawStage();
-  if (!f.type.startsWith('image/')) q('#qpin').textContent = '';
-  e.target.value = '';
+  const fs = [...e.target.files]; if (!fs.length) return;
+  fs.forEach(f => {
+    if (!P.names.includes(f.name)) P.names.push(f.name);
+    if (f.type.startsWith('image/') && !P.url) { P.url = URL.createObjectURL(f); P.grid = false; S.pts = []; const im = new Image(); im.onload = () => P.img = im; im.src = P.url; }
+  });
+  if (!P.url) { P.grid = true; P.img = null; }
+  save(); drawStage(); e.target.value = '';
 };
-q('#qgrid').onclick = () => { if (P.url) { URL.revokeObjectURL(P.url); P.url = ''; P.img = null; P.name = ''; } P.grid = true; drawStage(); };
+q('#qgrid').onclick = () => { if (P.url) { URL.revokeObjectURL(P.url); P.url = ''; P.img = null; } P.grid = true; drawStage(); };
 q('#qundo').onclick = () => { S.pts.pop(); save(); drawStage(); };
 q('#qclear').onclick = () => { S.pts = []; save(); drawStage(); };
-q('#qdrop').onclick = () => { if (P.url) URL.revokeObjectURL(P.url); Object.assign(P, {url: '', kind: '', name: '', grid: false, img: null}); S.pts = []; save(); drawStage(); };
+q('#qdrop').onclick = () => { if (P.url) URL.revokeObjectURL(P.url); Object.assign(P, {url: '', names: [], grid: false, img: null}); S.pts = []; save(); drawStage(); };
 const markedPlan = () => new Promise(res => {
   const w = Math.min(1600, P.img?.naturalWidth || 1200), h = P.img ? Math.round(w * P.img.naturalHeight / P.img.naturalWidth) : Math.round(w * .75);
   const c = Object.assign(document.createElement('canvas'), {width: w, height: h}), x = c.getContext('2d');
@@ -318,10 +328,10 @@ const lines = () => {
   add('District', S.district); add('Address or area', S.addr);
   if (S.lat) add('Map pin', `https://www.google.com/maps?q=${S.lat.toFixed(6)},${S.lng.toFixed(6)}`);
   add('Type of place', S.space); add('Approximate size', S.area ? S.area + ' sq ft' : ''); add('Floors', S.floors);
-  if (P.name || P.grid || S.pts.length) { out.push(''); add('Floor plan', P.name ? P.name + ' (please attach)' : P.grid ? 'Blank grid sketch' : ''); if (S.pts.length) { add('Camera or tripod points', S.pts.length); out.push(S.pts.map((p, i) => `  #${i + 1} (${p.x}%, ${p.y}%)`).join('\n')); } }
+  if (P.names.length || P.grid || S.pts.length) { out.push(''); add('Floor plan files', P.names.length ? P.names.join(', ') + ' (please attach)' : ''); if (P.grid && !P.url) add('Floor plan', 'Blank grid sketch'); if (S.pts.length) { add('Camera or tripod points', S.pts.length); out.push(S.pts.map((p, i) => `  #${i + 1} (${p.x}%, ${p.y}%)`).join('\n')); } }
   SV.filter(s => S.services.includes(s[0])).forEach(([k, n,,, qs]) => { const rows = qs.map(x => { const v = get(`d.${k}.${x.k}`); return v != null && v !== '' ? `  ${x.l}: ${v}` : ''; }).filter(Boolean); if (rows.length) out.push('', `— ${n} —`, ...rows); });
-  out.push(''); add('Timing', S.timing); add('Preferred date', S.date); add('Budget (BDT)', S.budget); add('Site access', S.access); add('Add-ons', (S.extras || []).join(', ')); add('Notes', S.notes);
-  out.push(''); add('Name', S.name); add('Phone', S.phone); add('Email', S.email); add('Company', S.company); add('Preferred contact', S.via);
+  out.push(''); add('Timing', S.timing); add('Preferred date', S.date); add('Budget (BDT)', S.budget); add('Site access', S.access); add('Add-ons', (S.extras || []).join(', ')); add('Sample first', S.sample); add('Site visit before quote', S.visit); add('Locations', S.branches); add('Place ready on shoot day', S.ready); add('Permission needed', S.permit); add('Will share on', (S.share || []).join(', ')); add('Role', S.role); add('Heard about us', S.heard); add('Notes', S.notes);
+  out.push(''); add('Name', S.name); add('Phone', S.phone); add('Email', S.email); add('Company', S.company); add('Preferred contact', [].concat(S.via || []).join(', '));
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 };
 const sendScreen = (title, text) => {
@@ -331,7 +341,7 @@ const sendScreen = (title, text) => {
   result.querySelector('[data-mail]').href = `mailto:${MAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`;
   result.querySelector('[data-wa]').href = `${WA}?text=${encodeURIComponent(title + '\n\n' + text)}`;
   result.querySelector('[data-wa]').hidden = text.length > 3500;
-  const plan = S.pts.length || P.url || P.grid;
+  const plan = S.pts.length || P.url || P.grid || P.names.length;
   result.querySelector('[data-dl]').hidden = !(S.pts.length && (P.img || P.grid));
   result.querySelector('#qattach').hidden = !plan;
   wrap?.classList.toggle('wide', mode === 'quote');
@@ -343,7 +353,7 @@ forms.contact.onsubmit = e => { e.preventDefault(); const l = [...forms.contact.
 result.querySelector('[data-edit]').onclick = () => show(mode);
 result.querySelector('[data-copy]').onclick = async e => { try { await navigator.clipboard.writeText(body); e.target.textContent = T('Copied'); } catch { e.target.textContent = T('Select the text to copy'); } };
 result.querySelector('[data-dl]').onclick = async () => { const b = await markedPlan(), a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(b), download: 'panoclick-marked-plan.png'}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-q('#qreset').onclick = () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, {services: [], d: {}, pts: [], extras: []}); if (P.url) URL.revokeObjectURL(P.url); Object.assign(P, {url: '', kind: '', name: '', grid: false, img: null}); try { localStorage.removeItem(KEY); } catch {} marker?.remove(); marker = null; pinNote(); q('#qdraft').hidden = true; go(0); };
+q('#qreset').onclick = () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, {services: [], d: {}, pts: [], extras: []}); if (P.url) URL.revokeObjectURL(P.url); Object.assign(P, {url: '', names: [], grid: false, img: null}); try { localStorage.removeItem(KEY); } catch {} marker?.remove(); marker = null; pinNote(); q('#qdraft').hidden = true; go(0); };
 tabs.forEach(t => t.onclick = () => { history.replaceState(null, '', t.dataset.mode === 'quote' ? '#quote' : location.pathname); show(t.dataset.mode); });
 
 const pre = new URLSearchParams(location.search).get('service');

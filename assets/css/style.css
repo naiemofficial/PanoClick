@@ -562,3 +562,9 @@ header .drop a:hover,header .drop a.here{background:var(--soft);color:var(--acce
 #wiz section.qz-p{padding:0}
 #forms .qz-sub,#forms .qz-note,#forms .qz-p h3{margin-inline:0;max-width:none}
 #wiz .nav-row{flex-wrap:nowrap}
+.qz-chips[data-multi] .qz-chip::before{content:"";display:inline-grid;place-items:center;width:16px;height:16px;margin-right:8px;vertical-align:-3px;border:1.5px solid currentColor;border-radius:5px;font-size:.7rem;line-height:1;opacity:.7}
+.qz-chips[data-multi] .qz-chip.on::before{content:"\2713";background:#fff;color:var(--accent);border-color:#fff;opacity:1}
+.qz-opts{margin:18px 0 6px;border:1.5px solid var(--line);border-radius:18px;padding:4px 18px 10px;background:var(--surface)}
+.qz-opts summary{cursor:pointer;font-weight:700;padding:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none}.qz-opts summary::-webkit-details-marker{display:none}
+.qz-opts summary::after{content:"\f078";font:900 .7rem "PC Icons";margin-left:auto;color:var(--accent);transition:transform .2s}.qz-opts[open] summary::after{transform:rotate(180deg)}
+.qz-chip{display:inline-flex;align-items:center}.qz-chips[data-multi] .qz-chip::before{vertical-align:0;flex:none}
