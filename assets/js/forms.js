@@ -1,5 +1,8 @@
 // Contact form and the visual quotation wizard. No backend: the result opens in the visitor's email app, WhatsApp, or is copied.
 (() => {
+// Google Maps: paste a Maps JavaScript API key here (enable Maps JavaScript API and Geocoding API, restrict it to your site's domains).
+// Leave it empty to use the free OpenStreetMap map instead.
+const GMAPS_KEY = '';
 const MAIL = 'contact@panoclick.com', WA = 'https://wa.me/8801700000000';
 const BASE = (document.querySelector('script[src*="forms.js"]')?.src || '').replace(/assets\/js\/.*$/, '');
 const T = x => window.PCI ? PCI.t(x) : x;
@@ -188,25 +191,40 @@ const details = () => {
   tab(curTab); sync();
 };
 
-/* ---------- map ---------- */
+/* ---------- map: Google Maps when a key is set, otherwise OpenStreetMap (Leaflet) ---------- */
 let map, marker;
-const loadLeaflet = () => new Promise(res => {
-  if (window.L) return res(true);
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'assets/vendor/leaflet/leaflet.css'; document.head.append(l);
-  const s = document.createElement('script'); s.src = BASE + 'assets/vendor/leaflet/leaflet.js'; s.onload = () => res(true); s.onerror = () => res(false); document.head.append(s);
+const G = !!GMAPS_KEY;
+const loadScript = (src, ok) => new Promise(res => {
+  if (ok()) return res(true);
+  const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => res(ok()); s.onerror = () => res(false); document.head.append(s);
 });
+const loadMapLib = () => G
+  ? new Promise(res => { if (window.google?.maps) return res(true); window.__pcgm = () => res(true); window.gm_authFailure = () => res(false); loadScript(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAPS_KEY)}&callback=__pcgm&loading=async&region=BD&language=${document.documentElement.lang === 'bn' ? 'bn' : 'en'}`, () => false).then(ok => ok || res(false)); })
+  : (() => { if (!document.querySelector('link[href*="leaflet.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'assets/vendor/leaflet/leaflet.css'; document.head.append(l); } return loadScript(BASE + 'assets/vendor/leaflet/leaflet.js', () => !!window.L); })();
 const pinNote = () => { q('#qpin').textContent = S.lat ? `${T('Pin set')}: ${bnd(S.lat.toFixed(5))}, ${bnd(S.lng.toFixed(5))}` : T('No pin yet. Tap the map to drop one, and drag it to adjust.'); };
 const setPin = (lat, lng, fly) => {
   S.lat = lat; S.lng = lng; save(); pinNote(); summary();
   if (!map) return;
+  if (G) {
+    if (!marker) { marker = new google.maps.Marker({position: {lat, lng}, map, draggable: true}); marker.addListener('dragend', () => { const p = marker.getPosition(); setPin(p.lat(), p.lng()); }); }
+    else marker.setPosition({lat, lng});
+    if (fly) { map.panTo({lat, lng}); map.setZoom(Math.max(map.getZoom(), 17)); }
+    return;
+  }
   if (!marker) { marker = L.marker([lat, lng], {draggable: true, icon: L.divIcon({className: 'qz-pin', html: '<i></i>', iconSize: [30, 40], iconAnchor: [15, 40]})}).addTo(map); marker.on('dragend', () => { const p = marker.getLatLng(); setPin(p.lat, p.lng); }); }
   else marker.setLatLng([lat, lng]);
   if (fly) map.flyTo([lat, lng], Math.max(map.getZoom(), 16));
 };
 const initMap = async () => {
-  if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
-  if (!await loadLeaflet()) { q('#qmap').innerHTML = `<p class="qz-note">${T('The map could not load. Please type your district and address instead.')}</p>`; return; }
+  if (map) { if (!G) setTimeout(() => map.invalidateSize(), 50); return; }
+  if (!await loadMapLib()) { q('#qmap').innerHTML = `<p class="qz-note">${T('The map could not load. Please type your district and address instead.')}</p>`; return; }
   q('#qmap').innerHTML = '';
+  if (G) {
+    map = new google.maps.Map(q('#qmap'), {center: S.lat ? {lat: S.lat, lng: S.lng} : {lat: 23.78, lng: 90.41}, zoom: S.lat ? 17 : 11, streetViewControl: false, fullscreenControl: false, gestureHandling: 'greedy'});
+    map.addListener('click', e => setPin(e.latLng.lat(), e.latLng.lng()));
+    if (S.lat) setPin(S.lat, S.lng);
+    return;
+  }
   map = L.map(q('#qmap'), {scrollWheelZoom: false}).setView(S.lat ? [S.lat, S.lng] : [23.78, 90.41], S.lat ? 16 : 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
   map.on('click', e => setPin(e.latlng.lat, e.latlng.lng));
@@ -215,10 +233,16 @@ const initMap = async () => {
 };
 const geocode = async (text, pin) => {
   try {
-    const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=bd&q=' + encodeURIComponent(text))).json();
-    if (!r[0]) { q('#qpin').textContent = T('Nothing found. Try a nearby landmark, or tap the map.'); return; }
-    const lat = +r[0].lat, lng = +r[0].lon;
-    if (pin) setPin(lat, lng, true); else map?.flyTo([lat, lng], 12);
+    let lat, lng;
+    if (G) {
+      const r = await new google.maps.Geocoder().geocode({address: text, region: 'BD', componentRestrictions: {country: 'BD'}});
+      const l = r.results[0]?.geometry.location; if (l) { lat = l.lat(); lng = l.lng(); }
+    } else {
+      const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=bd&q=' + encodeURIComponent(text))).json();
+      if (r[0]) { lat = +r[0].lat; lng = +r[0].lon; }
+    }
+    if (lat == null) { q('#qpin').textContent = T('Nothing found. Try a nearby landmark, or tap the map.'); return; }
+    if (pin) setPin(lat, lng, true); else if (map) { if (G) { map.panTo({lat, lng}); map.setZoom(12); } else map.flyTo([lat, lng], 12); }
   } catch { q('#qpin').textContent = T('Search is not available right now. Tap the map instead.'); }
 };
 let gt; const geoDistrict = () => { clearTimeout(gt); gt = setTimeout(() => { if (DIST.includes(S.district) && !S.lat) geocode(S.district + ', Bangladesh', false); }, 500); };
