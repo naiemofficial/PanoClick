@@ -9,11 +9,11 @@
  *   GET/PUT /api/admin/singleton/{key} -> settings-like objects (settings, seo, quote, menus...)
  */
 (function(){
-const KEY='pcadmin-db-v1',now=()=>new Date().toISOString(),d=n=>new Date(Date.now()-n*864e5).toISOString();
+const KEY='pcadmin-db-v2',now=()=>new Date().toISOString(),d=n=>new Date(Date.now()-n*864e5).toISOString();
 const SITE='https://panoclick.com';
 const post=(i,title,slug,cat,kw,body,days)=>({id:200+i,title,slug,category:cat,tags:[kw],seoTitle:title+' | PanoClick',metaDesc:'',focusKw:kw,content:body,status:'publish',author:1,modified:d(days),published:d(days),image:'../assets/img/Virtual-Tour-Expert.jpg',excerpt:''});
 function seed(){
- const pages=(window.SEED_PAGES||[]).map(p=>({...p,status:'publish',template:(p.template==='default'||!p.template)?'default':p.template,focusKw:'',noindex:false,nofollow:false,canonical:'',cornerstone:false,schemaType:'WebPage',ogTitle:'',ogDesc:'',ogImage:'',twTitle:'',twDesc:'',revisions:[],visibility:'public',menuOrder:0}));
+ const pages=(window.SEED_PAGES||[]).map(p=>({...p,status:'publish',template:(p.template||'default').toLowerCase(),focusKw:'',noindex:false,nofollow:false,canonical:'',cornerstone:false,schemaType:'WebPage',ogTitle:'',ogDesc:'',ogImage:'',twTitle:'',twDesc:'',revisions:[],visibility:'public',menuOrder:0}));
  const sv=['Virtual tours','Google Street View','Google My Business','Aerial 360°','3D scanning','Floor plans','Product 360','Digital menu','Photography'];
  return{v:1,
  pages,
