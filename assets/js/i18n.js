@@ -39,5 +39,5 @@ function setLang(l,silent){try{localStorage.setItem('pc-lang',l)}catch(e){}
   if(l==='bn'){return load().then(function(){document.documentElement.lang='bn';applyBn();dispatchEvent(new Event('pclang'))})}
   document.documentElement.lang='en';restore();return loadOv().then(function(){applyBn();dispatchEvent(new Event('pclang'))})}
 window.PCI={units:units,apply:function(r){applyBn(r)},setLang:setLang,t:function(s){return(document.documentElement.lang==='bn'&&dict&&dict[s])||s}};
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});var l='en';try{l=localStorage.getItem('pc-lang')||'en'}catch(e){}if(l==='bn')setLang('bn');else loadOv().then(function(){if(hasOv)applyBn()})});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});var l='en';try{l=localStorage.getItem('pc-lang')||'en'}catch(e){}if(l==='bn'&&!NOCFG)setLang('bn');else loadOv().then(function(){if(hasOv)applyBn()})});
 })();

@@ -73,3 +73,9 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - forms.js: 6-step wizard (Services cards, Location with Leaflet/OpenStreetMap pin + search + district, optional floor plan upload or blank grid with numbered tripod points, per-service quick details as chips/steppers in tabs, timing/budget/add-ons, contact). Draft saved in localStorage `pc-quote`. Result: email, WhatsApp, copy, download marked plan (PNG). Files cannot be attached to mailto, so the visitor attaches them.
 - Leaflet 1.9.4 vendored in assets/vendor/leaflet. Tiles from tile.openstreetmap.org, search via Nominatim (needs internet; not testable in the sandbox).
 - New service: Floor plan generation (quote option + section on tour-3d.html).
+
+## Session 12: admin panel, SEO, local images
+- admin/ (index.html, admin.css, admin.js): WordPress-style panel in the site's look. Signs in with a GitHub fine-grained token (Contents: Read and write), edits data/*.json, assets/i18n/bn.json and assets/uploads/, publishes everything as one commit. Sections: Dashboard, Site settings, Quotation form (services, map provider + API key field only for providers that need one, option lists, recipients), Page content (text overrides via PCI.units in an iframe), Translations, Media, Publish, Help.
+- Runtime config: assets/js/site-config.js (settings, theme, announcement, PCCFG promise), i18n.js applies data/content.json overrides, forms.js reads data/quote.json.
+- SEO: canonical, Open Graph, Twitter, JSON-LD (Organization, WebSite, Service, FAQPage, BreadcrumbList), sitemap.xml, robots.txt, skip link; SITE and INDEXABLE constants in build.py. Placeholder text in build "Keep Y/N" notes still shows (REVIEW flag).
+- Images: build.py localize() rewrites external images to assets/img/ext when saved; tools/fetch_images.py + .github/workflows/fetch-images.yml download them (the sandbox cannot reach those hosts). One dead image remains (i.ibb.co.com on Home).
