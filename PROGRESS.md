@@ -68,3 +68,8 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Bangla: `assets/js/i18n.js` swaps text at runtime using `assets/i18n/bn.json` (English text -> Bangla). The EN/বাং switch stores `pc-lang`. Dev placeholder strings (Client name N, etc.) are left in English on purpose.
 - forms.js rebuilds on the `pclang` event; the emailed summary stays English for the team.
 - To add or change a translation, edit bn.json (key = exact English text, same `<n>` tags).
+
+## Session 11: visual quotation wizard
+- forms.js: 6-step wizard (Services cards, Location with Leaflet/OpenStreetMap pin + search + district, optional floor plan upload or blank grid with numbered tripod points, per-service quick details as chips/steppers in tabs, timing/budget/add-ons, contact). Draft saved in localStorage `pc-quote`. Result: email, WhatsApp, copy, download marked plan (PNG). Files cannot be attached to mailto, so the visitor attaches them.
+- Leaflet 1.9.4 vendored in assets/vendor/leaflet. Tiles from tile.openstreetmap.org, search via Nominatim (needs internet; not testable in the sandbox).
+- New service: Floor plan generation (quote option + section on tour-3d.html).
