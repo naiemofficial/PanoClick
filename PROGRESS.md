@@ -79,3 +79,10 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Runtime config: assets/js/site-config.js (settings, theme, announcement, PCCFG promise), i18n.js applies data/content.json overrides, forms.js reads data/quote.json.
 - SEO: canonical, Open Graph, Twitter, JSON-LD (Organization, WebSite, Service, FAQPage, BreadcrumbList), sitemap.xml, robots.txt, skip link; SITE and INDEXABLE constants in build.py. Placeholder text in build "Keep Y/N" notes still shows (REVIEW flag).
 - Images: build.py localize() rewrites external images to assets/img/ext when saved; tools/fetch_images.py + .github/workflows/fetch-images.yml download them (the sandbox cannot reach those hosts). One dead image remains (i.ibb.co.com on Home).
+
+## Session 13 – Admin panel (design only)
+- Old GitHub-token admin removed. New front-end-only admin in `admin/` (open `admin/index.html`, any sample login, e.g. contact@panoclick.com).
+- All data goes through `window.API` in `admin/js/store.js` (localStorage mock). **Laravel swap point:** replace `call()` with fetch to `/api/admin/{res}` (REST: list/get/create/update/delete + singleton GET/PUT). Resource names match the data keys (pages, posts, media, leads, users, roles, redirects, seo, settings, quote, menus...).
+- Screens: dashboard, pages/posts editor (rich text + Yoast-style SEO/readability/social/advanced/schema tabs, SERP preview, JSON-LD), categories/tags, tours/clients/testimonials/FAQs, media, quotation inbox (+detail, messages, reports), quotation form settings (services, map provider with API-key field only when needed, options, notifications), menus drag builder, branding, header/footer, announcement, SEO (overview, templates, webmaster tools, local business, social, schema, sitemap + robots, redirects, 404, keywords, competitors, tools), translations, users/roles/profile, settings (7 pages), tools.
+- `tools/make_admin_seed.py` regenerates `admin/data/seed-pages.js` from built pages.
+- TODO: main-site SEO overhaul (keyword-driven titles/descriptions, richer JSON-LD), dead ibb.co image on home, crawl remaining service-page FAQs.
