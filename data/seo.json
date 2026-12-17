@@ -1,0 +1,37 @@
+{
+  "global": {
+    "site": "https://panoclick.com",
+    "indexable": true
+  },
+  "pages": {
+    "press.html": {
+      "title": "Press and Media Kit | PanoClick Bangladesh",
+      "description": "Press and media information for PanoClick: logos, brand details and contact for journalists covering 360° virtual tours in Bangladesh."
+    },
+    "organizations.html": {
+      "title": "Organizations We Work With | PanoClick Bangladesh"
+    },
+    "pricing.html": {
+      "title": "Virtual Tour Pricing in Bangladesh | PanoClick",
+      "description": "Clear starting prices in BDT for 360° virtual tours, 3D tours, Street View and more. Ask for a written quotation, no hourly billing."
+    },
+    "privacy.html": {
+      "title": "Privacy Policy | PanoClick Bangladesh",
+      "description": "How PanoClick collects, uses and protects your personal information, and the choices you have."
+    },
+    "terms.html": {
+      "title": "Terms of Service | PanoClick Bangladesh",
+      "description": "The terms that apply when you use the PanoClick website and order our virtual tour and mapping services."
+    },
+    "payment.html": {
+      "title": "Payment Methods in Bangladesh | PanoClick",
+      "description": "Pay PanoClick by bank transfer or bKash in BDT. Learn how quotations, advance payment and delivery work."
+    },
+    "tour-cost.html": {
+      "description": "What a virtual tour costs in Bangladesh: size, number of scenes, add-ons and travel affect the price. Get a clear written quotation from PanoClick."
+    },
+    "google-my-maps.html": {
+      "description": "Create a custom Google My Maps for your branches, projects, routes or visitor guide. Designed and set up for businesses in Bangladesh."
+    }
+  }
+}

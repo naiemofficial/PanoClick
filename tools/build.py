@@ -141,8 +141,12 @@ PRESELECT={**{u:'re360' for u,_ in SUBS['virtual-tours.html']},'virtual-tours.ht
 
 # ---- SEO + local images ----
 import re,json,hashlib,datetime,html as _html
-SITE='https://panoclick.com'   # final public address, used for canonical links, sitemap and structured data
-INDEXABLE=True                 # set False to ask search engines to skip (e.g. a staging copy)
+# SEO settings come from data/seo.json (edited in the admin panel); the values here are the defaults.
+try: SEO=json.load(open(os.path.join(ROOT,'data/seo.json')))
+except Exception: SEO={}
+SG=SEO.get('global',{}); SP=SEO.get('pages',{})
+SITE=(SG.get('site') or 'https://panoclick.com').rstrip('/')   # final public address, used for canonical links, sitemap and structured data
+INDEXABLE=SG.get('indexable',True) is not False                 # False asks search engines to skip the whole site
 PARENT={'tour-hotels.html':'virtual-tours.html','tour-real-estate.html':'virtual-tours.html','tour-businesses.html':'virtual-tours.html','tour-showrooms.html':'virtual-tours.html','tour-venues.html':'virtual-tours.html','tour-river-cruises.html':'virtual-tours.html','tour-3d.html':'virtual-tours.html','tour-aerial.html':'virtual-tours.html','tour-cost.html':'virtual-tours.html',
 'google-street-view.html':'google-maps.html','google-business-view.html':'google-maps.html','google-my-maps.html':'google-maps.html','animated-map.html':'google-maps.html',
 'product-360.html':'studio.html','digital-menu.html':'studio.html','professional-photography.html':'studio.html'}
@@ -170,15 +174,18 @@ def localize(h):
     h=re.sub(r'\b(src|data-src|poster)="(https?://[^"]+)"',one,h)
     return re.sub(r'(<link rel="icon" href)="(https?://[^"]+)"',one,h)
 def seo_head(name,title,desc,body):
-    url=SITE+'/' if name=='index.html' else f'{SITE}/{name}'
+    ov=SP.get(name,{})
+    url=ov.get('canonical') or (SITE+'/' if name=='index.html' else f'{SITE}/{name}')
     t,d=_plain(title),_plain(desc)
-    og=f'{SITE}/assets/img/og-default.png'
+    im=ov.get('ogImage') or SG.get('ogImage') or 'assets/img/og-default.png'
+    og=im if im.startswith('http') else f'{SITE}/{im.lstrip("/")}'
+    noidx=(not INDEXABLE) or bool(ov.get('noindex'))
     crumbs=[('Home',SITE+'/')]
     if name in PARENT: crumbs.append(({'virtual-tours.html':'Virtual Tours','google-maps.html':'Google & Maps','studio.html':'Studio'}[PARENT[name]],f'{SITE}/{PARENT[name]}'))
     if name!='index.html': crumbs.append((t.split(' | ')[0],url))
     g=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]}]
     if name=='index.html':
-        g.append({"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"PanoClick","url":SITE+'/',"logo":SITE+'/assets/img/PanoClick-Logo-Only.png',"image":og,"description":"360° virtual tours, 3D tours and smart mapping for businesses across Bangladesh.","email":MAIL,"telephone":"+8801836969709","address":{"@type":"PostalAddress","streetAddress":"BTI Premier Plaza, Suite 11/A, Level 02, Cha-90/A","addressLocality":"Dhaka","postalCode":"1212","addressCountry":"BD"},"areaServed":{"@type":"Country","name":"Bangladesh"},"parentOrganization":{"@type":"Organization","name":"Infinitech","url":"https://infinitech.com.bd"}})
+        g.append({"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"PanoClick","url":SITE+'/',"logo":SITE+'/assets/img/PanoClick-Logo-Only.png',"image":og,"description":SG.get("orgDescription") or "360° virtual tours, 3D tours and smart mapping for businesses across Bangladesh.","email":SG.get("email") or MAIL,"telephone":SG.get("phone") or "+8801836969709","address":{"@type":"PostalAddress","streetAddress":"BTI Premier Plaza, Suite 11/A, Level 02, Cha-90/A","addressLocality":"Dhaka","postalCode":"1212","addressCountry":"BD"},"areaServed":{"@type":"Country","name":"Bangladesh"},"parentOrganization":{"@type":"Organization","name":"Infinitech","url":"https://infinitech.com.bd"},**({"sameAs":SG["sameAs"]} if SG.get("sameAs") else {})})
         g.append({"@context":"https://schema.org","@type":"WebSite","name":"PanoClick","url":SITE+'/',"inLanguage":["en","bn"]})
     if name in SERVICE_PAGES:
         g.append({"@context":"https://schema.org","@type":"Service","name":t.split(' | ')[0],"description":d,"url":url,"areaServed":{"@type":"Country","name":"Bangladesh"},"provider":{"@type":"Organization","name":"PanoClick","url":SITE+'/'}})
@@ -186,13 +193,16 @@ def seo_head(name,title,desc,body):
     if fq: g.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":_plain(a),"acceptedAnswer":{"@type":"Answer","text":_plain(b)}} for a,b in fq]})
     ld=''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False,separators=(",",":"))}</script>\n' for x in g)
     e=lambda x:_html.escape(x,quote=True)
-    return (f'<meta name="robots" content="{"index,follow,max-image-preview:large" if INDEXABLE else "noindex,nofollow"}">\n<link rel="canonical" href="{url}">\n<meta name="theme-color" content="#245fe7">\n'
+    return (f'<meta name="robots" content="{"noindex,nofollow" if noidx else "index,follow,max-image-preview:large"}">\n<link rel="canonical" href="{url}">\n<meta name="theme-color" content="#245fe7">\n'
     f'<meta property="og:type" content="website"><meta property="og:site_name" content="PanoClick"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">\n'
-    f'<meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+    f'<meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'+
+    (f'<meta name="google-site-verification" content="{e(SG["googleVerification"])}">\n' if SG.get('googleVerification') else '')+(f'<meta name="msvalidate.01" content="{e(SG["bingVerification"])}">\n' if SG.get('bingVerification') else '')+(f'<meta name="twitter:site" content="{e(SG["twitter"])}">' if SG.get('twitter') else '')+
+    (f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(SG["ga4"])}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{e(SG["ga4"])}")</script>\n' if SG.get('ga4') else '')+
     f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(t)}"><meta name="twitter:description" content="{e(d)}"><meta name="twitter:image" content="{og}">\n'+ld)
 PAGE_TITLES={}
 
 def page(name,title,desc,body):
+    _o=SP.get(name,{}); title=_html.escape(_o['title'],quote=False) if _o.get('title') else title; desc=_html.escape(_o['description'],quote=True) if _o.get('description') else desc
     if name in PRESELECT: body=body.replace('contact.html#quote',f'contact.html?service={PRESELECT[name]}#quote')
     nav=menu(name); PAGE_TITLES[name]=title; OUTPAGES.append(name)
     seo=seo_head(name,title,desc,body)
@@ -618,7 +628,7 @@ legal('terms.html','Terms of service','Terms of <span>service</span>','The terms
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))
 # sitemap, robots, image manifest
 today=datetime.date.today().isoformat()
-open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{"" if n=="index.html" else n}</loc><lastmod>{today}</lastmod><priority>{"1.0" if n=="index.html" else "0.8" if n in SERVICE_PAGES else "0.6"}</priority></url>\n' for n in sorted(OUTPAGES))+'</urlset>\n')
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{"" if n=="index.html" else n}</loc><lastmod>{today}</lastmod><priority>{"1.0" if n=="index.html" else "0.8" if n in SERVICE_PAGES else "0.6"}</priority></url>\n' for n in sorted(OUTPAGES) if not SP.get(n,{}).get('noindex'))+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\n{"Allow: /" if INDEXABLE else "Disallow: /"}\nDisallow: /admin/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n')
 for p in IMAGES: REMOTE.setdefault(U+p,'assets/img/'+p.split('/')[-1])
 json.dump(dict(sorted(REMOTE.items())),open(os.path.join(ROOT,'tools/remote-images.json'),'w'),indent=1)

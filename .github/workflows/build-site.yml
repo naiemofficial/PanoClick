@@ -1,0 +1,23 @@
+name: Rebuild pages
+# Runs when SEO settings change in the admin panel, so the static pages pick them up.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/seo.json']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 tools/build.py
+      - name: Commit
+        run: |
+          git config user.name "PanoClick bot"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Rebuild pages from SEO settings" && git push)

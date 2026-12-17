@@ -10,9 +10,10 @@ const I = {
   lang: '<svg viewBox="0 0 24 24"><path d="M3 5h12M9 3v2M5 5c1 5 4 8 8 10M13 5c-1 5-4 8-8 10M13 21l4-10 4 10M14.5 18h5"/></svg>',
   img: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   up: '<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>'
 };
-const NAV = [['dashboard', 'Dashboard', 'home'], ['--', 'Manage'], ['settings', 'Site settings', 'gear'], ['quote', 'Quotation form', 'form'], ['content', 'Page content', 'text'], ['translations', 'Translations', 'lang'], ['media', 'Media', 'img'], ['--', 'Site'], ['publish', 'Publish', 'up'], ['help', 'Help', 'help']];
+const NAV = [['dashboard', 'Dashboard', 'home'], ['--', 'Manage'], ['settings', 'Site settings', 'gear'], ['quote', 'Quotation form', 'form'], ['content', 'Page content', 'text'], ['translations', 'Translations', 'lang'], ['seo', 'SEO', 'search'], ['media', 'Media', 'img'], ['--', 'Site'], ['publish', 'Publish', 'up'], ['help', 'Help', 'help']];
 const PAGES = [['index.html', 'Home'], ['virtual-tours.html', 'Virtual Tours'], ['tour-3d.html', '3D Virtual Tour'], ['tour-aerial.html', 'Aerial 360°'], ['tour-hotels.html', 'Hotels'], ['tour-real-estate.html', 'Real estate'], ['tour-businesses.html', 'Businesses'], ['tour-showrooms.html', 'Showrooms'], ['tour-venues.html', 'Venues'], ['tour-river-cruises.html', 'River cruises'], ['tour-cost.html', 'Tour cost'], ['google-maps.html', 'Google & Maps'], ['google-street-view.html', 'Street View'], ['google-business-view.html', 'My Business'], ['google-my-maps.html', 'My Maps'], ['animated-map.html', 'Animated Map'], ['studio.html', 'Studio'], ['product-360.html', 'Product 360'], ['digital-menu.html', 'Digital Menu'], ['professional-photography.html', 'Photography'], ['pricing.html', 'Pricing'], ['about.html', 'About'], ['organizations.html', 'Organizations'], ['press.html', 'Press'], ['contact.html', 'Contact'], ['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['payment.html', 'Payment']];
 const QSERV = [['re360', '360° Virtual Tour'], ['tour3d', '3D Virtual Tour'], ['splat', '3D Gaussian Splatting'], ['floorplan', 'Floor plan generation'], ['street', 'Google Street View'], ['business', 'Google My Business'], ['mymaps', 'Google My Maps'], ['aerial', 'Aerial 360° (drone)'], ['animated', 'Animated Map'], ['product', 'Product 360'], ['menu', 'Digital Menu & Catalogue'], ['photo', 'Professional Photography']];
 const QDEF = {budgets: ['Under 10,000', '10,000 – 25,000', '25,000 – 50,000', '50,000 – 100,000', 'Above 100,000', 'Not sure'], timings: ['As soon as possible', 'Within 2 weeks', 'Within a month', 'Flexible'], extras: ['Custom tour theme or skin', 'Landing page', '2D floor plan', 'Video fly-through', 'QR code artwork', 'Hosting and updates', 'Bangla and English labels', 'Dedicated website (Infinitech)'], spaces: ['Apartment', 'House', 'Office', 'Shop or showroom', 'Hotel or resort', 'Restaurant', 'Venue or hall', 'Land or outdoor', 'Other']};
@@ -236,6 +237,50 @@ routes.media = async () => {
     if (b.dataset.rm) { const p = b.dataset.rm; if (pending[p] && !pending[p].del) { delete pending[p]; const i = up.findIndex(x => x[0] === p); if (i > -1) up.splice(i, 1); } else if (b.dataset.sha) pending[p] = {del: true}; badge(); draw(); } };
 };
 
+/* ---------- SEO ---------- */
+routes.seo = async () => {
+  const m = await readJSON('data/seo.json', {}); m.global ??= {}; m.pages ??= {};
+  const g = m.global, save = () => stage('data/seo.json', JSON.stringify(m, null, 2));
+  const built = {}; // current title/description of each built page
+  await Promise.all(PAGES.map(async ([f]) => { try { const h = await (await fetch('../' + f, {cache: 'no-cache'})).text(); const d = new DOMParser().parseFromString(h, 'text/html'); built[f] = {title: d.title, desc: d.querySelector('meta[name=description]')?.content || '', noindex: /noindex/.test(d.querySelector('meta[name=robots]')?.content || '')}; } catch { built[f] = {title: '', desc: ''}; } }));
+  const st = (n, lo, hi) => !n ? 'bad' : n < lo || n > hi ? 'warn' : 'ok';
+  const tag = (n, lo, hi) => `<span class="tag ${st(n, lo, hi) === 'ok' ? 'ok' : st(n, lo, hi) === 'bad' ? 'del' : ''}" style="${st(n, lo, hi) === 'warn' ? 'color:var(--warn)' : ''}">${n}</span>`;
+  let cur = PAGES[0][0];
+  const ov = f => m.pages[f] ??= {};
+  const tidy = () => { for (const f in m.pages) { const o = m.pages[f]; Object.keys(o).forEach(k => { if (o[k] === '' || o[k] === false) delete o[k]; }); if (!Object.keys(o).length) delete m.pages[f]; } };
+  const draw = () => {
+    const o = m.pages[cur] || {}, b = built[cur] || {}, t = o.title ?? b.title, d = o.description ?? b.desc, site = (g.site || 'https://panoclick.com').replace(/\/$/, '');
+    view.innerHTML = head('SEO', 'Search appearance for every page, plus site-wide settings. Saving rebuilds the pages, so changes appear about two minutes after you publish.') +
+    `<div class="card"><h3>Pages</h3><p class="muted">Choose a page to edit its search title, description and sharing image. Green is a good length.</p>
+      <div class="toolbar"><select id="pg">${PAGES.map(([f, n]) => `<option value="${f}" ${f === cur ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="grid g2"><div class="form">
+        <label>Search title <span class="hint">best 30–60 characters</span><input data-p="title" value="${esc(o.title)}" placeholder="${esc(b.title)}"></label>
+        <label>Meta description <span class="hint">best 70–160 characters</span><textarea data-p="description" rows="4" placeholder="${esc(b.desc)}">${esc(o.description)}</textarea></label>
+        <label>Sharing image <span class="hint">path or full address, 1200×630 works best</span><input data-p="ogImage" value="${esc(o.ogImage)}" placeholder="${esc(g.ogImage || 'assets/img/og-default.png')}"></label>
+        <label>Canonical address <span class="hint">leave empty to use the page's own address</span><input data-p="canonical" value="${esc(o.canonical)}" placeholder="${site}/${cur === 'index.html' ? '' : cur}"></label>
+        <label class="check" style="display:flex;gap:12px;align-items:center"><span class="switch"><input type="checkbox" data-p="noindex" ${o.noindex ? 'checked' : ''}><i></i></span> Hide this page from search engines</label></div>
+      <div><p class="muted small" style="margin-bottom:8px">Google preview</p><div class="card" style="box-shadow:none;background:var(--bg)"><div class="small" style="color:var(--ok)">${esc(site.replace(/^https?:\/\//, ''))} › ${cur === 'index.html' ? '' : esc(cur.replace('.html', ''))}</div><div style="color:var(--accent);font-size:1.1rem;font-weight:600;margin:2px 0">${esc((t || '').slice(0, 62))}${(t || '').length > 62 ? '…' : ''}</div><div class="small muted">${esc((d || '').slice(0, 160))}${(d || '').length > 160 ? '…' : ''}</div></div>
+        <p class="small muted" style="margin-top:10px">Title ${tag((t || '').length, 30, 62)} · Description ${tag((d || '').length, 70, 165)}</p></div></div></div>
+    <div class="card"><h3>All pages</h3><table><thead><tr><th>Page</th><th>Title</th><th>Description</th><th></th></tr></thead><tbody>${PAGES.map(([f, n]) => { const x = m.pages[f] || {}, bb = built[f] || {}, tt = (x.title ?? bb.title) || '', dd = (x.description ?? bb.desc) || ''; return `<tr><td><a href="#seo" data-go="${f}"><b>${n}</b></a> ${(x.noindex || bb.noindex) ? '<span class="tag del">hidden</span>' : ''}${m.pages[f] ? ' <span class="tag">edited</span>' : ''}</td><td>${tag(tt.length, 30, 62)}</td><td>${tag(dd.length, 70, 165)}</td><td style="text-align:right"><button class="btn sm" data-go="${f}">Edit</button></td></tr>`; }).join('')}</tbody></table></div>
+    <div class="card"><h3>Whole site</h3><p class="muted">These apply to every page.</p><div class="form">
+      <div class="row2"><label>Website address <span class="hint">used for canonical links and the sitemap</span><input data-g="site" value="${esc(g.site)}" placeholder="https://panoclick.com"></label><label>Default sharing image<input data-g="ogImage" value="${esc(g.ogImage)}" placeholder="assets/img/og-default.png"></label></div>
+      <div class="row2"><label>Google Search Console code <span class="hint">content of the verification tag</span><input data-g="googleVerification" value="${esc(g.googleVerification)}"></label><label>Bing Webmaster code<input data-g="bingVerification" value="${esc(g.bingVerification)}"></label></div>
+      <div class="row2"><label>Google Analytics 4 ID<input data-g="ga4" value="${esc(g.ga4)}" placeholder="G-XXXXXXXXXX"></label><label>Twitter / X handle<input data-g="twitter" value="${esc(g.twitter)}" placeholder="@panoclick"></label></div>
+      <label>Business description for search results<textarea data-g="orgDescription" rows="2" placeholder="360° virtual tours, 3D tours and smart mapping for businesses across Bangladesh.">${esc(g.orgDescription)}</textarea></label>
+      <div class="row2"><label>Business email (structured data)<input data-g="email" value="${esc(g.email)}" placeholder="contact@panoclick.com"></label><label>Business phone (structured data)<input data-g="phone" value="${esc(g.phone)}" placeholder="+8801836969709"></label></div>
+      <label>Social profile links <span class="hint">one per line, helps Google connect your profiles</span><textarea data-g="sameAs" rows="3">${esc((g.sameAs || []).join('\n'))}</textarea></label>
+      <label class="check" style="display:flex;gap:12px;align-items:center"><span class="switch"><input type="checkbox" data-g="indexable" ${g.indexable !== false ? 'checked' : ''}><i></i></span> Let search engines index the site</label>
+      ${g.indexable === false ? '<div class="notice warn">The whole site is hidden from search engines right now.</div>' : ''}</div></div>
+    <div class="card"><h3>Sitemap and robots</h3><p class="muted">Both files are created automatically on every rebuild.</p><p><a href="${site}/sitemap.xml" target="_blank" rel="noopener">${esc(site)}/sitemap.xml</a><br><a href="${site}/robots.txt" target="_blank" rel="noopener">${esc(site)}/robots.txt</a></p><p class="small muted">After the live site is on your own domain, submit the sitemap in Google Search Console.</p></div>`;
+  };
+  draw();
+  view.addEventListener('input', e => { const t = e.target.closest('[data-p],[data-g]'); if (!t) return; const v = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset.p) { ov(cur)[t.dataset.p] = v; tidy(); } else if (t.dataset.g === 'sameAs') g.sameAs = v.split('\n').map(x => x.trim()).filter(Boolean); else g[t.dataset.g] = v;
+    save(); if (t.type === 'checkbox' || e.target.matches('[data-p=title],[data-p=description]')) { const y = scrollY, a = document.activeElement.dataset.p, pos = document.activeElement.selectionStart; draw(); scrollTo(0, y); if (a && !t.type.startsWith('check')) { const n = $(`[data-p=${a}]`); n?.focus(); n?.setSelectionRange?.(pos, pos); } } });
+  view.addEventListener('change', e => { if (e.target.id === 'pg') { cur = e.target.value; draw(); } });
+  view.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault(); cur = b.dataset.go; draw(); scrollTo(0, 0); });
+};
+
 /* ---------- publish ---------- */
 routes.publish = async () => {
   const ent = Object.entries(pending);
@@ -267,7 +312,7 @@ routes.publish = async () => {
 routes.help = async () => {
   view.innerHTML = head('Help', 'How this admin panel works.') +
   `<div class="card"><h3>How saving works</h3><p>This site has no server. Every change you make is collected under <a href="#publish">Publish</a>. When you publish, the panel saves all changes to the site's GitHub repository in a single step, and the website updates itself within a minute or two.</p></div>
-  <div class="card"><h3>What you can manage</h3><div class="list">${[['Site settings', 'phone, email, WhatsApp, address, social links, announcement bar, brand colours'], ['Quotation form', 'services, map provider and API key, budget and timing choices, where requests go'], ['Page content', 'any heading, paragraph or button text, in English and Bangla'], ['Translations', 'the full Bangla dictionary'], ['Media', 'images and PDFs for the site']].map(([a, b]) => `<div class="item"><b>${a}</b><span class="muted">${b}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>What you can manage</h3><div class="list">${[['Site settings', 'phone, email, WhatsApp, address, social links, announcement bar, brand colours'], ['Quotation form', 'services, map provider and API key, budget and timing choices, where requests go'], ['Page content', 'any heading, paragraph or button text, in English and Bangla'], ['Translations', 'the full Bangla dictionary'], ['SEO', 'search title, description and sharing image for every page, plus site-wide search settings'], ['Media', 'images and PDFs for the site']].map(([a, b]) => `<div class="item"><b>${a}</b><span class="muted">${b}</span></div>`).join('')}</div></div>
   <div class="card"><h3>Access token</h3><p>Your token acts like a password for the repository, so keep it private. It is stored only in this browser, and <b>Sign out</b> removes it. To create or replace one: GitHub → Settings → Developer settings → Fine-grained tokens, limited to this repository with <b>Contents: Read and write</b>. Set an expiry date and make a new token when it ends.</p></div>
   <div class="card"><h3>Good to know</h3><ul style="padding-left:20px;display:grid;gap:6px"><li>New sections, layouts and pages are developer changes. Ask your developer to edit the build files.</li><li>Edited texts show on the live site only after publishing.</li><li>Unpublished changes are kept in this browser if you close the tab.</li><li>This admin page is hidden from search engines.</li></ul></div>`;
 };
