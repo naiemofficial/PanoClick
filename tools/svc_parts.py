@@ -43,7 +43,7 @@ def svfaq(items): return faq(items)
 def gmbhero(slides):
     out=''
     for i,(pill,h1,lead,p) in enumerate(slides):
-        out+=f'<div class="swiper-slide"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><h1 class="two">{h1}</h1><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="#benefits">See the benefits</a></div></div><div class="visual">{img(p,re.sub("<[^>]+>","",h1),"")}</div></div></div>'
+        out+=f'<div class="swiper-slide"><div class="wrap split"><div class="stagger"><span class="pill">{pill}</span><{"h1" if i==0 else "h2"} class="two">{h1}</{"h1" if i==0 else "h2"}><p class="lead">{lead}</p><div class="actions"><a class="btn" href="contact.html#quote">Get a quotation</a><a class="btn alt" href="#benefits">See the benefits</a></div></div><div class="visual">{img(p,re.sub("<[^>]+>","",h1),"")}</div></div></div>'
     return f'<section class="hero gmb"><div class="swiper gmbs"><div class="swiper-wrapper">{out}</div><div class="swiper-pagination"></div><div class="gmbnav"><button type="button" class="gmbn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="gmbn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>'
 def ytembed(i,s=0,e=0,loop=True,mute=True,ctrl=1,cls='demo'):
     q=f'start={s}'+(f'&amp;end={e}' if e else '')+('&amp;mute=1' if mute else '')+(f'&amp;loop=1&amp;playlist={i}' if loop else '')+f'&amp;controls={ctrl}&amp;autoplay=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1'

@@ -1,0 +1,24 @@
+name: Fetch images
+# Downloads the external images into assets/img, rebuilds the pages to use them and commits the result.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/remote-images.json']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 tools/fetch_images.py
+      - run: python3 tools/build.py
+      - name: Commit
+        run: |
+          git config user.name "PanoClick bot"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Save external images locally" && git push)

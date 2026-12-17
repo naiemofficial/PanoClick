@@ -138,16 +138,70 @@ FOOTER=f'''<footer><div class="wrap"><div class="grid">
 </div><div class="copy"><span>© 2026 PanoClick. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="payment.html">Payment</a> · <a href="terms.html">Terms</a></span><span>A company of <a href="https://infinitech.com.bd/">Infinitech Bangladesh</a></span><span class="credit">Some photos: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> contributors, under free licences</span></div></div></footer>'''
 
 PRESELECT={**{u:'re360' for u,_ in SUBS['virtual-tours.html']},'virtual-tours.html':'re360','google-maps.html':'street','studio.html':'product'}
+
+# ---- SEO + local images ----
+import re,json,hashlib,datetime,html as _html
+SITE='https://panoclick.com'   # final public address, used for canonical links, sitemap and structured data
+INDEXABLE=True                 # set False to ask search engines to skip (e.g. a staging copy)
+PARENT={'tour-hotels.html':'virtual-tours.html','tour-real-estate.html':'virtual-tours.html','tour-businesses.html':'virtual-tours.html','tour-showrooms.html':'virtual-tours.html','tour-venues.html':'virtual-tours.html','tour-river-cruises.html':'virtual-tours.html','tour-3d.html':'virtual-tours.html','tour-aerial.html':'virtual-tours.html','tour-cost.html':'virtual-tours.html',
+'google-street-view.html':'google-maps.html','google-business-view.html':'google-maps.html','google-my-maps.html':'google-maps.html','animated-map.html':'google-maps.html',
+'product-360.html':'studio.html','digital-menu.html':'studio.html','professional-photography.html':'studio.html'}
+SERVICE_PAGES=set(PARENT)-{'tour-cost.html'}|{'virtual-tours.html','google-maps.html','studio.html'}
+OUTPAGES=[]
+REMOTE={}
+def _plain(t): return _html.unescape(re.sub('<[^>]+>','',t)).strip()
+def _isimg(u): return bool(re.search(r'\.(jpe?g|png|webp|gif|svg|avif)(\?|$)',u,re.I)) or any(x in u for x in ('Special:FilePath','i.ytimg.com','media.sketchfab.com'))
+def _local(u):
+    u=_html.unescape(u)
+    if u.startswith(U): return 'assets/img/'+u.split('/')[-1]
+    q=urllib.parse.urlparse(u); fn=urllib.parse.unquote(q.path.split('/')[-1])
+    stem,ext=os.path.splitext(fn); ext=ext.lower() if ext.lower() in ('.jpg','.jpeg','.png','.webp','.gif','.svg','.avif') else '.jpg'
+    if ext=='.svg' and 'width=' in q.query: ext='.png'
+    if 'ytimg' in u: stem=q.path.split('/')[-2]
+    stem=re.sub(r'[^A-Za-z0-9]+','-',stem).strip('-').lower()[:40] or 'img'
+    return f'assets/img/ext/{stem}-{hashlib.md5(u.encode()).hexdigest()[:8]}{ext}'
+def localize(h):
+    """Point every external image at its saved copy in assets/img. Missing copies are listed in tools/remote-images.json for fetch_images.py."""
+    def one(m):
+        attr,u=m.group(1),m.group(2)
+        if not _isimg(_html.unescape(u)): return m.group(0)
+        lp=_local(u); REMOTE[_html.unescape(u)]=lp
+        return f'{attr}="{lp}"' if os.path.exists(os.path.join(ROOT,lp)) else m.group(0)
+    h=re.sub(r'\b(src|data-src|poster)="(https?://[^"]+)"',one,h)
+    return re.sub(r'(<link rel="icon" href)="(https?://[^"]+)"',one,h)
+def seo_head(name,title,desc,body):
+    url=SITE+'/' if name=='index.html' else f'{SITE}/{name}'
+    t,d=_plain(title),_plain(desc)
+    og=f'{SITE}/assets/img/og-default.png'
+    crumbs=[('Home',SITE+'/')]
+    if name in PARENT: crumbs.append(({'virtual-tours.html':'Virtual Tours','google-maps.html':'Google & Maps','studio.html':'Studio'}[PARENT[name]],f'{SITE}/{PARENT[name]}'))
+    if name!='index.html': crumbs.append((t.split(' | ')[0],url))
+    g=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]}]
+    if name=='index.html':
+        g.append({"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"PanoClick","url":SITE+'/',"logo":SITE+'/assets/img/PanoClick-Logo-Only.png',"image":og,"description":"360° virtual tours, 3D tours and smart mapping for businesses across Bangladesh.","email":MAIL,"telephone":"+8801836969709","address":{"@type":"PostalAddress","streetAddress":"BTI Premier Plaza, Suite 11/A, Level 02, Cha-90/A","addressLocality":"Dhaka","postalCode":"1212","addressCountry":"BD"},"areaServed":{"@type":"Country","name":"Bangladesh"},"parentOrganization":{"@type":"Organization","name":"Infinitech","url":"https://infinitech.com.bd"}})
+        g.append({"@context":"https://schema.org","@type":"WebSite","name":"PanoClick","url":SITE+'/',"inLanguage":["en","bn"]})
+    if name in SERVICE_PAGES:
+        g.append({"@context":"https://schema.org","@type":"Service","name":t.split(' | ')[0],"description":d,"url":url,"areaServed":{"@type":"Country","name":"Bangladesh"},"provider":{"@type":"Organization","name":"PanoClick","url":SITE+'/'}})
+    fq=re.findall(r'<details class="card"><summary>(.*?)</summary><p>(.*?)</p></details>',body,re.S)
+    if fq: g.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":_plain(a),"acceptedAnswer":{"@type":"Answer","text":_plain(b)}} for a,b in fq]})
+    ld=''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False,separators=(",",":"))}</script>\n' for x in g)
+    e=lambda x:_html.escape(x,quote=True)
+    return (f'<meta name="robots" content="{"index,follow,max-image-preview:large" if INDEXABLE else "noindex,nofollow"}">\n<link rel="canonical" href="{url}">\n<meta name="theme-color" content="#245fe7">\n'
+    f'<meta property="og:type" content="website"><meta property="og:site_name" content="PanoClick"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">\n'
+    f'<meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+    f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(t)}"><meta name="twitter:description" content="{e(d)}"><meta name="twitter:image" content="{og}">\n'+ld)
+PAGE_TITLES={}
+
 def page(name,title,desc,body):
     if name in PRESELECT: body=body.replace('contact.html#quote',f'contact.html?service={PRESELECT[name]}#quote')
-    nav=menu(name)
-    open(os.path.join(ROOT,name),'w').write(f'''<!doctype html>
+    nav=menu(name); PAGE_TITLES[name]=title; OUTPAGES.append(name)
+    seo=seo_head(name,title,desc,body)
+    open(os.path.join(ROOT,name),'w').write(localize(f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{title}</title>
+{seo}<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="{U}03/PanoClick-Favicon.png">
 <link rel="stylesheet" href="{ver("assets/css/icons.css")}">
@@ -156,6 +210,7 @@ def page(name,title,desc,body):
 <script>var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="{U}03/PanoClick-Logo-Only.png" width="32" height="32" alt="">PanoClick</a>
 <nav id="nav">{nav}</nav>
@@ -163,16 +218,17 @@ def page(name,title,desc,body):
 <button class="switch" id="theme" aria-label="Switch between light and dark theme"><i class="fa-solid"></i></button>
 <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button></div>
 </div></header>
-<main>
+<main id="main">
 {body}
 </main>
 {FOOTER}
 <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="{ver("assets/js/site-config.js")}"></script>
 <script src="{ver("assets/js/main.js")}"></script>
 <script src="{ver("assets/js/i18n.js")}"></script>
 </body>
 </html>
-''')
+'''))
 
 def commitment():
     return sec(head('Our commitment','Clear before we start, <span>checked before you publish</span> '+keep('Confirm we offer both, or hide this section'))+cards([
@@ -518,7 +574,7 @@ body+=sec(f'<article class="card band feature"><span class="tag">Featured</span>
 body+=sec('<h2>Media coverage '+note+'</h2><div class="list top">'+''.join(f'<article class="card row"><time>Month Year</time><div><span class="tag">Publication</span><p>Headline of coverage {i}</p></div></article>' for i in (1,2,3))+'</div>')
 body+=sec('<h2>Brand logos</h2><div class="grid top">'+''.join(f'<figure class="card logobox">{img(p,n,"mark")}<figcaption>{n}</figcaption></figure>' for p,n in [('03/PanoClick-Logo-Only.png','Logo mark'),('03/PanoClick-Favicon.png','Icon')])+'</div>')
 body+=f'<section class="cta"><div class="wrap"><h2>Media <span>inquiries</span></h2><p>For interviews and press questions, please get in touch.</p><div class="actions"><a class="btn" href="contact.html">Contact</a><a class="btn alt" href="mailto:{MAIL}">Email directly</a></div></div></section>'
-page('press.html','Press | PanoClick','Press and media information for PanoClick.',body)
+page('press.html','Press | PanoClick','Press and media information for PanoClick: logos, brand details and contact for journalists covering 360° virtual tours in Bangladesh.',body)
 
 # ---------- Legal pages (rewritten from the live panoclick.com policies) ----------
 def legal(file,title,h1,intro,parts):
@@ -560,4 +616,11 @@ legal('terms.html','Terms of service','Terms of <span>service</span>','The terms
 
 # Script the owner runs on their own computer to copy images into the repo
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))
-print('built',len(IMAGES),'images referenced')
+# sitemap, robots, image manifest
+today=datetime.date.today().isoformat()
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{"" if n=="index.html" else n}</loc><lastmod>{today}</lastmod><priority>{"1.0" if n=="index.html" else "0.8" if n in SERVICE_PAGES else "0.6"}</priority></url>\n' for n in sorted(OUTPAGES))+'</urlset>\n')
+open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\n{"Allow: /" if INDEXABLE else "Disallow: /"}\nDisallow: /admin/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n')
+for p in IMAGES: REMOTE.setdefault(U+p,'assets/img/'+p.split('/')[-1])
+json.dump(dict(sorted(REMOTE.items())),open(os.path.join(ROOT,'tools/remote-images.json'),'w'),indent=1)
+miss=[u for u,l in REMOTE.items() if not os.path.exists(os.path.join(ROOT,l))]
+print('built',len(OUTPAGES),'pages;',len(REMOTE),'external images,',len(miss),'not yet downloaded')

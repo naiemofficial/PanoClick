@@ -2,8 +2,8 @@
 (() => {
 // Google Maps: paste a Maps JavaScript API key here (enable Maps JavaScript API and Geocoding API, restrict it to your site's domains).
 // Leave it empty to use the free OpenStreetMap map instead.
-const GMAPS_KEY = '';
-const MAIL = 'contact@panoclick.com', WA = 'https://wa.me/8801700000000';
+let GMAPS_KEY = '';
+let MAIL = 'contact@panoclick.com', WA = 'https://wa.me/8801700000000';
 const BASE = (document.querySelector('script[src*="forms.js"]')?.src || '').replace(/assets\/js\/.*$/, '');
 const T = x => window.PCI ? PCI.t(x) : x;
 const bnd = n => document.documentElement.lang === 'bn' ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(n);
@@ -15,7 +15,7 @@ const YN = ['Yes', 'No', 'Not sure'];
 const chips = (k, l, o) => ({k, l, t:'chips', o});
 const cnt = (k, l) => ({k, l, t:'n'});
 const txt = (k, l) => ({k, l, t:'text'});
-const SV = [
+let SV = [
   ['re360', '360° Virtual Tour', 'rotate', 'Look around a space from any phone', [chips('state', 'Current state', ['Furnished', 'Empty', 'Under construction']), cnt('rooms', 'Rooms or viewpoints')]],
   ['tour3d', '3D Virtual Tour', 'cube', '3D scan with dollhouse view', [chips('vr', 'VR viewing needed?', YN), chips('branding', 'Add your logo and colours?', YN)]],
   ['splat', '3D Gaussian Splatting', 'sparkles', 'Photo-real 3D you can walk through', [chips('where', 'Indoor or outdoor', ['Indoor', 'Outdoor', 'Both']), chips('delivery', 'Delivery', ['Web embed', 'Video fly-through', 'Both'])]],
@@ -32,9 +32,11 @@ const SV = [
 const SVG = {sparkles: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M10 3l1.8 4.7L16.5 9.5l-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 13l.9 2.1 2.1.9-2.1.9L18 19l-.9-2.1-2.1-.9 2.1-.9z"/></svg>', pointer: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M9 3a1.5 1.5 0 013 0v7l1-.3a1.5 1.5 0 011.8.8l.3.1a1.5 1.5 0 011.9.9l.2.1a1.5 1.5 0 011.8 1.5V16c0 3-2 5-5 5h-1.5a5 5 0 01-4-2l-3-4a1.4 1.4 0 012-1.9L9 15z"/></svg>', plan: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 12h7M14 12h7M10 3v5M10 12v9M14 7v5"/></svg>'};
 const icon = n => SVG[n] || `<i class="fa-solid fa-${n}" aria-hidden="true"></i>`;
 const NAME = Object.fromEntries(SV.map(s => [s[0], s[1]]));
+const ALL = SV;
 const PLAN_FOR = ['re360', 'tour3d', 'splat', 'floorplan', 'street', 'business'];
-const SPACES = ['Apartment', 'House', 'Office', 'Shop or showroom', 'Hotel or resort', 'Restaurant', 'Venue or hall', 'Land or outdoor', 'Other'];
-const EXTRAS = ['Custom tour theme or skin', 'Landing page', '2D floor plan', 'Video fly-through', 'QR code artwork', 'Hosting and updates', 'Bangla and English labels', 'Dedicated website (Infinitech)'];
+let SPACES = ['Apartment', 'House', 'Office', 'Shop or showroom', 'Hotel or resort', 'Restaurant', 'Venue or hall', 'Land or outdoor', 'Other'];
+let EXTRAS = ['Custom tour theme or skin', 'Landing page', '2D floor plan', 'Video fly-through', 'QR code artwork', 'Hosting and updates', 'Bangla and English labels', 'Dedicated website (Infinitech)'];
+let BUDGETS = ['Under 10,000', '10,000 – 25,000', '25,000 – 50,000', '50,000 – 100,000', 'Above 100,000', 'Not sure'], TIMINGS = ['As soon as possible', 'Within 2 weeks', 'Within a month', 'Flexible'], OPTIONAL = true;
 const DIST = 'Bagerhat,Bandarban,Barguna,Barishal,Bhola,Bogura,Brahmanbaria,Chandpur,Chattogram,Chuadanga,Cox’s Bazar,Cumilla,Dhaka,Dinajpur,Faridpur,Feni,Gaibandha,Gazipur,Gopalganj,Habiganj,Jamalpur,Jashore,Jhalokati,Jhenaidah,Joypurhat,Khagrachhari,Khulna,Kishoreganj,Kurigram,Kushtia,Lakshmipur,Lalmonirhat,Madaripur,Magura,Manikganj,Meherpur,Moulvibazar,Munshiganj,Mymensingh,Naogaon,Narail,Narayanganj,Narsingdi,Natore,Netrokona,Nilphamari,Noakhali,Pabna,Panchagarh,Patuakhali,Pirojpur,Rajbari,Rajshahi,Rangamati,Rangpur,Satkhira,Shariatpur,Sherpur,Sirajganj,Sunamganj,Sylhet,Tangail,Thakurgaon'.split(',');
 const STEPS = ['Services', 'Location', 'Floor plan', 'Details', 'Timing', 'Contact'];
 
@@ -79,12 +81,12 @@ const panels = () => `
   <p class="qz-note"><b id="qcnt">0</b> ${T('points')} · ${T('Tap the plan to add a point. Drag to move it. Tap a point, then × to remove it.')}</p></section>
 <section class="qz-p" data-p="3" hidden><h3>${T('A few quick details')}</h3><p class="qz-sub">${T('Just the essentials for each service. Skip anything you are unsure about.')}</p><div id="qdet"></div></section>
 <section class="qz-p" data-p="4" hidden><h3>${T('When and how much?')}</h3>
-  <div class="qz-q"><span>${T('When do you need it?')}</span></div>${chipHTML('timing', ['As soon as possible', 'Within 2 weeks', 'Within a month', 'Flexible'])}
+  <div class="qz-q"><span>${T('When do you need it?')}</span></div>${chipHTML('timing', TIMINGS)}
   ${inp('date', 'Preferred date (optional)', 'date')}
-  <div class="qz-q"><span>${T('Budget range (BDT)')}</span></div>${chipHTML('budget', ['Under 10,000', '10,000 – 25,000', '25,000 – 50,000', '50,000 – 100,000', 'Above 100,000', 'Not sure'])}
+  <div class="qz-q"><span>${T('Budget range (BDT)')}</span></div>${chipHTML('budget', BUDGETS)}
   <div class="qz-q"><span>${T('Site access hours')}</span></div>${chipHTML('access', ['Morning', 'Afternoon', 'Evening', 'Any time'])}
   <div class="qz-q"><span>${T('Add-ons')}</span></div>${chipHTML('extras', EXTRAS, true)}
-  <details class="qz-opts"><summary>${T('A few optional questions')} <small class="qz-opt">${T('Helps us quote faster')}</small></summary>
+  ${OPTIONAL ? `<details class="qz-opts"><summary>${T('A few optional questions')} <small class="qz-opt">${T('Helps us quote faster')}</small></summary>
     <div class="qz-q"><span>${T('Would you like to see a sample first?')}</span></div>${chipHTML('sample', ['Yes, show me a sample', 'No, not needed'])}
     <div class="qz-q"><span>${T('Do you need a site visit before the quotation?')}</span></div>${chipHTML('visit', ['Yes', 'No', 'Not sure'])}
     <div class="qz-q"><span>${T('How many locations or branches?')}</span></div>${chipHTML('branches', ['One', '2 to 5', '6 or more'])}
@@ -92,7 +94,7 @@ const panels = () => `
     <div class="qz-q"><span>${T('Do we need building or management permission?')}</span></div>${chipHTML('permit', ['Yes', 'No', 'Not sure'])}
     <div class="qz-q"><span>${T('Where will you share it?')}</span></div>${chipHTML('share', ['My website', 'Facebook or Instagram', 'Google listing', 'Property portal', 'Presentations or print', 'WhatsApp'], true)}
     <div class="qz-q"><span>${T('You are the')}</span></div>${chipHTML('role', ['Owner', 'Agent or developer', 'Manager', 'Other'])}
-    <div class="qz-q"><span>${T('How did you hear about us?')}</span></div>${chipHTML('heard', ['Google', 'Facebook', 'Friend or referral', 'Existing client', 'Other'])}</details>
+    <div class="qz-q"><span>${T('How did you hear about us?')}</span></div>${chipHTML('heard', ['Google', 'Facebook', 'Friend or referral', 'Existing client', 'Other'])}</details>` : ''}
   <label class="qz-f"><span>${T('Anything else we should know?')}</span><textarea data-in="notes" rows="3"></textarea></label></section>
 <section class="qz-p" data-p="5" hidden><h3>${T('How can we reach you?')}</h3>
   <div class="qz-two">${inp('name', 'Your name *')}${inp('phone', 'Phone number *', 'tel', 'inputmode="tel"')}${inp('email', 'Email', 'email')}${inp('company', 'Company')}</div>
@@ -388,6 +390,14 @@ const fromHash = () => show(location.hash === '#quote' ? 'quote' : 'contact');
 if (window.__pcHash) removeEventListener('hashchange', window.__pcHash);
 window.__pcHash = fromHash; addEventListener('hashchange', fromHash); fromHash();
 };
-boot();
-addEventListener('pclang', boot);
+Promise.resolve(window.PCCFG).then(c => {
+  const Q = c?.quote || {}, list = a => Array.isArray(a) && a.length ? a : null;
+  if (Q.provider === 'google' && Q.gmapsKey) GMAPS_KEY = Q.gmapsKey;
+  if (Q.email) MAIL = Q.email;
+  if (Q.whatsapp) WA = 'https://wa.me/' + String(Q.whatsapp).replace(/\D/g, '');
+  if (list(Q.services)) { SV = Q.services.map(k => ALL.find(x => x[0] === k)).filter(Boolean); S.services = S.services.filter(k => k === 'help' || SV.some(x => x[0] === k)); }
+  if (list(Q.budgets)) BUDGETS = Q.budgets; if (list(Q.timings)) TIMINGS = Q.timings; if (list(Q.extras)) EXTRAS = Q.extras; if (list(Q.spaces)) SPACES = Q.spaces;
+  if (Q.optional === false) OPTIONAL = false;
+  boot(); addEventListener('pclang', boot);
+});
 })();
