@@ -9,13 +9,8 @@ themeBtn.onclick = () => {
 const menu = document.getElementById('menu');
 menu.onclick = () => menu.setAttribute('aria-expanded', document.getElementById('nav').classList.toggle('open'));
 
-// Language switcher: Bangla text comes after the English draft is final
+// Language switcher lives in i18n.js
 let toastTimer;
-document.querySelector('[data-lang=bn]').onclick = () => {
-  let t = document.querySelector('.toast');
-  if (!t) { t = Object.assign(document.createElement('div'), {className:'toast', textContent:'Bangla version is coming soon'}); t.setAttribute('role','status'); document.body.append(t); t.offsetWidth; }
-  t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-};
 
 // Menu highlight that slides under the pointer and between pages
 const nav = document.getElementById('nav'), items = [...nav.querySelectorAll(':scope > a, :scope > .has > a')];
@@ -41,6 +36,7 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('ink', items.i
 addEventListener('pageshow', e => { if (e.persisted) move(active); });
 addEventListener('resize', () => move(at));
 document.fonts?.ready.then(() => move(at));
+addEventListener('pclang', () => { move(active); setTimeout(() => { move(active); document.fonts?.ready.then(() => move(active)); }, 150); });
 menu.addEventListener('click', () => move(active));
 addEventListener('keydown', e => { if (e.key === 'Escape') document.activeElement?.blur(); });
 

@@ -1,5 +1,7 @@
 // Contact and quotation forms. No backend yet: the result opens in the visitor's email app or is copied.
-(() => {
+const boot = () => {
+const T = x => window.PCI ? PCI.t(x) : x;
+const tr = root => { if (document.documentElement.lang !== 'bn') return; const w = document.createTreeWalker(root, 4); let n; while ((n = w.nextNode())) { const m = n.data.trim().replace(/ \*$/, ''); if (m && T(m) !== m) n.data = n.data.replace(m, T(m)); } };
 const MAIL = 'contact@panoclick.com';
 const sel = (n, l, o) => ({n, l, o});
 const num = (n, l) => ({n, l, t:'number'});
@@ -23,7 +25,7 @@ const EXTRAS = ['Custom tour theme or skin','Landing page','2D floor plan','Vide
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const field = (f, p = '') => {
   const name = `name="${p}${f.n}" data-label="${esc(f.l)}"`, req = f.r ? ' required' : '';
-  const input = f.o ? `<select ${name}${req}><option value="">Select…</option>${f.o.map(o => `<option>${o}</option>`).join('')}</select>`
+  const input = f.o ? `<select ${name}${req}><option value="">Select…</option>${f.o.map(o => `<option value="${esc(o)}">${o}</option>`).join('')}</select>`
     : f.t === 'area' ? `<textarea ${name} rows="4"${req}></textarea>`
     : `<input ${name} type="${f.t}"${f.t === 'number' ? ' min="0" step="any" inputmode="decimal"' : ''}${req}>`;
   return `<label${f.t === 'area' ? ' class="full"' : ''}>${f.l}${f.r ? ' *' : ''}${input}</label>`;
@@ -52,9 +54,12 @@ host.innerHTML = `
 <div id="result" hidden><h3>Your request is ready</h3><p>Nothing has been sent yet. Send it by email, or copy it.</p><pre class="summary"></pre>
   <div class="nav-row"><button class="btn alt" data-edit>Edit</button><button class="btn alt" data-copy>Copy text</button><a class="btn" data-mail>Open in email</a></div></div>`;
 
+tr(host);
 const forms = {contact: host.querySelector('#f-contact'), quote: host.querySelector('#f-quote')};
 const result = host.querySelector('#result'), tabs = [...document.querySelectorAll('[data-mode]')];
 let mode = 'contact', step = 0, subject = '';
+const bnd = n => document.documentElement.lang === 'bn' ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(n);
+const num2 = bnd;
 const q = forms.quote, steps = [...q.querySelectorAll('fieldset')], error = q.querySelector('.error');
 const chosen = () => [...q.querySelectorAll('[name=service]:checked')].map(c => c.value);
 
@@ -67,9 +72,9 @@ const go = i => {
   step = i; error.textContent = '';
   steps.forEach((s, n) => s.hidden = n !== i);
   q.querySelector('.progress i').style.width = (i + 1) / steps.length * 100 + '%';
-  q.querySelector('.stepno').textContent = `Step ${i + 1} of ${steps.length}`;
+  q.querySelector('.stepno').textContent = T('Step {a} of {b}').replace('{a}', num2(i + 1)).replace('{b}', num2(steps.length));
   q.querySelector('[data-back]').hidden = i === 0;
-  q.querySelector('[data-next]').textContent = i === steps.length - 1 ? 'Review request' : 'Continue';
+  q.querySelector('[data-next]').textContent = T(i === steps.length - 1 ? 'Review request' : 'Continue');
 };
 // Build questions for the chosen services, keeping answers already typed
 const details = () => {
@@ -78,7 +83,7 @@ const details = () => {
   want.forEach(k => {
     let d = box.querySelector(`[data-service="${k}"]`);
     if (!d) { d = document.createElement('div'); d.dataset.service = k; d.innerHTML = `<h4 class="group">${SERVICES[k][0]}</h4>${grid(SERVICES[k][1], k + '.')}`; }
-    box.append(d);
+    tr(d); box.append(d);
   });
 };
 const lines = scope => [...scope.querySelectorAll('[data-label]')].filter(e => e.value.trim()).map(e => `${e.dataset.label}: ${e.value.trim()}`);
@@ -93,7 +98,7 @@ const finish = (title, body) => {
 forms.contact.onsubmit = e => { e.preventDefault(); finish('Website message', lines(forms.contact).join('\n')); };
 q.onsubmit = e => {
   e.preventDefault();
-  if (step === 0 && !chosen().length) { error.textContent = 'Choose at least one service.'; return; }
+  if (step === 0 && !chosen().length) { error.textContent = T('Choose at least one service.'); return; }
   const bad = [...steps[step].querySelectorAll('input,select,textarea')].find(el => !el.checkValidity());
   if (bad) { bad.reportValidity(); return; }
   if (step === 0) details();
@@ -107,8 +112,8 @@ q.onsubmit = e => {
 q.querySelector('[data-back]').onclick = () => go(step - 1);
 result.querySelector('[data-edit]').onclick = () => show(mode);
 result.querySelector('[data-copy]').onclick = async e => {
-  try { await navigator.clipboard.writeText(result.querySelector('pre').textContent); e.target.textContent = 'Copied'; }
-  catch { e.target.textContent = 'Select the text to copy'; }
+  try { await navigator.clipboard.writeText(result.querySelector('pre').textContent); e.target.textContent = T('Copied'); }
+  catch { e.target.textContent = T('Select the text to copy'); }
 };
 tabs.forEach(t => t.onclick = () => { history.replaceState(null, '', t.dataset.mode === 'quote' ? '#quote' : location.pathname); show(t.dataset.mode); });
 
@@ -116,5 +121,8 @@ const pre = new URLSearchParams(location.search).get('service');
 if (SERVICES[pre]) q.querySelector(`[value="${pre}"]`).checked = true;
 go(0);
 const fromHash = () => show(location.hash === '#quote' ? 'quote' : 'contact');
-addEventListener('hashchange', fromHash); fromHash();
-})();
+if (window.__pcHash) removeEventListener('hashchange', window.__pcHash);
+window.__pcHash = fromHash; addEventListener('hashchange', fromHash); fromHash();
+};
+boot();
+addEventListener('pclang', boot);

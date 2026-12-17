@@ -169,6 +169,7 @@ def page(name,title,desc,body):
 {FOOTER}
 <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 <script src="{ver("assets/js/main.js")}"></script>
+<script src="{ver("assets/js/i18n.js")}"></script>
 </body>
 </html>
 ''')
@@ -280,11 +281,15 @@ body+=cta('Tell us the job, <span>get the price</span>','Answer a few questions 
 page('pricing.html','Pricing | PanoClick Bangladesh','Indicative prices for virtual tours and visual services in Bangladesh.',body)
 
 # ---------- About ----------
-body=hero('About','Helping Bangladesh <span>show its spaces.</span>','PanoClick creates virtual tours, Google visibility and visual content for businesses across Bangladesh.',
- img('04/Virtual-Tour-Expert-1024x694.jpg','PanoClick virtual tour work'),[(FA('cube'),'Focus','Virtual tours'),(FA('location-dot'),'Service area','Bangladesh')],('#parent','Our parent company'))
-body+=sec(head('What we stand for','Simple, honest <span>presentation</span>')+cards([('Show it as it is','Visitors should find the space they saw online.'),('Make it easy to open','Links that work on the phones people already use.'),('Explain before we charge','Scope and price are clear from the start.')]))
-body+=sec('<div class="card band wide"><p class="eyebrow">Parent company</p><h2>Part of <span>Infinitech Bangladesh</span></h2><p class="gap">PanoClick is a company of Infinitech Bangladesh. PanoClick looks after tours, maps and visual content. When you need a dedicated website around them, Infinitech is the place to go.</p><div class="actions"><a class="btn" href="https://infinitech.com.bd/" target="_blank" rel="noopener">Visit infinitech.com.bd</a></div></div>','parent')
-body+=behind()+process()+cta('Work with <span>PanoClick</span>','Tell us what you would like people to see.')
+PROC=''.join(f'<li><b>{t}</b> {d}</li>' for t,d in PROCESS)
+body=('<section class="doc"><div class="wrap"><article class="prose"><p class="eyebrow">About</p><h1>Helping Bangladesh <span>show its spaces.</span></h1>'
+ '<p class="lead">PanoClick creates virtual tours, Google visibility and visual content for businesses across Bangladesh.</p>'
+ '<h2>Who we are</h2><p>PanoClick is a virtual tour company in Bangladesh. We help homes, hotels, restaurants, showrooms, clinics, schools and offices let people look around before they visit. Our work includes 360° and 3D virtual tours, aerial 360° with drones, Google Street View and Google My Business, Google My Maps, animated maps, product 360 views, digital menus and catalogues, and professional photography.</p>'
+ '<h2>What we stand for</h2><p>We keep presentation simple and honest.</p><ul><li><b>Show it as it is.</b> Visitors should find the space they saw online.</li><li><b>Make it easy to open.</b> Links that work on the phones people already use.</li><li><b>Explain before we charge.</b> Scope and price are clear from the start.</li></ul>'
+ '<h2>How we work</h2><p>Our work starts at your location in Bangladesh. We plan the viewpoints with you, shoot when the space is ready, then edit and check everything before you see it.</p><ul><li>A visit time that suits your business hours</li><li>Lighting and viewpoints planned before shooting</li><li>You review the result before it is published</li><li>One point of contact from booking to delivery</li></ul>'
+ '<h2>From first call to live link</h2><ol>'+PROC+'</ol>'
+ '<h2 id="parent">Our parent company</h2><p>PanoClick is a company of Infinitech Bangladesh. PanoClick looks after tours, maps and visual content. When you need a dedicated website around them, Infinitech is the place to go. <a href="https://infinitech.com.bd/" target="_blank" rel="noopener">Visit infinitech.com.bd</a></p>'
+ '<h2>Work with PanoClick</h2><p>Tell us what you would like people to see. <a href="contact.html#quote">Get a quotation</a> or write to <a href="mailto:contact@panoclick.com">contact@panoclick.com</a>.</p></article></div></section>')
 page('about.html','About PanoClick | A company of Infinitech Bangladesh','PanoClick is a virtual tour company in Bangladesh, part of Infinitech Bangladesh.',body)
 
 # ---------- Contact ----------

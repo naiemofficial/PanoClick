@@ -61,3 +61,10 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Home: old hero image, 3 cards removed, commitment removed, duotone icons, new built-for images.
 - Per-page fixes (3D, Aerial, GSV, GMB swiper hero + Benefits, Product 360 Sketchfab, Digital Menu PDF with CORS fallback, Photography images).
 - TODO: crawl exact FAQ text for Aerial, GSV/GMB, My Maps, Animated, Product 360 (3D, Photography, Menu done).
+
+## Session 10: fonts, About, Bangla
+- Fonts: Exo 2 (Latin) and Noto Serif Bengali (Bangla), self-hosted in assets/fonts. Telenor removed.
+- About page is now a text article (`.doc` / `.prose`).
+- Bangla: `assets/js/i18n.js` swaps text at runtime using `assets/i18n/bn.json` (English text -> Bangla). The EN/বাং switch stores `pc-lang`. Dev placeholder strings (Client name N, etc.) are left in English on purpose.
+- forms.js rebuilds on the `pclang` event; the emailed summary stays English for the team.
+- To add or change a translation, edit bn.json (key = exact English text, same `<n>` tags).
