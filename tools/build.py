@@ -150,7 +150,7 @@ SERVICE_PAGES=set(PARENT)-{'tour-cost.html'}|{'virtual-tours.html','google-maps.
 OUTPAGES=[]
 REMOTE={}
 def _plain(t): return _html.unescape(re.sub('<[^>]+>','',t)).strip()
-def _isimg(u): return bool(re.search(r'\.(jpe?g|png|webp|gif|svg|avif)(\?|$)',u,re.I)) or any(x in u for x in ('Special:FilePath','i.ytimg.com','media.sketchfab.com'))
+def _isimg(u): return '|' not in u and not u.lower().split('?')[0].endswith('.pdf') and bool(re.search(r'\.(jpe?g|png|webp|gif|svg|avif)(\?|$)',u,re.I)) or any(x in u for x in ('Special:FilePath','i.ytimg.com','media.sketchfab.com'))
 def _local(u):
     u=_html.unescape(u)
     if u.startswith(U): return 'assets/img/'+u.split('/')[-1]
