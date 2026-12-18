@@ -93,7 +93,8 @@ function table(host,cfg){
 function sortable(box,sel,cb){let drag=null;box.addEventListener('dragstart',e=>{const it=e.target.closest(sel);if(!it)return;drag=it;it.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')});
  box.addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();const it=e.target.closest(sel);if(!it||it===drag||it.parentElement!==drag.parentElement)return;const r=it.getBoundingClientRect();it.parentElement.insertBefore(drag,e.clientY>r.top+r.height/2?it.nextSibling:it)});
  box.addEventListener('dragend',()=>{if(drag){drag.classList.remove('drag');drag=null;cb&&cb()}})}
-window.UI={I,ICONS,esc,$,$$,debounce,slugify,fmtDate,ago,uid,initials,toast,modal,confirm:confirmBox,prompt:prompt_,dropdown,sw,pill,csv,download,formData,table,sortable};
+const avatar=(u,c)=>u&&u.avatar?`<img class="av ${c||''}" src="${esc(u.avatar)}" alt="" style="object-fit:cover">`:`<span class="av ${c||''}">${initials(u&&u.name)}</span>`;
+window.UI={avatar,I,ICONS,esc,$,$$,debounce,slugify,fmtDate,ago,uid,initials,toast,modal,confirm:confirmBox,prompt:prompt_,dropdown,sw,pill,csv,download,formData,table,sortable};
 })();
 /* ---- auto icons for form fields (Font Awesome) + password eye ---- */
 (function(){

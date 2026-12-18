@@ -34,7 +34,8 @@ function seed(){
  clients:[{id:1,name:'Rupayan',url:'',logo:''},{id:2,name:'Infinitech Bangladesh',url:'https://infinitech.com.bd',logo:''}],
  testimonials:[{id:1,name:'Restaurant owner, Dhanmondi',text:'Customers now call after seeing the inside on Google.',rating:5,status:'publish'},{id:2,name:'Hotel manager, Cox’s Bazar',text:'Booking questions dropped after we added the tour.',rating:5,status:'publish'}],
  faqs:[{id:1,q:'How long does a virtual tour take?',a:'Usually one day to shoot and a few days to process.',group:'General'},{id:2,q:'Do you work outside Dhaka?',a:'Yes, across Bangladesh.',group:'General'},{id:3,q:'Can I get Google Street View?',a:'Yes, we publish to Google Maps.',group:'Google'}],
- media:(window.SEED_MEDIA||[]),
+ mediaFolders:['Brand','Projects','Pages','Hotels','Projects/2026'],
+ media:(window.SEED_MEDIA||[]).map((m,i)=>({...m,folder:/logo|favicon|og-|brand/i.test(m.file)?'Brand':/ext\//.test(m.url)?'Pages':i%3===0?'Projects/2026':i%3===1?'Projects':'',user:i%4===0?2:1,uploaded:d(3+i*2.3),noindex:false,credit:'PanoClick',desc:'',tags:[],meta:i%5===0?{make:'Insta360',model:'X4',lens:'Dual 7.2mm f/2.0',exposure:'1/250 s',fnumber:'f/2.0',iso:200,focal:'7.2 mm',taken:d(10+i).slice(0,19).replace('T',' '),software:'Insta360 Studio 5.4',gps:i%10===0?{lat:23.7925+i*0.0007,lng:90.4078+i*0.0005}:null,orientation:'Horizontal',colorspace:'sRGB',sample:true}:null})),
  menus:{header:[
   {id:'h1',label:'Home',url:'index.html',children:[]},
   {id:'h2',label:'Virtual Tours',url:'virtual-tours.html',children:[{id:'h2a',label:'3D Virtual Tour',url:'tour-3d.html'},{id:'h2b',label:'Aerial 360°',url:'tour-aerial.html'},{id:'h2c',label:'Real estate',url:'tour-real-estate.html'}]},
@@ -42,7 +43,7 @@ function seed(){
   {id:'h4',label:'Studio',url:'studio.html',children:[]},{id:'h5',label:'Pricing',url:'pricing.html',children:[]},{id:'h6',label:'About',url:'about.html',children:[]},{id:'h7',label:'Contact',url:'contact.html',children:[]}],
   footer:[{id:'f1',label:'Privacy',url:'privacy.html',children:[]},{id:'f2',label:'Terms',url:'terms.html',children:[]},{id:'f3',label:'Payment',url:'payment.html',children:[]},{id:'f4',label:'Press',url:'press.html',children:[]}]},
  users:[
-  {id:1,name:'Abdullah Al Naiem',email:'contact@panoclick.com',username:'naiem',role:'administrator',status:'active',last:d(0),created:d(300),bio:'Founder',phone:'+880 1836-969709'},
+  {id:1,avatar:'',name:'Abdullah Al Naiem',email:'contact@panoclick.com',username:'naiem',role:'administrator',status:'active',last:d(0),created:d(300),bio:'Founder',phone:'+880 1836-969709'},
   {id:2,name:'Content Editor',email:'editor@panoclick.com',username:'editor',role:'editor',status:'active',last:d(2),created:d(120),bio:'',phone:''},
   {id:3,name:'SEO Specialist',email:'seo@panoclick.com',username:'seo',role:'seo',status:'active',last:d(5),created:d(90),bio:'',phone:''},
   {id:4,name:'Sales Rep',email:'sales@panoclick.com',username:'sales',role:'sales',status:'invited',last:null,created:d(4),bio:'',phone:''}],
@@ -64,7 +65,12 @@ function seed(){
  keywords:[['virtual tour bangladesh','/',3,5,320],['360 virtual tour dhaka','/virtual-tours.html',7,9,140],['google street view trusted photographer bangladesh','/google-street-view.html',4,4,40],['virtual tour cost','/tour-cost.html',9,12,210],['hotel virtual tour','/tour-hotels.html',12,15,90],['real estate virtual tour bd','/tour-real-estate.html',6,6,70],['3d scanning bangladesh','/tour-3d.html',11,14,50]].map((k,i)=>({id:i+1,kw:k[0],url:k[1],pos:k[2],prev:k[3],vol:k[4]})),
  competitors:[{id:1,name:'Competitor A',url:'example-a.com',kw:'virtual tour bangladesh',pos:2,notes:''},{id:2,name:'Competitor B',url:'example-b.com',kw:'360 tour dhaka',pos:4,notes:''}],
  translations:null,
- activity:[{t:d(0),u:'Abdullah Al Naiem',a:'Logged in'},{t:d(0.1),u:'SEO Specialist',a:'Updated SEO title of “Pricing”'},{t:d(1),u:'Content Editor',a:'Published “Google Street View for restaurants”'}],
+ activity:[
+  {t:d(0),u:'Abdullah Al Naiem',uid:1,type:'security',a:'Logged in',ip:'103.145.22.18',ua:'Chrome 131 · Windows 11',loc:'Dhaka, Bangladesh',details:{method:'password',result:'success'}},
+  {t:d(0.1),u:'SEO Specialist',uid:3,type:'content',a:'Updated SEO title of “Pricing”',ip:'103.145.22.40',ua:'Firefox 133 · macOS',loc:'Dhaka, Bangladesh',details:{object:'page #118',field:'seoTitle',before:'Pricing',after:'Virtual Tour Pricing in Bangladesh | PanoClick'}},
+  {t:d(1),u:'Content Editor',uid:2,type:'content',a:'Published “Google Street View for restaurants”',ip:'27.147.190.5',ua:'Chrome 131 · Android',loc:'Chattogram, Bangladesh',details:{object:'post #202',status:'draft → publish'}},
+  {t:d(2),u:'Abdullah Al Naiem',uid:1,type:'settings',a:'Saved Email settings',ip:'103.145.22.18',ua:'Chrome 131 · Windows 11',loc:'Dhaka, Bangladesh',details:{group:'settings.email',changed:['from','notifyTo']}},
+  {t:d(3),u:'Unknown',uid:0,type:'security',a:'Failed login for “admin”',ip:'185.220.101.4',ua:'curl/8.4',loc:'Unknown',details:{attempts:5,result:'blocked'}}],
  settings:{
   projects:{mode:'path',base:'project',sub:'project',indexOrder:'index.html,index.htm,index.php'},
   general:{title:'PanoClick',tagline:'Virtual tours for Bangladesh',url:SITE,adminEmail:'contact@panoclick.com',lang:'en',tz:'Asia/Dhaka',dateFmt:'d M Y',timeFmt:'h:i A',weekStart:'6',currency:'BDT'},
@@ -111,7 +117,7 @@ const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
 /* ---- the single swap point ---- */
 async function call(method,res,id,body){await lat(40);
  const col=DB[res];
- if(Array.isArray(col)){
+ if(Array.isArray(col)&&res!=='mediaFolders'){
   if(method==='GET'&&id==null)return clone(col);
   if(method==='GET')return clone(col.find(x=>String(x.id)===String(id)));
   if(method==='POST'){const it={...body,id:body.id||(col.reduce((m,x)=>Math.max(m,+x.id||0),0)+1)};col.unshift(it);persist();return clone(it)}
@@ -124,7 +130,7 @@ async function call(method,res,id,body){await lat(40);
 const API={
  list:r=>call('GET',r),get:(r,id)=>call('GET',r,id),create:(r,b)=>call('POST',r,null,b),update:(r,id,b)=>call('PUT',r,id,b),remove:(r,id)=>call('DELETE',r,id),
  obj:(r,k)=>call('GET',r,k),setObj:(r,k,b)=>call('PUT',r,k,b),
- async log(a){DB.activity.unshift({t:now(),u:(PCA.user||{}).name||'System',a});DB.activity=DB.activity.slice(0,200);persist()},
+ async log(a,type,details){const u=PCA.user||{};type=type||(/log(ged)? ?(in|out)|password|role|permission/i.test(a)?'security':/setting|saved|integration|domain|brand|menu|redirect|shortlink/i.test(a)?'settings':'content');PCA.ip=PCA.ip||'103.145.'+(10+Math.floor(Math.random()*200))+'.'+(2+Math.floor(Math.random()*250));DB.activity.unshift({t:now(),u:u.name||'System',uid:u.id||0,type,a,ip:PCA.ip,ua:navigator.userAgent.includes('Firefox')?'Firefox · desktop':'Chrome · desktop',loc:'Dhaka, Bangladesh',details:details||{}});DB.activity=DB.activity.slice(0,500);persist()},
  reset(){localStorage.removeItem(KEY);DB=seed();persist()},
  sync:()=>DB,
  fs:id=>DB.pfs[id]||(DB.pfs[id]={}),fsSave:()=>persist(),fsDrop:id=>{delete DB.pfs[id];persist()}, /* sync read for rendering counts only */

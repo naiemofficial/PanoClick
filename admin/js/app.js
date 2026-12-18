@@ -17,9 +17,9 @@ const MENU=[
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},
  {id:'translations',t:'Translations',i:'lang',cap:'translations',h:'/translations'},
  {sec:'System'},
- {id:'users',t:'Users',i:'users',cap:'users',sub:[['All users','/users'],['Add new','/users/new'],['Roles & permissions','/users/roles'],['My profile','/users/profile']]},
+ {id:'users',t:'Users',i:'users',cap:'users',sub:[['All users','/users'],['Add new','/users/new'],['Roles & permissions','/users/roles'],['Activity log','/users/activity'],['My profile','/users/profile']]},
  {id:'settings',t:'Settings',i:'cog',cap:'settings',sub:[['General','/settings'],['Reading','/settings/reading'],['Permalinks','/settings/permalinks'],['Contact & social','/settings/contact'],['Integrations','/settings/integrations'],['Email','/settings/email'],['Privacy & cookies','/settings/privacy']]},
- {id:'tools',t:'Tools',i:'tool',cap:'tools',sub:[['Site health','/tools'],['Import / export','/tools/export'],['Activity log','/tools/activity'],['Maintenance & cache','/tools/maintenance']]}
+ {id:'tools',t:'Tools',i:'tool',cap:'tools',sub:[['Site health','/tools'],['Import / export','/tools/export'],['Maintenance & cache','/tools/maintenance']]}
 ];
 const PCA=window.PCA={user:null,routes,MENU,
  route(pat,fn,meta){const keys=[];const re=new RegExp('^'+pat.replace(/:(\w+)/g,(_,k)=>{keys.push(k);return'([^/]+)'})+'/?$');routes.push({re,keys,fn,meta:meta||{}})},
@@ -35,8 +35,8 @@ const PCA=window.PCA={user:null,routes,MENU,
   <div class="small muted">Try roles: <a href="#" data-u="2">Editor</a> · <a href="#" data-u="3">SEO manager</a> · <a href="#" data-u="4">Sales</a></div></div></form></div>`;
   const f=$('#lf');f.onsubmit=e=>{e.preventDefault();const v=f.u.value.trim().toLowerCase();const u=API.sync().users.find(x=>x.email===v||x.username===v);if(!u)return toast('Unknown user','bad');this.signin(u)};
   $$('[data-u]',f).forEach(a=>a.onclick=e=>{e.preventDefault();this.signin(API.sync().users.find(x=>x.id==a.dataset.u))})},
- signin(u){this.user=u;try{localStorage.setItem('pcadmin-user',u.id)}catch(e){}API.log('Logged in');this.shell()},
- logout(){try{localStorage.removeItem('pcadmin-user')}catch(e){}this.user=null;location.hash='';this.login()},
+ signin(u){this.user=u;try{localStorage.setItem('pcadmin-user',u.id)}catch(e){}API.log('Logged in','security',{method:'password',result:'success'});this.shell()},
+ logout(){API.log('Logged out','security');try{localStorage.removeItem('pcadmin-user')}catch(e){}this.user=null;location.hash='';this.login()},
  shell(){
   const m=MENU.filter(x=>x.sec||this.can(x.cap));
   const nav=m.map(x=>x.sec?`<div class="sb-sec">${x.sec}</div>`:`<div class="mi ${x.sub?'':'solo'}" data-id="${x.id}"><a href="${x.sub?'#'+x.sub[0][1]:'#'+x.h}" data-t="${x.sub?1:0}">${I(x.i)}<span>${x.t}</span>${x.badge&&x.badge()?`<b>${x.badge()}</b>`:''}${x.sub?I('caret','car'):''}</a>${x.sub?`<div class="sub">${x.sub.map(s=>`<a href="#${s[1]}" data-h="${s[1]}">${s[0]}</a>`).join('')}</div>`:''}</div>`).join('');
@@ -46,7 +46,7 @@ const PCA=window.PCA={user:null,routes,MENU,
    <div class="rel"><button class="btn sm pri" id="newb">${I('plus')} New</button></div>
    <div class="rel"><button class="ib" id="bell" aria-label="Notifications">${I('bell')}${API.sync().leads.some(l=>l.status==='new')?'<i class="dot"></i>':''}</button></div>
    <button class="ib" id="thm" aria-label="Toggle theme"></button>
-   <div class="rel"><button class="ib" id="um" aria-label="Account" style="width:auto;padding:0 4px;gap:8px"><span class="av">${initials(this.user.name)}</span></button></div></header>
+   <div class="rel"><button class="ib" id="um" aria-label="Account" style="width:auto;padding:0 4px;gap:8px">${UI.avatar(this.user)}</button></div></header>
    <main class="view" id="view" tabindex="-1"></main></div></div>`;
   const sb=$('#sb'),sc=$('#scrim');$('#burger').onclick=()=>{sb.classList.toggle('open');sc.classList.toggle('on')};sc.onclick=()=>{sb.classList.remove('open');sc.classList.remove('on')};
   const mq=matchMedia('(max-width:860px)'),bg=()=>$('#burger').style.display=mq.matches?'':'none';bg();mq.onchange=bg;
