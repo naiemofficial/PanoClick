@@ -1,7 +1,7 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
+const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
@@ -18,7 +18,7 @@ const MENU=[
  {id:'translations',t:'Translations',i:'lang',cap:'translations',h:'/translations'},
  {sec:'System'},
  {id:'users',t:'Users',i:'users',cap:'users',sub:[['All users','/users'],['Add new','/users/new'],['Roles & permissions','/users/roles'],['Activity log','/users/activity'],['My profile','/users/profile']]},
- {id:'settings',t:'Settings',i:'cog',cap:'settings',sub:[['General','/settings'],['Reading','/settings/reading'],['Permalinks','/settings/permalinks'],['Contact & social','/settings/contact'],['Integrations','/settings/integrations'],['Email','/settings/email'],['Privacy & cookies','/settings/privacy']]},
+ {id:'settings',t:'Settings',i:'cog',cap:'settings',sub:[['General','/settings'],['Reading','/settings/reading'],['Permalinks','/settings/permalinks'],['Contact & social','/settings/contact'],['Link domains','/settings/domains'],['Integrations','/settings/integrations'],['Email','/settings/email'],['Privacy & cookies','/settings/privacy']]},
  {id:'tools',t:'Tools',i:'tool',cap:'tools',sub:[['Site health','/tools'],['Import / export','/tools/export'],['Maintenance & cache','/tools/maintenance']]}
 ];
 const PCA=window.PCA={user:null,routes,MENU,
