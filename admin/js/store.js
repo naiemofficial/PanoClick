@@ -26,11 +26,11 @@ function seed(){
  ].map((p,i)=>i===4?{...p,status:'draft'}:p),
  categories:['Guides','Google','Hospitality','Real estate','News'].map((n,i)=>({id:i+1,name:n,slug:UI.slugify(n),desc:'',count:0})),
  tags:['virtual tour','street view','bangladesh','matterport','real estate'].map((n,i)=>({id:i+1,name:n,slug:UI.slugify(n)})),
- tours:[
-  {id:1,title:'Rupayan City – Showroom',client:'Rupayan',type:'Real estate',url:'#',image:'../assets/img/Rupayan-City.jpg',status:'publish',featured:true},
-  {id:2,title:'Supershop walkthrough',client:'Supershop',type:'Retail',url:'#',image:'../assets/img/Supershop.jpg',status:'publish',featured:false},
-  {id:3,title:'Wedding stage',client:'Venue',type:'Venue',url:'#',image:'../assets/img/Wedding-stage.jpg',status:'publish',featured:false},
-  {id:4,title:'Corporate office interior',client:'Private',type:'Office',url:'#',image:'../assets/img/cooperate-office-interior.jpg',status:'draft',featured:false}],
+ projects:[
+  {id:1,title:'Rupayan City – Showroom tour',slug:'rupayan-city-showroom',status:'publish',content:'<p>A full 360° walkthrough of the Rupayan City showroom floors, built so buyers can look around before they visit.</p><h2>What we delivered</h2><p>Forty scenes, floor plan overlay and Google Street View publishing.</p>',excerpt:'Showroom walkthrough with floor plan overlay.',image:'../assets/img/Rupayan-City.jpg',client:'Rupayan',type:'Real estate',services:['Virtual tours','Floor plans','Google Street View'],location:'Dhaka',completed:'2026-09-14',tags:['showroom','real estate'],tourUrl:'',videoUrl:'',featured:true,visibility:'public',password:'',priority:1,notes:'Client wants a Bangla version.',leadIds:[5],gallery:[],seoTitle:'',metaDesc:'',focusKw:'real estate virtual tour',noindex:false,ogImage:'',modified:d(8),published:d(8),author:1,commits:[]},
+  {id:2,title:'Supershop walkthrough',slug:'supershop-walkthrough',status:'publish',content:'<p>Retail 360° tour for a neighbourhood supershop.</p>',excerpt:'',image:'../assets/img/Supershop.jpg',client:'Supershop',type:'Retail',services:['Virtual tours','Google Street View'],location:'Chattogram',completed:'2026-07-02',tags:['retail'],tourUrl:'',videoUrl:'',featured:false,visibility:'public',password:'',priority:2,notes:'',leadIds:[],gallery:[],seoTitle:'',metaDesc:'',focusKw:'',noindex:false,ogImage:'',modified:d(40),published:d(40),author:1,commits:[]},
+  {id:3,title:'Wedding stage 360°',slug:'wedding-stage',status:'draft',content:'<p>Draft.</p>',excerpt:'',image:'../assets/img/Wedding-stage.jpg',client:'Private venue',type:'Venue',services:['Aerial 360°'],location:'Sylhet',completed:'',tags:[],tourUrl:'',videoUrl:'',featured:false,visibility:'public',password:'',priority:3,notes:'',leadIds:[],gallery:[],seoTitle:'',metaDesc:'',focusKw:'',noindex:false,ogImage:'',modified:d(3),published:null,author:1,commits:[]}],
+ pfs:{1:{'index.html':{t:'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Rupayan City – 360 tour</title>\n<link rel="stylesheet" href="css/style.css">\n</head>\n<body>\n<h1>Rupayan City showroom</h1>\n<p>Replace this page with your exported tour files.</p>\n<script src="js/app.js"></script>\n</body>\n</html>\n'},'css/':{d:1},'css/style.css':{t:'body{font-family:system-ui;background:#0b1020;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}\nh1{color:#6aa7ff}\n'},'js/':{d:1},'js/app.js':{t:'console.log(\'Rupayan tour loaded\');\n'},'assets/':{d:1},'assets/readme.txt':{t:'Put scene images here.'}},2:{'index.php':{t:'<?php\n$title = \'Supershop tour\';\n?>\n<!doctype html><title><?= $title ?></title><h1><?= $title ?></h1>\n'}}},
  clients:[{id:1,name:'Rupayan',url:'',logo:''},{id:2,name:'Infinitech Bangladesh',url:'https://infinitech.com.bd',logo:''}],
  testimonials:[{id:1,name:'Restaurant owner, Dhanmondi',text:'Customers now call after seeing the inside on Google.',rating:5,status:'publish'},{id:2,name:'Hotel manager, Cox’s Bazar',text:'Booking questions dropped after we added the tour.',rating:5,status:'publish'}],
  faqs:[{id:1,q:'How long does a virtual tour take?',a:'Usually one day to shoot and a few days to process.',group:'General'},{id:2,q:'Do you work outside Dhaka?',a:'Yes, across Bangladesh.',group:'General'},{id:3,q:'Can I get Google Street View?',a:'Yes, we publish to Google Maps.',group:'Google'}],
@@ -48,16 +48,16 @@ function seed(){
   {id:4,name:'Sales Rep',email:'sales@panoclick.com',username:'sales',role:'sales',status:'invited',last:null,created:d(4),bio:'',phone:''}],
  roles:{
   administrator:{label:'Administrator',caps:['*']},
-  editor:{label:'Editor',caps:['pages','posts','media','tours','menus']},
+  editor:{label:'Editor',caps:['pages','posts','media','projects','menus']},
   seo:{label:'SEO manager',caps:['pages','posts','seo','redirects','media']},
   sales:{label:'Sales',caps:['leads']},
   author:{label:'Author',caps:['posts','media']}},
- caps:[['pages','Pages'],['posts','Posts'],['media','Media'],['tours','Tours & portfolio'],['leads','Quotation requests'],['menus','Menus & appearance'],['seo','SEO settings'],['redirects','Redirects & 404'],['translations','Translations'],['users','Users'],['settings','Settings'],['tools','Tools']],
+ caps:[['pages','Pages'],['posts','Posts'],['media','Media'],['projects','Projects'],['leads','Quotation requests'],['menus','Menus & appearance'],['seo','SEO settings'],['redirects','Redirects & 404'],['translations','Translations'],['users','Users'],['settings','Settings'],['tools','Tools']],
  leads:[
   ['Rahim Uddin','Dhanmondi, Dhaka','Hotel / resort',['Virtual tours','Google Street View'],'new',2],['Nusrat Jahan','Gulshan 2, Dhaka','Restaurant',['Google My Business','Digital menu'],'new',5],
   ['Tanvir Hasan','Cox’s Bazar','Hotel / resort',['Virtual tours','Aerial 360°'],'contacted',20],['Mahmudul Karim','Chattogram','Showroom',['Virtual tours','Floor plans'],'quoted',46],
   ['Sadia Rahman','Uttara, Dhaka','Real estate',['3D scanning','Floor plans'],'won',90],['Imran Khan','Sylhet','Clinic',['Google Street View'],'lost',140],['Farhana Akter','Banani, Dhaka','Event venue',['Virtual tours','Photography'],'quoted',200],['Jahid Alam','Rajshahi','School',['Virtual tours'],'contacted',260]
- ].map((x,i)=>({id:i+1,name:x[0],email:x[0].split(' ')[0].toLowerCase()+'@example.com',phone:'+880 17'+(10000000+i*1234567).toString().slice(0,8),location:x[1],business:x[2],services:x[3],status:x[4],budget:['৳ 20k–50k','৳ 50k–1L','Not sure'][i%3],timing:['This month','Next 3 months','Just exploring'][i%3],area:[800,2500,1200,5000,1800,900,3000,6000][i],points:[8,25,12,40,16,9,30,55][i],message:'We would like a quotation. Please call after 11am.',contact:['phone','whatsapp'],sample:i%2===0,assigned:i%2?2:1,created:d([0.1,0.2,12,40,75,110,140,160][i]),notes:[],value:[0,0,45000,80000,120000,0,60000,0][i],source:['Google','Facebook','Referral','Google'][i%4]})),
+ ].map((x,i)=>({id:i+1,name:x[0],email:x[0].split(' ')[0].toLowerCase()+'@example.com',phone:'+880 17'+(10000000+i*1234567).toString().slice(0,8),location:x[1],business:x[2],services:x[3],status:x[4],budget:['৳ 20k–50k','৳ 50k–1L','Not sure'][i%3],timing:['This month','Next 3 months','Just exploring'][i%3],area:[800,2500,1200,5000,1800,900,3000,6000][i],points:[8,25,12,40,16,9,30,55][i],message:'We would like a quotation. Please call after 11am.',contact:['phone','whatsapp'],sample:i%2===0,assigned:i%2?2:1,created:d([0.1,0.2,12,40,75,110,140,160][i]),notes:[],projectIds:i===4?[1]:[],value:[0,0,45000,80000,120000,0,60000,0][i],source:['Google','Facebook','Referral','Google'][i%4]})),
  messages:[{id:1,name:'Sakib',email:'sakib@example.com',subject:'Partnership',body:'Do you do reseller work?',created:d(1),read:false},{id:2,name:'Mim',email:'mim@example.com',subject:'Job',body:'Are you hiring photographers?',created:d(6),read:true}],
  redirects:[{id:1,from:'/virtual-tour',to:'/virtual-tours.html',code:301,hits:42,on:true},{id:2,from:'/3d-tour',to:'/tour-3d.html',code:301,hits:18,on:true},{id:3,from:'/panoclick-pricing',to:'/pricing.html',code:301,hits:9,on:true}],
  log404:[{id:1,url:'/wp-login.php',hits:213,last:d(0),ref:''},{id:2,url:'/virtual-tour-bd',hits:31,last:d(1),ref:'google.com'},{id:3,url:'/xmlrpc.php',hits:120,last:d(0),ref:''},{id:4,url:'/360-tour-dhaka',hits:12,last:d(3),ref:'facebook.com'}],
@@ -66,6 +66,7 @@ function seed(){
  translations:null,
  activity:[{t:d(0),u:'Abdullah Al Naiem',a:'Logged in'},{t:d(0.1),u:'SEO Specialist',a:'Updated SEO title of “Pricing”'},{t:d(1),u:'Content Editor',a:'Published “Google Street View for restaurants”'}],
  settings:{
+  projects:{mode:'path',base:'project',sub:'project',indexOrder:'index.html,index.htm,index.php'},
   general:{title:'PanoClick',tagline:'Virtual tours for Bangladesh',url:SITE,adminEmail:'contact@panoclick.com',lang:'en',tz:'Asia/Dhaka',dateFmt:'d M Y',timeFmt:'h:i A',weekStart:'6',currency:'BDT'},
   reading:{front:'index',blogPage:'',perPage:10,noindexSearch:true,visible:true},
   permalinks:{structure:'/%slug%/',ext:'.html',postBase:'/blog/',trailing:false},
@@ -95,7 +96,7 @@ function seed(){
   org:{type:'ProfessionalService',name:'PanoClick',legal:'Infinitech Bangladesh',logo:'../assets/img/PanoClick-Logo-Only.png',phone:'+880 1836-969709',email:'contact@panoclick.com',founded:'2018',street:'',locality:'Dhaka',region:'Dhaka Division',postal:'',country:'BD',lat:'23.8103',lng:'90.4125',price:'৳৳',hours:[['Sat','10:00','19:00'],['Sun','10:00','19:00'],['Mon','10:00','19:00'],['Tue','10:00','19:00'],['Wed','10:00','19:00'],['Thu','10:00','19:00']],areas:'Dhaka, Chattogram, Sylhet, Cox’s Bazar, Rajshahi, Khulna, Bangladesh',sameAs:'',person:'Abdullah Al Naiem'},
   social:{ogDefault:true,twitterCard:'summary_large_image',fb:'',x:'',ig:'',yt:'',li:'',pin:''},
   schema:{breadcrumbs:true,sitelinksSearch:true,faq:true,service:true,video:true,speakable:false,article:'Article'},
-  sitemap:{on:true,images:true,posts:true,pages:true,tours:true,exclude:'',ping:true},
+  sitemap:{on:true,images:true,posts:true,pages:true,projects:true,exclude:'',ping:true},
   robots:'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /data/\nDisallow: /*?nocfg=\n\nSitemap: '+SITE+'/sitemap.xml\n',
   breadcrumbs:{sep:'›',home:'Home',prefix:'',showCurrent:true},
   health:{}},
@@ -103,7 +104,7 @@ function seed(){
 }
 function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null}
 let DB=load();if(!DB){DB=seed()}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){return false}}
 persist();
 const lat=ms=>new Promise(r=>setTimeout(r,ms));
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
@@ -125,7 +126,8 @@ const API={
  obj:(r,k)=>call('GET',r,k),setObj:(r,k,b)=>call('PUT',r,k,b),
  async log(a){DB.activity.unshift({t:now(),u:(PCA.user||{}).name||'System',a});DB.activity=DB.activity.slice(0,200);persist()},
  reset(){localStorage.removeItem(KEY);DB=seed();persist()},
- sync:()=>DB, /* sync read for rendering counts only */
+ sync:()=>DB,
+ fs:id=>DB.pfs[id]||(DB.pfs[id]={}),fsSave:()=>persist(),fsDrop:id=>{delete DB.pfs[id];persist()}, /* sync read for rendering counts only */
  async translations(){if(DB.translations)return DB.translations;try{const r=await fetch('../assets/i18n/bn.json');const j=await r.json();DB.translations=Object.entries(j).slice(0,1500).map(([k,v],i)=>({id:i+1,key:k,en:k,bn:typeof v==='string'?v:JSON.stringify(v),done:true}));persist()}catch(e){DB.translations=[]}return DB.translations}
 };
 window.API=API;window.PCSITE=SITE;

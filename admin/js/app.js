@@ -1,18 +1,17 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];
+const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
  {sec:'Content'},
  {id:'posts',t:'Posts',i:'post',cap:'posts',sub:[['All posts','/posts'],['Add new','/posts/new'],['Categories','/posts/categories'],['Tags','/posts/tags']]},
  {id:'pages',t:'Pages',i:'page',cap:'pages',sub:[['All pages','/pages'],['Add new','/pages/new']]},
- {id:'tours',t:'Tours & Portfolio',i:'tour',cap:'tours',sub:[['Sample tours','/tours'],['Clients','/tours/clients'],['Testimonials','/tours/testimonials'],['FAQs','/tours/faqs']]},
+ {id:'projects',t:'Projects',i:'tour',cap:'projects',sub:[['All projects','/projects'],['Add new','/projects/new'],['Clients','/projects/clients'],['Testimonials','/projects/testimonials'],['FAQs','/projects/faqs']]},
  {id:'media',t:'Media',i:'media',cap:'media',h:'/media'},
  {sec:'Business'},
- {id:'leads',t:'Quote Requests',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']]},
- {id:'forms',t:'Quotation Form',i:'form',cap:'settings',sub:[['Services & steps','/forms'],['Map provider','/forms/map'],['Options & questions','/forms/options'],['Notifications','/forms/notify']]},
+ {id:'quotation',t:'Quotation',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Settings','/quotation/settings']]},
  {sec:'Site'},
  {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},
@@ -54,7 +53,7 @@ const PCA=window.PCA={user:null,routes,MENU,
   $$('.mi>a[data-t="1"]').forEach(a=>a.addEventListener('click',e=>{const mi=a.parentElement;if(mi.classList.contains('open')&&!mi.classList.contains('on')){e.preventDefault();mi.classList.remove('open')}}));
   const th=()=>{$('#thm').innerHTML=I(document.documentElement.dataset.theme==='dark'?'sun':'moon')};th();
   $('#thm').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}th()};
-  $('#newb').onclick=e=>dropdown(e.currentTarget,[{label:'Page',icon:'page',href:'#/pages/new'},{label:'Post',icon:'post',href:'#/posts/new'},{label:'Sample tour',icon:'tour',href:'#/tours'},{label:'Media upload',icon:'upload',href:'#/media'},{label:'User',icon:'users',href:'#/users/new'}]);
+  $('#newb').onclick=e=>dropdown(e.currentTarget,[{label:'Page',icon:'page',href:'#/pages/new'},{label:'Post',icon:'post',href:'#/posts/new'},{label:'Project',icon:'tour',href:'#/projects/new'},{label:'Media upload',icon:'upload',href:'#/media'},{label:'User',icon:'users',href:'#/users/new'}]);
   $('#um').onclick=e=>dropdown(e.currentTarget,[{label:this.user.name,icon:'users',href:'#/users/profile'},{hr:1},{label:'View site',icon:'ext',href:'../index.html'},{label:'Sign out',icon:'logout',fn:()=>this.logout()}]);
   $('#bell').onclick=e=>{const L=API.sync().leads.filter(l=>l.status==='new');dropdown(e.currentTarget,L.length?L.map(l=>({label:'New request: '+l.name,icon:'inbox',href:'#/leads/'+l.id})):[{label:'No new notifications',icon:'check'}])};
   const gs=$('#gs');gs.onfocus=()=>{gs.blur();this.palette()};
@@ -65,14 +64,14 @@ const PCA=window.PCA={user:null,routes,MENU,
   if(this._leave){const f=this._leave;this._leave=null;if(f()===false){history.back();return}}
   for(const r of routes){const m=p.match(r.re);if(m){const params={};r.keys.forEach((k,i)=>params[k]=decodeURIComponent(m[i+1]));
    const cap=r.meta.cap;if(cap&&!this.can(cap)){view.innerHTML=`<div class="card empty"><h2>Not allowed</h2><p>Your role (${esc(this.user.role)}) cannot open this section.</p><a class="btn" href="#/">Back to dashboard</a></div>`;return}
-   this.nav(p);view.innerHTML='<div class="stack"><div class="skel" style="width:30%;height:30px"></div><div class="skel" style="height:140px"></div></div>';
+   this.tabGroup=r.meta.tabs||null;this.nav(p);view.innerHTML='<div class="stack"><div class="skel" style="width:30%;height:30px"></div><div class="skel" style="height:140px"></div></div>';
    try{await r.fn(params,view)}catch(err){console.error(err);view.innerHTML=`<div class="notice bad">Something went wrong: ${esc(err.message)}</div>`}
    scrollTo(0,0);$('#sb').classList.remove('open');$('#scrim').classList.remove('on');document.title=(this.title||'Admin')+' ‹ PanoClick Admin';return}}
   this.nav(p);view.innerHTML=`<div class="card empty"><h2>Page not found</h2><p>That admin screen does not exist.</p><a class="btn" href="#/">Dashboard</a></div>`},
  nav(p){$$('.mi').forEach(mi=>{const a=$$('.sub a',mi);let on=false;a.forEach(x=>{const h=x.dataset.h;const m=h===p||(h!=='/'&&p.startsWith(h+'/')&&!a.some(y=>y!==x&&y.dataset.h.length>h.length&&(p===y.dataset.h||p.startsWith(y.dataset.h+'/'))));x.classList.toggle('on',m);if(m)on=true});
    const solo=mi.classList.contains('solo');const h=$('a',mi).getAttribute('href').slice(1);if(solo)on=(h==='/'?p==='/':p===h||p.startsWith(h+'/'));
    if(!solo&&!on){const id=mi.dataset.id;on=p.startsWith('/'+id)}mi.classList.toggle('on',on);if(on&&!solo)mi.classList.add('open')})},
- head(el,title,sub,actions,crumbs){this.title=title;return`<div class="ph"><div>${crumbs?`<div class="crumbs">${crumbs}</div>`:''}<h1>${esc(title)}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="inl">${actions||''}</div></div>`},
+ head(el,title,sub,actions,crumbs){this.title=title;const g=TABS[this.tabGroup],cur=(location.hash.replace(/^#/,'')||'/').split('?')[0];const tabs=g?`<div class="tabsx tabsa">${g.map(t=>`<a href="#${t[1]}" class="${cur===t[1]?'on':''}">${t[0]}</a>`).join('')}</div>`:'';return`<div class="ph"><div>${crumbs?`<div class="crumbs">${crumbs}</div>`:''}<h1>${esc(title)}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="inl">${actions||''}</div></div>${tabs}`},
  async palette(){
   const D=API.sync(),items=[];MENU.filter(x=>!x.sec).forEach(x=>{(x.sub||[[x.t,x.h]]).forEach(s=>items.push({t:s[0],k:x.t,h:s[1]}))});
   D.pages.forEach(p=>items.push({t:p.title,k:'Page',h:'/pages/edit/'+p.id}));D.posts.forEach(p=>items.push({t:p.title,k:'Post',h:'/posts/edit/'+p.id}));D.leads.forEach(l=>items.push({t:l.name+' – '+l.business,k:'Request',h:'/leads/'+l.id}));D.users.forEach(u=>items.push({t:u.name,k:'User',h:'/users/edit/'+u.id}));
