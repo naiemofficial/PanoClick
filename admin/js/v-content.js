@@ -74,9 +74,9 @@ function editor(kind){const isPage=kind==='pages';
   rs.oninput=()=>{mark();refresh()};
   rb.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData.getData('text/html')||'').replace(/<(?:meta|style|script)[^>]*>[\s\S]*?<\/(?:style|script)>|style="[^"]*"|class="[^"]*"/gi,'')||e.clipboardData.getData('text/plain').replace(/\n/g,'<br>');document.execCommand('insertHTML',false,t)});
   let codeEd=null,emode='t';const html=()=>emode==='c'&&codeEd?codeEd.get():rb.innerHTML;
-  const MODES=[['application/x-httpd-php','HTML / PHP / JS / CSS (any code)'],['text/html','HTML only'],['text/css','CSS'],['text/javascript','JavaScript'],['text/x-sql','SQL'],['text/x-markdown','Markdown']];
+  const MODES=[['blade','Laravel Blade (.blade.php)'],['application/x-httpd-php','HTML / PHP / JS / CSS (any code)'],['text/html','HTML only'],['text/css','CSS'],['text/javascript','JavaScript'],['text/x-sql','SQL'],['text/x-markdown','Markdown']];
   $('#et',v).onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.e===emode)return;
-   if(b.dataset.e==='c'){const src=GIT.pretty(rb.innerHTML);$('#rte',v).hidden=true;$('#cew',v).hidden=false;if(!codeEd)codeEd=PCC.codeEditor($('#ce',v),{value:src,label:'Raw code',modes:MODES,onChange:()=>{mark();refresh()},height:'480px'});else{codeEd.set(src);codeEd.refresh()}emode='c'}
+   if(b.dataset.e==='c'){const src=GIT.pretty(rb.innerHTML);$('#rte',v).hidden=true;$('#cew',v).hidden=false;if(!codeEd)codeEd=PCC.codeEditor($('#ce',v),{value:src,label:'Raw code',modes:MODES,mode:/@(extends|section|include|foreach|if)\b|\{\{|\{!!/.test(src)?'blade':undefined,onChange:()=>{mark();refresh()},height:'480px'});else{codeEd.set(src);codeEd.refresh()}emode='c'}
    else{const code=codeEd.get();if(/<\?php|<script|<style/i.test(code)&&!confirm('This content contains PHP/script/style code. The text editor may hide or alter it. Switch anyway?'))return;rb.innerHTML=code;$('#rte',v).hidden=false;$('#cew',v).hidden=true;emode='t';wordc()}
    $$('#et button',v).forEach(x=>x.classList.toggle('on',x===b))};
   ti.oninput=()=>{p.title=ti.value;if(!slugTouched)sl.value=slugify(ti.value);mark();refresh()};sl.oninput=()=>{slugTouched=true;sl.value=slugify(sl.value);mark();refresh()};

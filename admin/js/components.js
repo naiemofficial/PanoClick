@@ -7,7 +7,7 @@ const hash=s=>(cyrb(s,1).toString(16)+cyrb(s,7).toString(16)+cyrb(s,13).toString
 function mountImg(h){if(h.dataset.m)return;h.dataset.m=1;const name=h.dataset.name;let val=h.dataset.val||'',mode=/^https?:\/\//.test(val)?'url':'media';
  const inp=document.createElement('input');inp.type='hidden';inp.name=name;inp.value=val;if(h.dataset.id)inp.id=h.dataset.id;
  const emit=()=>{inp.value=val;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));h.onchange&&h.onchange(val)};
- const paint=()=>{h.innerHTML=`<div class="seg"><button type="button" data-m="media" class="${mode==='media'?'on':''}"><i class="fa-regular fa-images"></i> Image from Media</button><button type="button" data-m="url" class="${mode==='url'?'on':''}"><i class="fa-solid fa-link"></i> Image from URL</button></div>
+ const paint=()=>{h.innerHTML=`<div class="srcseg"><button type="button" data-m="media" class="${mode==='media'?'on':''}"><i class="fa-regular fa-images"></i><span>Image from Media</span></button><button type="button" data-m="url" class="${mode==='url'?'on':''}"><i class="fa-solid fa-link"></i><span>Image from URL</span></button></div>
   <div class="imgbox">${val?`<img src="${esc(val)}" alt="" onerror="this.style.opacity=.2">`:`<span class="muted small"><i class="fa-regular fa-image"></i> No image</span>`}</div>
   ${mode==='media'?`<div class="inl"><button type="button" class="btn sm" data-c><i class="fa-regular fa-images"></i> ${val?'Replace':'Choose from media'}</button>${val?'<button type="button" class="btn sm ghost danger" data-r>Remove</button>':''}</div>`:`<div class="inl" style="flex-wrap:nowrap"><input data-ni type="url" placeholder="https://…" value="${esc(/^https?:/.test(val)?val:'')}">${val?'<button type="button" class="btn sm ghost danger" data-r>Remove</button>':''}</div>`}`;
   h.append(inp);
@@ -15,6 +15,14 @@ function mountImg(h){if(h.dataset.m)return;h.dataset.m=1;const name=h.dataset.na
   const u=$('input[type=url]',h);u&&(u.onchange=()=>{val=u.value.trim();emit();paint()})};paint()}
 new MutationObserver(UI.debounce(()=>$$('[data-img]').forEach(mountImg),40)).observe(document.body,{childList:true,subtree:true});
 const imgField=(label,name,val,o={})=>`<div class="f"><span>${label}${o.hint?` <span class="hint">${o.hint}</span>`:''}</span><div data-img data-name="${name}" data-val="${esc(val||'')}" ${o.id?`data-id="${o.id}"`:''}></div></div>`;
+/* ---------- Laravel Blade mode (HTML/PHP + {{ }} {!! !!} {{-- --}} @directives) ---------- */
+if(window.CodeMirror&&!CodeMirror.modes.blade)CodeMirror.defineMode('blade',cfg=>{const H=CodeMirror.getMode(cfg,'application/x-httpd-php'),NX=/\{\{--|\{!!|\{\{|(?:^|[\s>(])@[A-Za-z]/;
+ return{startState:()=>({h:CodeMirror.startState(H),b:null}),copyState:s=>({h:CodeMirror.copyState(H,s.h),b:s.b}),
+ token(st,S){if(S.b){if(st.match(S.b)){S.b=null;return 'atom'}while(!st.eol()&&!st.match(S.b,false))st.next();return S.b==='--}}'?'comment':'variable-2'}
+  if(st.match('{{--')){S.b='--}}';return 'atom'}if(st.match('{!!')){S.b='!!}';return 'atom'}if(st.match(/^@\{\{/))return 'string-2';if(st.match('{{')){S.b='}}';return 'atom'}
+  if((st.pos===0||/[\s>(]/.test(st.string.charAt(st.pos-1)))&&st.match(/^@[A-Za-z]\w*/))return 'keyword';
+  const a=st.pos,t=H.token(st,S.h),rest=st.string.slice(a+1),m=rest.search(NX);if(m>=0&&a+1+m<st.pos){let k=a+1+m;if(/[\s>(]/.test(st.string.charAt(k))&&!/\{|!/.test(st.string.charAt(k)))k++;if(k>a&&k<st.pos)st.pos=k}return t},
+ indent:(S,t,l)=>H.indent?H.indent(S.h,t,l):CodeMirror.Pass,electricInput:/^\s*(?:<\/|@end)/,blockCommentStart:'{{--',blockCommentEnd:'--}}'}});
 /* ---------- code editor (CodeMirror, Dracula default / Light) ---------- */
 const THEMES={dracula:'Dracula (default)',default:'Light'};
 function codeEditor(host,o){const saved=(()=>{try{return localStorage.getItem('pcadmin-cm-theme')}catch(e){}})()||'dracula';
@@ -22,10 +30,18 @@ function codeEditor(host,o){const saved=(()=>{try{return localStorage.getItem('p
  const cm=CodeMirror($('.cm-host',host),{value:o.value||'',mode:o.mode||'application/x-httpd-php',theme:saved,lineNumbers:true,lineWrapping:false,matchBrackets:true,autoCloseBrackets:true,autoCloseTags:true,styleActiveLine:true,indentUnit:2,tabSize:2,indentWithTabs:false,extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('  ','end')},readOnly:!!o.readOnly});
  cm.setSize('100%',o.height||'440px');cm.on('change',()=>o.onChange&&o.onChange(cm.getValue()));
  $('[data-theme]',host).onchange=e=>{cm.setOption('theme',e.target.value);host.dataset.theme=e.target.value;try{localStorage.setItem('pcadmin-cm-theme',e.target.value)}catch(x){}};host.dataset.theme=saved;
- const L=$('[data-lang]',host);L&&(L.onchange=()=>cm.setOption('mode',L.value));
+ const L=$('[data-lang]',host);L&&(L.value=o.mode||'application/x-httpd-php');L&&(L.onchange=()=>cm.setOption('mode',L.value));
  setTimeout(()=>cm.refresh(),30);return{cm,get:()=>cm.getValue(),set:v=>cm.setValue(v),mode:m=>{cm.setOption('mode',m);L&&(L.value=m)},refresh:()=>cm.refresh()}}
 /* ---------- git-style revisions ---------- */
-const pretty=h=>String(h||'').replace(/>\s*</g,'>\n<').replace(/(<\/(?:p|h[1-6]|li|ul|ol|div|section|blockquote|table|tr)>)(?!\n)/g,'$1\n').replace(/\n{2,}/g,'\n').trim();
+const VOID=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+const pretty=h=>{const src=String(h||'').replace(/>\s*</g,'>\n<').replace(/(<\/(?:p|h[1-6]|li|ul|ol|div|section|blockquote|table|tr)>)(?!\n)/g,'$1\n').replace(/\n{2,}/g,'\n').trim();let d=0,raw=0;
+ return src.split('\n').map(l=>{l=l.trim();if(!l)return '';if(raw){if(/<\/(pre|script|style|textarea)>/i.test(l)){raw=0}return l}
+  const close=/^<\/|^@(end\w+|else\w*|empty)\b|^\{\{\s*--\s*\}\}/i.test(l);if(close)d=Math.max(0,d-1);const out='  '.repeat(d)+l;
+  const m=l.match(/^<([a-z][\w:-]*)/i);if(/^<(pre|script|style|textarea)\b/i.test(l)&&!/<\/(pre|script|style|textarea)>/i.test(l))raw=1;
+  else if(m&&!VOID.test(m[1])&&!/\/>\s*$/.test(l)&&!new RegExp('</'+m[1]+'>\\s*$','i').test(l)&&!/^<!/.test(l))d++;
+  else if(/^@(if|foreach|forelse|for|while|section|push|component|slot|php|auth|guest|isset|empty|unless|can|env|once|verbatim|switch|prepend|error|production|hasSection)\b/.test(l)&&!new RegExp('@end'+(l.match(/^@(\w+)/)||[])[1]).test(l))d++;
+  else if(/^@(else\w*|empty)\b/.test(l))d++;
+  return out}).join('\n')};
 function diff(a,b){const x=a.split('\n'),y=b.split('\n'),n=x.length,m=y.length;
  if(n*m>4e6){return[...x.map(t=>({t:'-',s:t})),...y.map(t=>({t:'+',s:t}))]}
  const L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=x[i]===y[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
