@@ -86,3 +86,12 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Screens: dashboard, pages/posts editor (rich text + Yoast-style SEO/readability/social/advanced/schema tabs, SERP preview, JSON-LD), categories/tags, tours/clients/testimonials/FAQs, media, quotation inbox (+detail, messages, reports), quotation form settings (services, map provider with API-key field only when needed, options, notifications), menus drag builder, branding, header/footer, announcement, SEO (overview, templates, webmaster tools, local business, social, schema, sitemap + robots, redirects, 404, keywords, competitors, tools), translations, users/roles/profile, settings (7 pages), tools.
 - `tools/make_admin_seed.py` regenerates `admin/data/seed-pages.js` from built pages.
 - TODO: main-site SEO overhaul (keyword-driven titles/descriptions, richer JSON-LD), dead ibb.co image on home, crawl remaining service-page FAQs.
+
+## Session 14 — admin design round 2
+- Admin font Inter + self-hosted Font Awesome Free; CodeMirror (Dracula/Light), JSZip, exifr, lottie, qrcode vendored in `admin/vendor/`.
+- Pages/posts: Text + Code editor, extensionless URLs, git-style revisions (compare/restore), dashed child pages, password field with eye.
+- Projects (replaces Tours): file manager sandboxed to project folder, URL modes (folder/subdomain), Quotation linking both ways.
+- Media: folders, bulk select, filters, upload (original/optimised), detail modal with EXIF/map. `PCC.imgField` (Media/URL) used everywhere.
+- Quotation merged (All requests + Settings tabs); multi-level menu builder; avatars; Activity log; Link domains; AI integration; email test; site-health accordion; competitor fields; preloader; short links (dashboard, dedicated domains).
+- DB key `pcadmin-db-v2`. `tools/build.py` now emits Yoast-style `sitemap_index.xml`, `page-sitemap.xml`, `main-sitemap.xsl`.
+- Laravel backend NOT started: waiting for user confirmation that design is finished.

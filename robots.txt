@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /data/
 
-Sitemap: https://panoclick.com/sitemap.xml
+Sitemap: https://panoclick.com/sitemap_index.xml

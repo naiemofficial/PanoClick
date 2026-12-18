@@ -628,8 +628,50 @@ legal('terms.html','Terms of service','Terms of <span>service</span>','The terms
 open(os.path.join(ROOT,'tools/download-images.sh'),'w').write('#!/bin/sh\n# Copies the site images into assets/img. Afterwards run: python3 tools/build.py\ncd "$(dirname "$0")/../assets/img" || exit 1\n'+''.join(f'curl -fLO "{U}{p}"\n' for p in sorted(IMAGES)))
 # sitemap, robots, image manifest
 today=datetime.date.today().isoformat()
-open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{"" if n=="index.html" else n}</loc><lastmod>{today}</lastmod><priority>{"1.0" if n=="index.html" else "0.8" if n in SERVICE_PAGES else "0.6"}</priority></url>\n' for n in sorted(OUTPAGES) if not SP.get(n,{}).get('noindex'))+'</urlset>\n')
-open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\n{"Allow: /" if INDEXABLE else "Disallow: /"}\nDisallow: /admin/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n')
+# Yoast-style sitemaps: sitemap_index.xml -> page-sitemap.xml (+ images), styled with main-sitemap.xsl
+def _imgs(name):
+    try: h=open(os.path.join(ROOT,name),encoding='utf-8').read()
+    except Exception: return []
+    out=[]
+    for m in re.finditer(r'<img[^>]+src="([^"]+)"[^>]*?(?:alt="([^"]*)")?',h):
+        u=m.group(1)
+        if u.startswith('assets/img/') and u not in [x[0] for x in out]: out.append((u,m.group(2) or ''))
+    return out[:30]
+def _lastmod(name):
+    try: return datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ROOT,name))).isoformat()
+    except Exception: return today
+_pages=[n for n in sorted(OUTPAGES) if not SP.get(n,{}).get('noindex')]
+_hdr='<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="main-sitemap.xsl"?>\n'
+_urls=''
+for n in _pages:
+    im=''.join(f'<image:image><image:loc>{SITE}/{u}</image:loc></image:image>' for u,_a in _imgs(n))
+    _urls+=f'<url><loc>{SITE}/{"" if n=="index.html" else n}</loc>{im}<lastmod>{today}</lastmod></url>\n'
+open(os.path.join(ROOT,'page-sitemap.xml'),'w').write(_hdr+'<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+_urls+'</urlset>\n')
+_idx=_hdr+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+f'<sitemap><loc>{SITE}/page-sitemap.xml</loc><lastmod>{today}</lastmod></sitemap>\n'+'</sitemapindex>\n'
+open(os.path.join(ROOT,'sitemap_index.xml'),'w').write(_idx)
+open(os.path.join(ROOT,'sitemap.xml'),'w').write(_idx)   # old address keeps working
+XSL='''<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0" xmlns:html="http://www.w3.org/TR/REC-html40" xmlns:sitemap="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>XML Sitemap</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><meta name="robots" content="noindex,follow"/>
+<style>
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#444;margin:0;background:#fff}
+#sitemap{max-width:980px;margin:0 auto;padding:30px 20px}#sitemap__header{border-bottom:1px solid #e6e6e6;margin-bottom:20px}
+h1{font-size:1.9rem;color:#a4286a;margin:0 0 10px}p{margin:0 0 10px}a{color:#a4286a;text-decoration:none}a:hover{text-decoration:underline}
+table{border:none;border-collapse:collapse;width:100%}th{text-align:left;padding:10px 12px;font-size:12px;color:#222;border-bottom:2px solid #e6e6e6}td{padding:9px 12px;font-size:13px;border-bottom:1px solid #f0f0f0}tr:nth-child(even) td{background:#fafafa}
+.num{text-align:right;white-space:nowrap}
+</style></head>
+<body><div id="sitemap"><div id="sitemap__header"><h1>XML Sitemap</h1>
+<xsl:choose><xsl:when test="sitemap:sitemapindex"><p>This is an XML Sitemap, meant for consumption by search engines.</p><p>You can find more information about XML sitemaps on <a href="https://www.sitemaps.org/" target="_blank" rel="noopener noreferrer">sitemaps.org</a>.</p><p>This XML Sitemap contains <xsl:value-of select="count(sitemap:sitemapindex/sitemap:sitemap)"/> sitemap(s).</p></xsl:when>
+<xsl:otherwise><p><a href="sitemap_index.xml">← Back to index</a></p><p>This XML Sitemap contains <xsl:value-of select="count(sitemap:urlset/sitemap:url)"/> URLs.</p></xsl:otherwise></xsl:choose></div>
+<div id="sitemap__table"><xsl:apply-templates/></div></div></body></html></xsl:template>
+<xsl:template match="sitemap:sitemapindex"><table><thead><tr><th>Sitemap</th><th class="num">Last modified</th></tr></thead><tbody><xsl:for-each select="sitemap:sitemap"><tr><td><a href="{sitemap:loc}"><xsl:value-of select="sitemap:loc"/></a></td><td class="num"><xsl:value-of select="sitemap:lastmod"/></td></tr></xsl:for-each></tbody></table></xsl:template>
+<xsl:template match="sitemap:urlset"><table><thead><tr><th>URL</th><th class="num">Images</th><th class="num">Last modified</th></tr></thead><tbody><xsl:for-each select="sitemap:url"><tr><td><a href="{sitemap:loc}"><xsl:value-of select="sitemap:loc"/></a></td><td class="num"><xsl:value-of select="count(image:image)"/></td><td class="num"><xsl:value-of select="sitemap:lastmod"/></td></tr></xsl:for-each></tbody></table></xsl:template>
+</xsl:stylesheet>
+'''
+open(os.path.join(ROOT,'main-sitemap.xsl'),'w').write(XSL)
+open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\n{"Allow: /" if INDEXABLE else "Disallow: /"}\nDisallow: /admin/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap_index.xml\n')
 for p in IMAGES: REMOTE.setdefault(U+p,'assets/img/'+p.split('/')[-1])
 json.dump(dict(sorted(REMOTE.items())),open(os.path.join(ROOT,'tools/remote-images.json'),'w'),indent=1)
 miss=[u for u,l in REMOTE.items() if not os.path.exists(os.path.join(ROOT,l))]

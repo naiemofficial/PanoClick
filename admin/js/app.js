@@ -1,7 +1,7 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
+const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
@@ -13,8 +13,9 @@ const MENU=[
  {sec:'Business'},
  {id:'quotation',t:'Quotation',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Settings','/quotation/settings']]},
  {sec:'Site'},
- {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
+ {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Preloader','/appearance/preloader'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},
+ {id:'shortener',t:'Short links',i:'link',cap:'seo',sub:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']]},
  {id:'translations',t:'Translations',i:'lang',cap:'translations',h:'/translations'},
  {sec:'System'},
  {id:'users',t:'Users',i:'users',cap:'users',sub:[['All users','/users'],['Add new','/users/new'],['Roles & permissions','/users/roles'],['Activity log','/users/activity'],['My profile','/users/profile']]},
