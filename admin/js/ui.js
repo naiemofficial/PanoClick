@@ -106,5 +106,11 @@ function decorate(root){(root||document).querySelectorAll('label.f > input:not([
   const w2=document.createElement('span');w2.className='ic-in';w.replaceWith(w2);w2.append(w);w2.insertAdjacentHTML('afterbegin','<i class="fa-solid fa-key"></i>');w.querySelector('input').style.paddingLeft='34px';return}
  const w=document.createElement('span');w.className='ic-in';el.replaceWith(w);w.append(el);w.insertAdjacentHTML('afterbegin',`<i class="${pick(el)}"></i>`)})}
 UI.decorate=decorate;
-new MutationObserver(UI.debounce(()=>decorate(document),60)).observe(document.body,{childList:true,subtree:true});
+/* ---- tab icons: every tab gets an icon chosen from its label ---- */
+const TI=[[/seo|search appear/i,'magnifying-glass-chart'],[/readab/i,'book-open-reader'],[/social/i,'share-nodes'],[/advanced/i,'sliders'],[/schema/i,'diagram-project'],[/content|editor|text/i,'pen-to-square'],[/file|upload/i,'folder-open'],[/preview/i,'eye'],[/detail|general|basic/i,'circle-info'],[/quot|request/i,'inbox'],[/invoice/i,'file-invoice'],[/client|customer|user|people/i,'users'],[/project/i,'diagram-project'],[/setting|option|config/i,'gear'],[/dash|overview/i,'gauge-high'],[/transaction/i,'right-left'],[/wallet/i,'wallet'],[/report/i,'chart-pie'],[/domain/i,'globe'],[/notif|alert/i,'bell'],[/map/i,'map-location-dot'],[/portal/i,'door-open'],[/google|analytics/i,'chart-line'],[/all\b/i,'list'],[/connection|integrat/i,'plug'],[/revision|history|log/i,'clock-rotate-left'],[/role|permission/i,'user-shield'],[/design|look|theme|style/i,'palette'],[/email|mail/i,'envelope'],[/payment|mfs|bank/i,'credit-card'],[/note/i,'note-sticky'],[/media|image|gallery/i,'images'],[/title|meta/i,'heading'],[/social|facebook/i,'share-nodes']];
+function tabIcons(root){root.querySelectorAll('.tabsx button,.tabsx a,.subtabs button,.cp-t button,[role=tab]').forEach(b=>{if(b.dataset.ti||b.querySelector('i,svg'))return;b.dataset.ti=1;const t=b.textContent.trim();const m=TI.find(x=>x[0].test(t));b.insertAdjacentHTML('afterbegin',`<i class="fa-solid fa-${m?m[1]:'circle-dot'}"></i>`)})}
+UI.tabIcons=tabIcons;
+document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('input,textarea')){t.classList.remove('tp');void t.offsetWidth;t.classList.add('tp')}},true);
+
+new MutationObserver(UI.debounce(()=>{decorate(document);tabIcons(document)},60)).observe(document.body,{childList:true,subtree:true});
 })();
