@@ -23,3 +23,10 @@ roles/caps (accountant etc.), blue chart palette.
 Analytics sources + overview redesign, Templates manager + per-post-type languages, client-form portal tools and
 portal preview (replies), role gating on remaining buttons, final visual QA. **Do not start Laravel until the owner
 confirms the design is finished.**
+
+## Round 4 additions (done)
+- **Analytics sources** (`settings.analytics.sources[id] = {connected, account, vals, freq, dash, lastSync}`): ga4, gtm, gsc, meta, clarity, tiktok, linkedin, bing, youtube, custom webhook/CSV. Tag-only sources (GTM, LinkedIn) just inject IDs. Backend: one queued sync job per source; tokens encrypted.
+- **Templates** table + `settings.codeLangs {page,post,project,custom[]}` limits the languages of the raw-code editor per post type; page Template select reads `templates` (kind=page).
+- **Client portal**: `clients.portal {enabled,tempPass,mustChange,invited,lastLogin,notify,download}`; actions: enable/disable, reset password, send reset link (60 min), force change, sign out everywhere, view as client.
+- **Threads**: `leads.thread[]` and `invoices.thread[] = {by:'staff'|'client', name, t, body}` (table `thread_messages(entity_type, entity_id, ...)` in Laravel). Client replies notify staff if `portal.notify`.
+- Gating: `invoices.unlock`, `projects.files`, `clients`, `templates`, `analytics`.

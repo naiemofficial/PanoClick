@@ -100,3 +100,15 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Fixes: image source buttons, project Files > Upload/Preview, client select, full-width layout, Blade code mode + auto indent, maintenance page designer, short-link alias works on every domain (/go/ on main/linked, none on dedicated).
 - New: Invoices (editable template from a reference layout, payments/refunds sync to Accounts, link to project/quotation), Accounts (dashboard, transactions, wallets, reports, budgets), Clients + client portal (auto temp password when assigned, preview as client, optional features), Google Analytics connection + overview. DB key now `pcadmin-db-v3`.
 - Laravel still NOT started: waiting for user confirmation.
+
+
+## Session 16 (round 4 – design)
+- Blue-led chart palette (--c1..--c8); green/red only for meaning.
+- Accounts rewritten (money sources, verification policy, reports + export), Tasks page, roles/caps (accountant etc.), user flags.
+- Analytics: multi-platform Sources & sync (GA4, GTM, Search Console, Meta, Clarity, TikTok, LinkedIn, Bing, YouTube, custom), redesigned overview, shared `PCC.rankList`.
+- Appearance → Templates manager (+ Languages per post type); page Template field is fed from it.
+- Client form: Profile / Portal access (enable, reset password, reset link, force change, sign out) / Linked items / Notes.
+- Quotation and invoice conversation threads (client replies in portal preview, staff replies in lead/invoice pages).
+- Role gating: invoices.unlock, projects.files, clients.
+- docs/ folder: DATABASE.md, WORKFLOW.md, ADMIN-SPEC.md (keep updated every round).
+- Waiting for owner confirmation that design is finished before starting Laravel.

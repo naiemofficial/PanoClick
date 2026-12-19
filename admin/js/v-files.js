@@ -71,7 +71,7 @@ function manager(host,pid,opts){opts=opts||{};const fs=API.fs(pid);let cwd='',se
  const job=(t,f)=>{const row=document.createElement('div');row.className='upt-r';row.innerHTML=`<span class="n" title="${esc(f.webkitRelativePath||f.name)}">${esc(f.name)}</span><span class="sz small muted">${FS.bytes(f.size)}</span><div class="bar2"><i style="width:0%"></i></div><b class="pc">0%</b><button class="ib" data-cx title="Cancel upload" aria-label="Cancel"><i class="fa-solid fa-xmark"></i></button>`;t.querySelector('.upt-l').appendChild(row);
   const j={cancelled:false,abort:null,set(p){p=Math.max(0,Math.min(100,Math.round(p)));row.querySelector('.bar2 i').style.width=p+'%';row.querySelector('.pc').textContent=p+'%'},end(kind,msg){row.classList.add(kind);row.querySelector('.pc').textContent=msg;row.querySelector('[data-cx]').remove();if(kind==='ok')row.querySelector('.bar2 i').style.width='100%'}};
   row.querySelector('[data-cx]').onclick=()=>{if(j.cancelled)return;j.cancelled=true;j.abort&&j.abort();j.end('cx','Cancelled')};return j};
- const upload=guard(async files=>{const t=tray(),jobs=files.map(f=>job(t,f));let n=0;
+ const upload=guard(async files=>{if(!PCA.can('projects.files'))return UI.toast('Your role cannot upload project files','bad');const t=tray(),jobs=files.map(f=>job(t,f));let n=0;
   for(let k=0;k<files.length;k++){const f=files[k],j=jobs[k];if(j.cancelled)continue;
    if(f.size>FILE_CAP){j.end('bad','Too large (preview limit '+FS.bytes(FILE_CAP)+')');continue}
    if(FS.total(fs)+f.size>CAP){j.end('bad','Storage limit reached');continue}
