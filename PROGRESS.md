@@ -95,3 +95,8 @@ Organizations and Press hold sample entries (marked Keep Y/N!); replace with rea
 - Quotation merged (All requests + Settings tabs); multi-level menu builder; avatars; Activity log; Link domains; AI integration; email test; site-health accordion; competitor fields; preloader; short links (dashboard, dedicated domains).
 - DB key `pcadmin-db-v2`. `tools/build.py` now emits Yoast-style `sitemap_index.xml`, `page-sitemap.xml`, `main-sitemap.xsl`.
 - Laravel backend NOT started: waiting for user confirmation that design is finished.
+
+## Session 15 — admin round 3
+- Fixes: image source buttons, project Files > Upload/Preview, client select, full-width layout, Blade code mode + auto indent, maintenance page designer, short-link alias works on every domain (/go/ on main/linked, none on dedicated).
+- New: Invoices (editable template from a reference layout, payments/refunds sync to Accounts, link to project/quotation), Accounts (dashboard, transactions, wallets, reports, budgets), Clients + client portal (auto temp password when assigned, preview as client, optional features), Google Analytics connection + overview. DB key now `pcadmin-db-v3`.
+- Laravel still NOT started: waiting for user confirmation.

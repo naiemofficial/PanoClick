@@ -1,17 +1,20 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];const TABS={quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
+const routes=[];const TABS={inv:[['All invoices','/invoices'],['Settings','/invoices/settings']],acc:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']],ga:[['Overview','/analytics'],['Google connection','/analytics/settings']],quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
  {sec:'Content'},
  {id:'posts',t:'Posts',i:'post',cap:'posts',sub:[['All posts','/posts'],['Add new','/posts/new'],['Categories','/posts/categories'],['Tags','/posts/tags']]},
  {id:'pages',t:'Pages',i:'page',cap:'pages',sub:[['All pages','/pages'],['Add new','/pages/new']]},
- {id:'projects',t:'Projects',i:'tour',cap:'projects',sub:[['All projects','/projects'],['Add new','/projects/new'],['Clients','/projects/clients'],['Testimonials','/projects/testimonials'],['FAQs','/projects/faqs']]},
+ {id:'projects',t:'Projects',i:'tour',cap:'projects',sub:[['All projects','/projects'],['Add new','/projects/new'],['Clients & portal','/projects/clients'],['Testimonials','/projects/testimonials'],['FAQs','/projects/faqs']]},
  {id:'media',t:'Media',i:'media',cap:'media',h:'/media'},
  {sec:'Business'},
  {id:'quotation',t:'Quotation',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Settings','/quotation/settings']]},
+ {id:'invoices',t:'Invoices',i:'form',cap:'leads',sub:[['All invoices','/invoices'],['Add new','/invoices/new'],['Settings','/invoices/settings']]},
+ {id:'accounts',t:'Accounts',i:'chart',cap:'leads',sub:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']]},
+ {id:'analytics',t:'Analytics',i:'seo',cap:'seo',sub:[['Overview','/analytics'],['Google connection','/analytics/settings']]},
  {sec:'Site'},
  {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Preloader','/appearance/preloader'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},
@@ -80,5 +83,5 @@ const PCA=window.PCA={user:null,routes,MENU,
    const q=$('#cq',o),l=$('#cl',o);let sel=0,cur=[];const draw=()=>{const v=q.value.toLowerCase();cur=items.filter(x=>(x.t+' '+x.k).toLowerCase().includes(v)).slice(0,30);sel=Math.min(sel,Math.max(0,cur.length-1));l.innerHTML=cur.map((x,i)=>`<li><a href="#${x.h}" class="${i===sel?'on':''}" style="display:flex;gap:10px;padding:8px 10px;border-radius:10px;color:var(--text);${i===sel?'background:var(--soft)':''}">${esc(x.t)}<span class="muted small right">${esc(x.k)}</span></a></li>`).join('')||'<li class="empty">No results</li>'};
    q.oninput=()=>{sel=0;draw()};q.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(cur.length-1,sel+1);draw();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);draw();e.preventDefault()}if(e.key==='Enter'&&cur[sel]){location.hash='#'+cur[sel].h;m.close()}};l.onclick=e=>{if(e.target.closest('a'))m.close()};draw()}})}
 };
-PCA.kpi=(icon,n,label,extra)=>`<div class="card stat"><div class="ic">${I(icon)}</div><div><b>${n}</b>${extra||''}<span>${label}</span></div></div>`;
+PCA.kpi=(icon,n,label,extra)=>`<div class="card stat"><div class="ic">${/^fa-/.test(icon)?`<i class="fa-solid ${icon}"></i>`:I(icon)}</div><div><b>${n}</b>${extra||''}<span>${label}</span></div></div>`;
 })();
