@@ -17,7 +17,7 @@ const MENU=[
  {id:'accounts',t:'Accounts',i:'chart',cap:'accounts',sub:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']]},
  {id:'analytics',t:'Analytics',i:'seo',cap:'analytics',sub:[['Overview','/analytics'],['Sources & sync','/analytics/settings']]},
  {sec:'Site'},
- {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Preloader','/appearance/preloader'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
+ {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Preloader','/appearance/preloader'],['Templates','/appearance/templates'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},
  {id:'shortener',t:'Short links',i:'link',cap:'seo',sub:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']]},
  {id:'translations',t:'Translations',i:'lang',cap:'translations',h:'/translations'},
