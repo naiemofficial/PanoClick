@@ -51,7 +51,7 @@ PCA.route('/invoices',async(_,v)=>{let flt='all';const paint=()=>{const R=D().in
   cols:[{k:'no',t:'Invoice',first:1,cls:'title',render:i=>`<a class="tt" href="#/invoices/edit/${i.id}">${esc(i.no)}</a><div class="muted small">${esc(i.client)}</div>`},{k:'issue',t:'Date',render:i=>`<span class="small">${fmtDate(i.issue)}</span>`,cls:'hide-m'},{k:'due',t:'Due',render:i=>`<span class="small">${fmtDate(i.due)}</span>`,cls:'hide-m'},{k:'total',t:'Total',render:i=>`<b>${money(i.total,i.currency)}</b>`},{k:'balance',t:'Balance',render:i=>i.balance?money(i.balance,i.currency):'—'},{k:'st',t:'Status',render:i=>pill(SL[i.st][0],SL[i.st][1])}],
   rowActions:i=>`<a href="#/invoices/edit/${i.id}">Edit</a><a href="#" data-pr="${i.id}">Print</a><button class="del" data-d="${i.id}">Delete</button>`,
   onAction:null});
- $('#tb',v).onclick=async e=>{const pr=e.target.closest('[data-pr]'),dl=e.target.closest('[data-d]');if(pr){e.preventDefault();printInv(D().invoices.find(x=>x.id==pr.dataset.pr))}if(dl&&await UI.confirm('Delete this invoice?')){await API.remove('invoices',dl.dataset.d);paint()}}};paint()},{cap:'leads',tabs:'inv'});
+ $('#tb',v).onclick=async e=>{const pr=e.target.closest('[data-pr]'),dl=e.target.closest('[data-d]');if(pr){e.preventDefault();printInv(D().invoices.find(x=>x.id==pr.dataset.pr))}if(dl&&await UI.confirm('Delete this invoice?')){await API.remove('invoices',dl.dataset.d);paint()}}};paint()},{cap:'invoices',tabs:'inv'});
 /* ---------- editor ---------- */
 const TAXM=[['none','No VAT / tax'],['add_vat','Add VAT on top'],['add_tax','Add Tax on top'],['vat_incl','VAT included in prices'],['tax_incl','Tax included in prices']];
 const svcItems=()=>D().pages.filter(p=>p.isService).map(p=>({v:p.title,t:p.title,s:p.servicePrice?'from '+money(p.servicePrice):'',p:p.servicePrice||0}));
@@ -92,8 +92,8 @@ function editor(inv,v){const S=D().settings.invoice,isNew=!inv.id;let dirty=fals
  if(inv.id){const re=async()=>{inv=await API.get('invoices',inv.id);paint()};$('#pay',v).onclick=()=>payModal(inv,re);$('#rf',v).onclick=()=>refModal(inv,re);
   v.onclick=async e=>{const dp=e.target.closest('[data-dp]'),dr=e.target.closest('[data-dr]');if(dp||dr){const arr=dp?'payments':'refunds',id=(dp||dr).dataset[dp?'dp':'dr'],x=inv[arr].find(y=>y.id==id);const note=await UI.prompt?await UI.prompt('Why delete this entry? (saved in the activity log)'):'';if(UI.prompt&&!note)return;if(!UI.prompt&&!await UI.confirm('Delete this entry and its Accounts transaction?'))return;if(x&&x.txnId)await API.remove('txns',x.txnId);await API.update('invoices',inv.id,{...inv,[arr]:inv[arr].filter(y=>y.id!=id)});API.log(`Deleted ${dp?'payment':'refund'} of ${x.amount} on invoice ${inv.no}${note?' – '+note:''}`,'content');re()}}}
  };paint();window.addEventListener('resize',fit)}
-PCA.route('/invoices/new',(_,v)=>editor({},v),{cap:'leads',tabs:null});
-PCA.route('/invoices/edit/:id',async({id},v)=>{const i=await API.get('invoices',id);i?editor(i,v):v.innerHTML='<div class="card empty"><h3>Invoice not found</h3></div>'},{cap:'leads'});
+PCA.route('/invoices/new',(_,v)=>editor({},v),{cap:'invoices.edit',tabs:null});
+PCA.route('/invoices/edit/:id',async({id},v)=>{const i=await API.get('invoices',id);i?editor(i,v):v.innerHTML='<div class="card empty"><h3>Invoice not found</h3></div>'},{cap:'invoices'});
 /* ---------- settings / template ---------- */
 PCA.route('/invoices/settings',async(_,v)=>{const S=JSON.parse(JSON.stringify(D().settings.invoice));
  const sample=()=>({no:buildRef(S.refFormat,nextSeq(D().settings.invoice)),issue:new Date().toISOString(),due:new Date(Date.now()+S.dueDays*864e5).toISOString(),billName:'Client name',billAddr:'Client address\nCity, Bangladesh',billTax:'',currency:S.currency,rate:1,items:[{name:'Sample service',desc:'',price:25000,qty:1},{name:'Another service',desc:'',price:5000,qty:2}],discount:0,discType:'amt',adjust:0,taxMode:S.tax.mode,taxRate:S.tax.rate,note:S.note,terms:S.terms,status:'sent',payments:[],refunds:[]});
@@ -117,7 +117,7 @@ PCA.route('/invoices/settings',async(_,v)=>{const S=JSON.parse(JSON.stringify(D(
  $('#mw',v).onclick=e=>{const b=e.target.closest('[data-mw]');if(b){const i=$('[name=refFormat]',v);i.value+=b.dataset.mw;rd()}};
  $('#am',v).onclick=()=>{rd();S.mfsList.push({id:Date.now(),name:'New MFS',type:'Personal',number:'',note:'',logo:'',bg:'#f1f5f9',border:2,borderColor:'#94a3b8',color:'#0f172a',size:'md',radius:12,show:true});draw()};
  v.onclick=e=>{const x=e.target.closest('[data-mx]');if(x){rd();S.mfsList.splice(+x.dataset.mx,1);draw()}};
- $('#sv',v).onclick=async()=>{rd();await API.setObj('settings','invoice',S);API.log('Updated invoice settings','settings');toast('Saved','ok')}};draw()},{cap:'leads',tabs:'inv'});
+ $('#sv',v).onclick=async()=>{rd();await API.setObj('settings','invoice',S);API.log('Updated invoice settings','settings');toast('Saved','ok')}};draw()},{cap:'invoices',tabs:'inv'});
 /* ---------- link boxes used on project / quotation screens ---------- */
 PCC.invoiceBox=(kind,id)=>{const L=D().invoices.filter(i=>kind==='project'?i.projectId==id:i.leadId==id);return`<div class="card"><div class="ch"><h3>Invoices</h3>${id?`<a class="btn sm" href="#/invoices/new?${kind}=${id}"><i class="fa-solid fa-plus"></i> Create invoice</a>`:''}</div>${L.length?`<table class="tbl"><tbody>${L.map(i=>{const s=status(i);return`<tr><td><a href="#/invoices/edit/${i.id}"><b>${esc(i.no)}</b></a></td><td>${money(tot(i).total,i.currency)}</td><td>${pill(SL[s][0],SL[s][1])}</td></tr>`}).join('')}</tbody></table>`:'<p class="muted small">No invoices linked yet.</p>'}</div>`};
 })();
