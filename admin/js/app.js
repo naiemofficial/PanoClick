@@ -1,7 +1,7 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];const TABS={inv:[['All invoices','/invoices'],['Settings','/invoices/settings']],acc:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']],ga:[['Overview','/analytics'],['Google connection','/analytics/settings']],quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
+const routes=[];const TABS={inv:[['All invoices','/invoices'],['Settings','/invoices/settings']],acc:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']],ga:[['Overview','/analytics'],['Sources & sync','/analytics/settings']],quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
@@ -15,7 +15,7 @@ const MENU=[
  {id:'quotation',t:'Quotation',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Settings','/quotation/settings']]},
  {id:'invoices',t:'Invoices',i:'form',cap:'invoices',sub:[['All invoices','/invoices'],['Add new','/invoices/new'],['Settings','/invoices/settings']]},
  {id:'accounts',t:'Accounts',i:'chart',cap:'accounts',sub:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']]},
- {id:'analytics',t:'Analytics',i:'seo',cap:'analytics',sub:[['Overview','/analytics'],['Google connection','/analytics/settings']]},
+ {id:'analytics',t:'Analytics',i:'seo',cap:'analytics',sub:[['Overview','/analytics'],['Sources & sync','/analytics/settings']]},
  {sec:'Site'},
  {id:'appearance',t:'Appearance',i:'brush',cap:'menus',sub:[['Menus','/appearance/menus'],['Branding & theme','/appearance/branding'],['Preloader','/appearance/preloader'],['Header & footer','/appearance/hf'],['Announcement bar','/appearance/announce']]},
  {id:'seo',t:'SEO',i:'seo',cap:'seo',sub:[['Overview','/seo'],['Search appearance','/seo/appearance'],['Local business','/seo/local'],['Social','/seo/social'],['Schema','/seo/schema'],['Sitemaps & robots','/seo/sitemap'],['Redirects','/seo/redirects'],['404 monitor','/seo/404'],['Keywords','/seo/keywords'],['Competitors','/seo/competitors'],['Tools','/seo/tools']]},

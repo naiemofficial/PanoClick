@@ -274,3 +274,11 @@ tr.xo>td{background:var(--soft)!important}tr[data-id]{cursor:pointer}.xc{transit
 .stmt .sec td{font-weight:800;font-size:.72rem;letter-spacing:.8px;text-transform:uppercase;padding:10px 16px}.stmt .sec.in td{background:rgba(22,163,74,.1);color:#15803d}.stmt .sec.out td{background:rgba(239,68,68,.1);color:#b91c1c}.stmt .tot td{font-weight:800;border-top:2px solid var(--line)}.stmt .net td{font-weight:800;font-size:1.02rem;color:#fff}.stmt .net.win td{background:linear-gradient(90deg,#16a34a,#22c55e)}.stmt .net.loss td{background:linear-gradient(90deg,#dc2626,#f97316)}
 .rt{flex-wrap:wrap}.c{text-align:center}
 .task{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task.done .tb b{text-decoration:line-through;opacity:.55}.tic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;flex:none}.tb{flex:1;min-width:0}.tm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+/* analytics v2 */
+.rkl{display:grid;gap:12px}.rk{display:flex;gap:12px;align-items:flex-start}.rk .rank{flex:none;margin-top:1px}.rk-b{flex:1;min-width:0}.rk-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}.rk .bar2{height:7px;margin-top:6px}
+.chip{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.segbar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)}.segbar i{display:block;height:100%}
+.mini{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.mini b{font-size:1.15rem;color:var(--accent)}
+.srcc{display:grid;gap:10px;align-content:start}.srcc.on{border-color:rgba(36,95,231,.35);box-shadow:0 0 0 3px rgba(36,95,231,.06),var(--shadow)}.card.dim{opacity:.72}
+.subtabs.scr{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}.subtabs.scr::-webkit-scrollbar{display:none}.subtabs.scr button{white-space:nowrap;flex:none}
+.srcc>.btn{justify-self:start}
