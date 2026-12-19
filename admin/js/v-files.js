@@ -65,10 +65,21 @@ function manager(host,pid,opts){opts=opts||{};const fs=API.fs(pid);let cwd='',se
    else if(e.target.id==='fi1'||e.target.id==='fi2'){upload([...e.target.files])}};
   const s=$('input[type=search]',host);s.oninput=UI.debounce(()=>{q=s.value;const p=s.selectionStart;paint();const n=$('input[type=search]',host);n.focus();n.setSelectionRange(p,p)},200);
   ['dragover','dragenter'].forEach(ev=>fl.addEventListener(ev,x=>{x.preventDefault();fl.classList.add('over')}));['dragleave','drop'].forEach(ev=>fl.addEventListener(ev,x=>{x.preventDefault();fl.classList.remove('over')}));fl.addEventListener('drop',e=>upload([...e.dataTransfer.files]))}
- const readFile=f=>new Promise((res,rej)=>{const r=new FileReader(),txt=TEXT.test(f.name);r.onload=()=>res(txt?{t:r.result}:{b:String(r.result).split(',')[1]||'',mime:f.type||MIME[FS.ext(f.name)]||'application/octet-stream'});r.onerror=rej;txt?r.readAsText(f):r.readAsDataURL(f)});
- const upload=guard(async files=>{let n=0;for(const f of files){if(f.size>FILE_CAP){toast(f.name+' is larger than the preview limit of '+FS.bytes(FILE_CAP),'bad');continue}
-  if(FS.total(fs)+f.size>CAP){toast('Preview storage limit reached','bad');break}const rel=f.webkitRelativePath||f.name,p=FS.norm((cwd?cwd+'/':'')+rel);FS.mkdirp(fs,FS.dir(p));const e=await readFile(f);fs[p]={...e,m:new Date().toISOString()};n++}
-  if(n&&save())toast(n+' file'+(n>1?'s':'')+' uploaded','ok');paint()});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const readFile=(f,j)=>new Promise((res,rej)=>{const r=new FileReader(),txt=TEXT.test(f.name);j.abort=()=>{try{r.abort()}catch(e){}};r.onprogress=ev=>ev.lengthComputable&&j.set(30+ev.loaded/ev.total*65);r.onload=()=>res(txt?{t:r.result}:{b:String(r.result).split(',')[1]||'',mime:f.type||MIME[FS.ext(f.name)]||'application/octet-stream'});r.onerror=()=>rej(new Error('Could not read '+f.name));r.onabort=()=>res(null);txt?r.readAsText(f):r.readAsDataURL(f)});
+ const tray=()=>{const par=host.parentElement||host;let t=par.querySelector(':scope>.upt');if(!t){t=document.createElement('div');t.className='upt';t.innerHTML='<div class="upt-h"><b><i class="fa-solid fa-cloud-arrow-up"></i> Uploading</b><span class="grow"></span><button class="btn sm" data-ca>Cancel all</button></div><div class="upt-l"></div>';host.prepend(t);t.querySelector('[data-ca]').onclick=()=>t.querySelectorAll('[data-cx]').forEach(b=>b.click())}t.hidden=false;return t};
+ const job=(t,f)=>{const row=document.createElement('div');row.className='upt-r';row.innerHTML=`<span class="n" title="${esc(f.webkitRelativePath||f.name)}">${esc(f.name)}</span><span class="sz small muted">${FS.bytes(f.size)}</span><div class="bar2"><i style="width:0%"></i></div><b class="pc">0%</b><button class="ib" data-cx title="Cancel upload" aria-label="Cancel"><i class="fa-solid fa-xmark"></i></button>`;t.querySelector('.upt-l').appendChild(row);
+  const j={cancelled:false,abort:null,set(p){p=Math.max(0,Math.min(100,Math.round(p)));row.querySelector('.bar2 i').style.width=p+'%';row.querySelector('.pc').textContent=p+'%'},end(kind,msg){row.classList.add(kind);row.querySelector('.pc').textContent=msg;row.querySelector('[data-cx]').remove();if(kind==='ok')row.querySelector('.bar2 i').style.width='100%'}};
+  row.querySelector('[data-cx]').onclick=()=>{if(j.cancelled)return;j.cancelled=true;j.abort&&j.abort();j.end('cx','Cancelled')};return j};
+ const upload=guard(async files=>{const t=tray(),jobs=files.map(f=>job(t,f));let n=0;
+  for(let k=0;k<files.length;k++){const f=files[k],j=jobs[k];if(j.cancelled)continue;
+   if(f.size>FILE_CAP){j.end('bad','Too large (preview limit '+FS.bytes(FILE_CAP)+')');continue}
+   if(FS.total(fs)+f.size>CAP){j.end('bad','Storage limit reached');continue}
+   const rel=f.webkitRelativePath||f.name,p=FS.norm((cwd?cwd+'/':'')+rel);
+   for(let q=0;q<=30&&!j.cancelled;q+=2){j.set(q);if(f.size>20000)await sleep(45)}   /* preview only: simulates the network leg */
+   if(j.cancelled)continue;const e=await readFile(f,j);if(j.cancelled||!e)continue;
+   FS.mkdirp(fs,FS.dir(p));fs[p]={...e,m:new Date().toISOString()};n++;j.set(100);j.end('ok','Done')}
+  if(n&&save())toast(n+' file'+(n>1?'s':'')+' uploaded','ok');paint();setTimeout(()=>{if(!t.querySelector('[data-cx]'))t.remove()},2500)});
  const del=async ps=>{if(!ps.length)return;if(!await UI.confirm('Delete '+ps.length+' item(s) permanently? Folders are deleted with everything inside.'))return;ps.forEach(p=>FS.remove(fs,FS.norm(p)));sel.clear();save();toast('Deleted','ok');paint()};
  const ren=async p=>{const n=await UI.prompt('Rename',FS.name(p));if(!n||n===FS.name(p))return;if(/[\\/]/.test(n))throw new Error('Name cannot contain / or \\');const np=FS.norm((FS.dir(p)?FS.dir(p)+'/':'')+n);if(FS.exists(fs,np))throw new Error('A file with that name exists');FS.transfer(fs,p,np,false);save();paint()};
  const dl=p=>{const e=fs[p],a=document.createElement('a');a.href=dataUrl(e);a.download=FS.name(p);a.click()};
