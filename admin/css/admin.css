@@ -360,3 +360,10 @@ html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}::selection{
 .md-b,.sb-scroll,.view{overscroll-behavior:contain}
 @supports(padding:max(0px)){.top{padding-top:max(0px,env(safe-area-inset-top))}.md-f{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* modal: no square corners poking out under the curve */
+.md-h{border-radius:26px 26px 0 0}.md-f{border-radius:0 0 26px 26px}.md{background-clip:padding-box}
+/* collapsed sidebar: hover flyout with sub-items */
+.app.col .mi{position:relative}
+.app.col .mi:hover>.sub,.app.col .mi:focus-within>.sub{display:grid!important;position:fixed;left:calc(var(--sbw) - 4px);top:var(--ft,80px);min-width:220px;padding:8px;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(20,30,70,.2);z-index:90;animation:ios-pop .22s cubic-bezier(.2,.9,.25,1.12)}
+.app.col .mi:hover>.sub::before{content:attr(data-title);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:6px 12px 4px}
+.app.col .sub a{padding:8px 12px;border-radius:10px;font-size:.86rem}.app.col .sub a:hover{background:var(--soft)}.app.col .sub a.on::before{display:none}.app.col .sub a.on{background:var(--soft)}
