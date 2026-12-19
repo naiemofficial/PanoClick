@@ -78,3 +78,32 @@ function rte(host,o){const T=[['bold','bold','Bold'],['italic','italic','Italic'
  b.oninput=()=>{o.onChange&&o.onChange(b.innerHTML);wc()};b.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});wc();return{get:()=>b.innerHTML,set:v=>{b.innerHTML=v;wc()},el:b}}
 window.PCC=Object.assign(window.PCC||{},{rte,imgField,codeEditor,tree,depthOf,fullPath,THEMES});
 })();
+
+/* =============== searchable combo (select or free text) =============== */
+PCC.combo=({name,label,items=[],value='',free=false,ph='Search…',icon='',hint=''})=>{const sel=items.find(i=>String(i.v)===String(value)),shown=free?value:(sel?sel.t:'');
+ return`<label class="f">${label?`<span>${UI.esc(label)}</span>`:''}<div class="cmb ${icon?'ic-in':''}" data-free="${free?1:0}" data-items="${UI.esc(JSON.stringify(items))}">${icon?`<i class="fa-solid fa-${icon}"></i>`:''}<input type="hidden" name="${name}" value="${UI.esc(value)}"><input class="cmb-i" placeholder="${UI.esc(ph)}" value="${UI.esc(shown)}" autocomplete="off"><button type="button" class="cmb-x" aria-label="Clear" ${shown?'':'hidden'}><i class="fa-solid fa-xmark"></i></button><div class="cmb-l" hidden></div></div>${hint?`<span class="hint">${hint}</span>`:''}</label>`};
+(()=>{const esc=UI.esc;const fire=(el)=>{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
+ const items=c=>JSON.parse(c.dataset.items||'[]');
+ const draw=c=>{const q=$('.cmb-i',c).value.trim().toLowerCase(),L=$('.cmb-l',c),it=items(c).filter(i=>!q||(i.t+' '+(i.s||'')).toLowerCase().includes(q)).slice(0,40);L.innerHTML=it.map(i=>`<div class="cmb-o" data-v="${esc(i.v)}" data-t="${esc(i.t)}"><b>${esc(i.t)}</b>${i.s?`<span>${esc(i.s)}</span>`:''}</div>`).join('')||`<div class="cmb-n">${c.dataset.free==='1'?'Press Enter to use your own text':'No match'}</div>`;L.hidden=false};
+ const $=(s,r=document)=>r.querySelector(s);
+ document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.cmb');if(c&&e.target.matches('.cmb-i')){e.target.select();draw(c)}});
+ document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('.cmb');if(!c||!e.target.matches('.cmb-i'))return;draw(c);const h=$('input[type=hidden]',c);if(c.dataset.free==='1'){h.value=e.target.value;fire(h)}$('.cmb-x',c).hidden=!e.target.value});
+ document.addEventListener('mousedown',e=>{const o=e.target.closest&&e.target.closest('.cmb-o'),x=e.target.closest&&e.target.closest('.cmb-x');if(o){e.preventDefault();const c=o.closest('.cmb'),h=$('input[type=hidden]',c);h.value=o.dataset.v;$('.cmb-i',c).value=o.dataset.t;$('.cmb-x',c).hidden=false;$('.cmb-l',c).hidden=true;h.dispatchEvent(new CustomEvent('pick',{bubbles:true,detail:items(c).find(i=>String(i.v)===o.dataset.v)}));fire(h)}
+  else if(x){e.preventDefault();const c=x.closest('.cmb'),h=$('input[type=hidden]',c);h.value='';$('.cmb-i',c).value='';x.hidden=true;fire(h)}});
+ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.closest('.cmb');if(c)setTimeout(()=>{const L=$('.cmb-l',c);L&&(L.hidden=true);if(c.dataset.free!=='1'){const h=$('input[type=hidden]',c),s=items(c).find(i=>String(i.v)===h.value);$('.cmb-i',c).value=s?s.t:''}},120)});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.cmb-i')){e.preventDefault();const c=e.target.closest('.cmb'),f=$('.cmb-o',c);if(c.dataset.free!=='1'&&f)f.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));else $('.cmb-l',c).hidden=true}});
+})();
+/* =============== linking: client / quotation / project / invoice =============== */
+PCC.linkItems=()=>{const D=API.sync();return{client:D.clients.map(c=>({v:c.id,t:c.name,s:c.email||''})),lead:D.leads.map(l=>({v:l.id,t:'#'+l.id+' '+l.name,s:(l.services||[]).join(', ')})),project:D.projects.map(p=>({v:p.id,t:p.title,s:p.client||''})),invoice:D.invoices.map(i=>({v:i.id,t:i.no,s:i.billName}))}};
+PCC.linkSync=v=>{const D=API.sync(),f=(a,id)=>D[a].find(x=>x.id==id)||{};let{client:c,lead:l,project:p,invoice:i}=v;const first=(a,k,id)=>(D[a].find(x=>x[k]==id)||{}).id;
+ for(let n=0;n<2;n++){if(i){const x=f('invoices',i);c=c||x.clientId;p=p||x.projectId;l=l||x.leadId}
+  if(p){const x=f('projects',p);c=c||x.clientId;l=l||(x.leadIds||[])[0];i=i||first('invoices','projectId',p)}
+  if(l){const x=f('leads',l);c=c||x.clientId;p=p||(x.projectIds||[])[0];i=i||first('invoices','leadId',l)}
+  if(c){const one=(a,k)=>{const r=D[a].filter(x=>x[k]==c);return r.length===1?r[0].id:null};i=i||one('invoices','clientId');p=p||one('projects','clientId');l=l||one('leads','clientId')}}
+ return{client:c||'',lead:l||'',project:p||'',invoice:i||''}};
+/* PCC.linkSection(type, vals, {note}) -> html. Shows the 3 fields other than `type`. */
+PCC.linkSection=(type,vals,o={})=>{const L=PCC.linkItems(),F=[['client','Client','user-tie'],['lead','Quotation','inbox'],['project','Project','diagram-project'],['invoice','Invoice','file-invoice']].filter(x=>x[0]!==type);
+ return`<div class="card form linksec" data-lt="${type}"><div class="ch"><h3><i class="fa-solid fa-link"></i> Linking</h3><button type="button" class="btn sm" data-sync title="Fill the other fields from whichever one is selected"><i class="fa-solid fa-rotate"></i> Sync links</button></div>${F.map(x=>PCC.combo({name:'link_'+x[0],label:x[1],items:L[x[0]],value:vals[x[0]]||'',icon:x[2],ph:'Search '+x[1].toLowerCase()+'…'})).join('')}${o.actions||''}<p class="hint">${o.note||'Pick any one and press Sync links – the others are filled in when a match exists.'}</p></div>`};
+PCC.linkRead=root=>{const g=n=>(root.querySelector('[name=link_'+n+']')||{}).value||'';return{client:g('client'),lead:g('lead'),project:g('project'),invoice:g('invoice')}};
+PCC.linkWrite=(root,vals)=>{const L=PCC.linkItems();Object.entries(vals).forEach(([k,v])=>{const h=root.querySelector('[name=link_'+k+']');if(!h)return;h.value=v||'';const t=(L[k].find(i=>String(i.v)===String(v))||{}).t||'';const c=h.closest('.cmb');c.querySelector('.cmb-i').value=t;c.querySelector('.cmb-x').hidden=!t})};
+PCC.linkBind=(root,onSync,onChange)=>{const b=root.querySelector('[data-sync]');b&&(b.onclick=()=>{const t=root.dataset.lt,n=PCC.linkSync(PCC.linkRead(root));PCC.linkWrite(root,n);onSync&&onSync(n);UI.toast('Links synced','ok')});onChange&&root.addEventListener('change',e=>{if(e.target.name&&e.target.name.startsWith('link_'))onChange(e.target.name.slice(5),e.target.value)})};
