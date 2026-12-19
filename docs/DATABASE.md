@@ -65,3 +65,10 @@ analytics_sources (see ADMIN-SPEC §Analytics), preloader, maintenance (page des
 accounts, portal, analytics, shortener, domainSeo, ai(llms), projects, quote-form (services, budgets, questions…),
 seo (general, templates, org, social, schema, sitemap, robots, breadcrumbs).
 Settings = `settings(group, json)` table, one row per group (REST: GET/PUT `/api/admin/settings/{group}`).
+
+## Round 5 additions
+- **optimized** (media derivatives): media_id (FK), format(webp/avif/jpeg), w, h, size, quality, status, created_at. **Fallback rule:** the public URL helper returns the optimized file if a row exists and the file is present, otherwise the parent `media.url` (original). Deleting a row/file never breaks pages.
+- **wallets**: + `icon_url`, `icon_svg` (sanitised on save). `settings.accounts.srcStyle {border,bw,pad,radius,bg,accent,iconSize}` styles all source cards.
+- **media.alt** is edited in the media modal and in every image picker (writes to the media row; external URLs store `<field>Alt`).
+- **settings.media**: `opt` (on, auto, formats, qWebp/qAvif/qJpeg, maxW, strip, lazy, serve picture|rewrite|cdn, keepOriginal, sizes[], skipBelowKb, skipFolders), `sec` (names keep|hash|random|enc, hashLen, paths folders|date|hash|enc, pathSalt, secret, hotlink, hotlinkAllow, signed, dedupe, svgClean), `up` (maxMb, types, dir pattern, lower, slugify, heic, exifCopyright, altFromName, disk).
+- **settings.cache**: `page` (on, ttl, mobile, loggedOut, purgePublish, exclude, query), `assets` (minify, combine, defer, gzip, brotli, browserTtl, htmlTtl), `obj` (driver file|redis|memcached, host, port, prefix), `preload`, `cf` (connected, zone, account, token(encrypted), email, purgePublish, devMode, level, edgeTtl, polish, webp, minify, rocket, always, https, brotli, bypass), `last` purge time.

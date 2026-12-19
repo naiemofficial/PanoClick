@@ -37,3 +37,9 @@ Uploads, GA/SMTP/DNS tests, email sending, password reset links, XSLT sitemap di
 ## Recommendations
 Deliver static pages via CDN/object cache; keep media on S3-compatible storage; real git for revisions if desired;
 queue emails and analytics syncs; nightly DB + file backups; audit log immutable.
+
+## Round 5 workflows
+- **Image optimization:** on upload (or manual/bulk) create WebP/AVIF/JPEG copies + responsive sizes per `settings.media.opt`; queue job; skip small files and listed folders; EXIF stripped on derivatives. Delivery via `<picture>`, server rewrite or Cloudflare Polish. Deleting an optimized file → automatic fallback to the original.
+- **Public file names/paths:** DB keeps real names; public URL = name/path transformed per `settings.media.sec` (keep/hash/random/reversible-encrypted, folders/date/hash/encrypted). Changing the secret changes URLs.
+- **Caching:** page cache (full-page HTML) purged on publish; asset minify/combine; browser TTLs; object cache driver; preload from sitemap. Cloudflare: API-token auth (Zone Cache Purge + Zone Settings), purge on publish, dev mode, settings sync, purge by URL/everything.
+- **Invoice paper:** header block is 236px wide: INVOICE letters spread edge-to-edge, Libre Barcode 39 sized so `font-size = width / (0.48 × (chars+2))`, text hidden, meta rows right-aligned.

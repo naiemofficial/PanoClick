@@ -1,7 +1,7 @@
 /* PanoClick Admin – shell, router, login, command palette */
 (function(){
 const {I,esc,$,$$,toast,dropdown,initials}=UI;
-const routes=[];const TABS={inv:[['All invoices','/invoices'],['Settings','/invoices/settings']],acc:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']],ga:[['Overview','/analytics'],['Sources & sync','/analytics/settings']],quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
+const routes=[];const TABS={media:[['Library','/media'],['Optimization','/media/optimize'],['Optimized files','/media/optimized'],['Settings','/media/settings']],inv:[['All invoices','/invoices'],['Settings','/invoices/settings']],acc:[['Dashboard','/accounts'],['Transactions','/accounts/transactions'],['Wallets','/accounts/wallets'],['Reports','/accounts/reports'],['Settings','/accounts/settings']],ga:[['Overview','/analytics'],['Sources & sync','/analytics/settings']],quote:[['Requests','/leads'],['Messages','/leads/messages'],['Reports','/leads/reports']],integ:[['Integrations','/settings/integrations'],['AI search','/settings/integrations/ai']],short:[['Dashboard','/shortener'],['All links','/shortener/links'],['Settings','/shortener/settings']],qset:[['Services & steps','/quotation/settings'],['Map provider','/quotation/settings/map'],['Options & questions','/quotation/settings/options'],['Notifications','/quotation/settings/notify']]};
 const MENU=[
  {sec:'Overview'},
  {id:'dash',t:'Dashboard',i:'dash',h:'/'},
@@ -10,7 +10,7 @@ const MENU=[
  {id:'posts',t:'Posts',i:'post',cap:'posts',sub:[['All posts','/posts'],['Add new','/posts/new'],['Categories','/posts/categories'],['Tags','/posts/tags']]},
  {id:'pages',t:'Pages',i:'page',cap:'pages',sub:[['All pages','/pages'],['Add new','/pages/new']]},
  {id:'projects',t:'Projects',i:'tour',cap:'projects',sub:[['All projects','/projects'],['Add new','/projects/new'],['Clients & portal','/projects/clients'],['Testimonials','/projects/testimonials'],['FAQs','/projects/faqs']]},
- {id:'media',t:'Media',i:'media',cap:'media',h:'/media'},
+ {id:'media',t:'Media',i:'media',cap:'media',sub:[['Library','/media'],['Optimization','/media/optimize'],['Optimized files','/media/optimized'],['Media settings','/media/settings']]},
  {sec:'Business'},
  {id:'quotation',t:'Quotation',i:'inbox',cap:'leads',badge:()=>API.sync().leads.filter(l=>l.status==='new').length,sub:[['All requests','/leads'],['Settings','/quotation/settings']]},
  {id:'invoices',t:'Invoices',i:'form',cap:'invoices',sub:[['All invoices','/invoices'],['Add new','/invoices/new'],['Settings','/invoices/settings']]},
@@ -24,7 +24,7 @@ const MENU=[
  {sec:'System'},
  {id:'users',t:'Users',i:'users',cap:'users',sub:[['All users','/users'],['Add new','/users/new'],['Roles & permissions','/users/roles'],['Activity log','/users/activity'],['My profile','/users/profile']]},
  {id:'settings',t:'Settings',i:'cog',cap:'settings',sub:[['General','/settings'],['Reading','/settings/reading'],['Permalinks','/settings/permalinks'],['Contact & social','/settings/contact'],['Link domains','/settings/domains'],['Integrations','/settings/integrations'],['Email','/settings/email'],['Privacy & cookies','/settings/privacy']]},
- {id:'tools',t:'Tools',i:'tool',cap:'tools',sub:[['Site health','/tools'],['Import / export','/tools/export'],['Maintenance & cache','/tools/maintenance']]}
+ {id:'tools',t:'Tools',i:'tool',cap:'tools',sub:[['Site health','/tools'],['Import / export','/tools/export'],['Caching & Cloudflare','/tools/cache'],['Maintenance','/tools/maintenance']]}
 ];
 const PCA=window.PCA={user:null,routes,MENU,
  route(pat,fn,meta){const keys=[];const re=new RegExp('^'+pat.replace(/:(\w+)/g,(_,k)=>{keys.push(k);return'([^/]+)'})+'/?$');routes.push({re,keys,fn,meta:meta||{}})},

@@ -30,3 +30,6 @@ confirms the design is finished.**
 - **Client portal**: `clients.portal {enabled,tempPass,mustChange,invited,lastLogin,notify,download}`; actions: enable/disable, reset password, send reset link (60 min), force change, sign out everywhere, view as client.
 - **Threads**: `leads.thread[]` and `invoices.thread[] = {by:'staff'|'client', name, t, body}` (table `thread_messages(entity_type, entity_id, ...)` in Laravel). Client replies notify staff if `portal.notify`.
 - Gating: `invoices.unlock`, `projects.files`, `clients`, `templates`, `analytics`.
+
+## Round 5 additions (done)
+Invoice header/barcode per reference; editor = form left + sticky live preview right; `.tbl` base styles fixed (was unstyled); money-source icons (image/SVG) + global look; collapsible sidebar (state in localStorage), fixed logo ratio, new Tools icon; tinted sub-tabs (child of main tab); Media → Library / Optimization / Optimized files / Settings; Tools → Caching & Cloudflare; alt text in all image pickers; iOS premium layer (glass bars, spring modals/bottom sheets on phones, banner toasts, haptic tick, press states).
